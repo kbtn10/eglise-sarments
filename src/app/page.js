@@ -1,0 +1,37 @@
+import { supabase } from "@/lib/supabase";
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import Paroisses from "@/components/Paroisses";
+import News from "@/components/News";
+import Events from "@/components/Events";
+import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
+
+export default async function Home() {
+  // Récupération des news (la plus récente en premier)
+  const { data: newsData } = await supabase
+    .from('news')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  // Récupération des événements (triés par date)
+  const { data: eventsData } = await supabase
+    .from('events')
+    .select('*')
+    .order('event_date', { ascending: true });
+
+  return (
+    <>
+      <Navbar />
+      <main>
+        <Hero />
+        <Paroisses />
+        {/* On passe les données aux composants via des props */}
+        <News data={newsData || []} />
+        <Events data={eventsData || []} />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  );
+} 

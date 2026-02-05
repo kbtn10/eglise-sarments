@@ -1,0 +1,53 @@
+import { supabase } from "@/lib/supabase";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { Bell, MapPin, ChevronRight } from "lucide-react";
+
+export default async function EventsPage() {
+  const { data: events } = await supabase
+    .from('events')
+    .select('*')
+    .order('event_date', { ascending: true });
+
+  return (
+    <>
+      <Navbar />
+      <main className="min-h-screen bg-white">
+        <section className="bg-church-800 py-20 text-center text-white">
+          <h1 className="text-5xl font-serif font-bold mb-4">Agenda de la Communauté</h1>
+          <p className="text-church-100 text-lg max-w-2xl mx-auto px-4">
+            Ne manquez aucun rendez-vous, célébration ou moment de rencontre.
+          </p>
+        </section>
+
+        <div className="container mx-auto px-4 py-16 max-w-4xl">
+          <div className="space-y-8">
+            {events?.map((event) => (
+              <div key={event.id} className="flex flex-col md:flex-row gap-8 p-8 rounded-[2rem] border border-slate-100 hover:bg-slate-50 transition-colors">
+                {/* Bloc Date */}
+                <div className="flex-shrink-0 w-24 h-24 bg-church-900 rounded-2xl flex flex-col items-center justify-center text-white shadow-lg">
+                  <span className="text-3xl font-bold">{event.day}</span>
+                  <span className="text-xs font-bold tracking-tighter opacity-70 uppercase">{event.month}</span>
+                </div>
+
+                <div className="flex-grow">
+                  <span className="text-xs font-bold text-church-600 bg-church-50 px-3 py-1 rounded-full">{event.category}</span>
+                  <h2 className="text-3xl font-serif font-bold text-church-800 mt-3">{event.title}</h2>
+                  <p className="text-slate-500 mt-2 text-lg">{event.description}</p>
+                  
+                  <div className="flex flex-wrap gap-6 mt-6 pt-6 border-t border-slate-100">
+                    <div className="flex items-center text-slate-400 font-medium">
+                      <MapPin className="mr-2 h-4 w-4 text-church-600" />
+                      {event.location}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
+}

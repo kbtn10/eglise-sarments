@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+
+  --color-church-50: #f0f4f8;
+  --color-church-100: #d9e2ec;
+  --color-church-600: #334e68;
+  --color-church-700: #243b53;
+  --color-church-800: #102a43;
+  --color-church-900: #061626;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+}
+
+:root {
+  --background: #fafafa;
+  --foreground: #102a43;
+  
+  /* COULEUR DES BOUTONS */
+  --primary: #102a43;
+  --primary-foreground: #ffffff; /* FORCE LE TEXTE BLANC */
+
+  --border: #e2e8f0;
+  --radius: 0.75rem;
+  
+  /* VARIABLES SHADCN POUR LES POPUPS/MODALES */
+  --popover: #ffffff;
+  --popover-foreground: #102a43;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  /* --- FIX PRÉCIS DASHBOARD --- */
+
+  /* 1. On ne cible QUE les boutons d'onglets actifs, pas le contenu */
+  button[role="tab"][data-state="active"] {
+    background-color: #102a43 !important; /* Bleu church-800 */
+    color: #ffffff !important; /* Texte blanc */
+  }
+
+  /* 2. On s'assure que le contenu des onglets reste sur fond clair */
+  [role="tabpanel"] {
+    background-color: transparent !important;
+    color: inherit !important;
+  }
+
+  /* 3. Force le fond BLANC OPAQUE sur les modales (Dialog) */
+  .fixed.inset-0.z-50.bg-background\/80 { /* L'overlay de la modale */
+    backdrop-filter: blur(4px);
+  }
+  
+  [role="dialog"] {
+    background-color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+  }
+
+  /* 4. Sélection de texte (Bleu clair pour la lecture) */
+  ::selection {
+    background-color: #d9e2ec;
+    color: #102a43;
+  }
+
+  /* 5. Boutons du site toujours blancs sur bleu */
+  .bg-primary {
+    color: #ffffff !important;
+  }
+}
