@@ -88,10 +88,22 @@ const Navbar = () => {
           {/* FORMATION */}
           <DropdownMenu>
             <DropdownMenuTrigger className="flex items-center text-sm font-bold text-slate-600 outline-none hover:text-church-800">
-              Formation <ChevronDown className="ml-1 h-4 w-4 opacity-50" />
+              Formation / Catéchèse <ChevronDown className="ml-1 h-4 w-4 opacity-50" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="bg-white p-2 min-w-[220px] rounded-2xl shadow-2xl border-slate-100">
               <DropdownMenuItem asChild><Link href="/approfondir-la-foi"><Compass className="mr-2 h-4 w-4 text-church-600" /> Approfondir la foi</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/catechese-enfants">Catéchèse des enfants</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/catechumenat-adultes">Catéchuménat des adultes</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/soirees-jesus">Soirées Jésus</Link></DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+        {/* SACREMENTS*/}
+                  <DropdownMenu>
+            <DropdownMenuTrigger className="flex items-center text-sm font-bold text-slate-600 outline-none hover:text-church-800">
+              Sacrements <ChevronDown className="ml-1 h-4 w-4 opacity-50" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="bg-white p-2 min-w-[220px] rounded-2xl shadow-2xl border-slate-100">
               <DropdownMenuItem asChild><Link href="/sacrements/bapteme">Baptême</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link href="/sacrements/mariage">Mariage</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link href="/sacrements/confirmation">Confirmation</Link></DropdownMenuItem>

@@ -88,8 +88,8 @@ export default function ApprofondirFoiPage() {
                     "Si pour vous aussi tout cela n’est pas très clair… ce MOOC gratuit est fait pour vous !"
                   </p>
 
-                  <Button variant="outline" asChild className="border-white text-white hover:bg-white hover:text-church-900 rounded-2xl h-16 px-10 font-bold text-xl transition-all shadow-lg">
-                    <a href="#" target="_blank">S'inscrire au MOOC <ChevronRight className="ml-2 h-6 w-6" /></a>
+                  <Button variant="outline" asChild className="border-white text-church-900 hover:bg-white hover:text-church-600 rounded-2xl h-16 px-10 font-bold text-xl transition-all shadow-lg">
+                    <a href="https://www.catho-bruxelles.be/des-le-28-septembre-mooc-de-la-messe-une-formation-gratuite-pour-vous/" target="_blank">S'inscrire au MOOC <ChevronRight className="ml-2 h-6 w-6" /></a>
                   </Button>
                 </div>
 

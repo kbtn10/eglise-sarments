@@ -93,11 +93,11 @@ export default function ChoralesPage() {
                     phone="02/344.25.05" 
                     email="alain@douxchamps.net"
                   />
-                  <div className="pt-4">
+                  {/* <div className="pt-4">
                     <Button className="w-full bg-church-800 text-white rounded-2xl h-14 font-bold text-lg">
                       Rejoindre la chorale
                     </Button>
-                  </div>
+                  </div> */}
                 </div>
               </div>
 
