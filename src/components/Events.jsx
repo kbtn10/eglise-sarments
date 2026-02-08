@@ -21,7 +21,7 @@ const Events = ({ data }) => {
             <h2 className="text-4xl font-serif font-bold text-church-800">Événements à venir</h2>
             <div className="h-1 w-20 bg-church-600 mt-4 rounded-full"></div>
           </div>
-          <Link href="/events">
+          <Link href="/vie-unite/events">
             <Button variant="ghost" className="text-church-800 font-bold hover:bg-church-100 mt-4 md:mt-0 group">
               Voir tout l'agenda <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Button>
@@ -32,7 +32,7 @@ const Events = ({ data }) => {
         <div className="space-y-6 max-w-4xl mx-auto">
           {displayEvents.map((event) => (
             <Link 
-              href="/events" 
+              href={`/vie-unite/events`} 
               key={event.id}
               className="block group"
             >

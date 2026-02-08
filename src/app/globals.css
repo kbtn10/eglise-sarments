@@ -76,3 +76,16 @@
     color: #ffffff !important;
   }
 }
+
+/* Barre de défilement élégante pour les modales admin */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #102a43; /* Notre bleu church-800 */
+  border-radius: 10px;
+}

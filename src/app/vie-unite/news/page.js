@@ -24,14 +24,14 @@ export default async function NewsPage() {
         <div className="container mx-auto px-4 py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {news?.map((post) => (
-              <Link href={`/news/${post.id}`} key={post.id} className="group">
+              <Link href={`/vie-unite/news/${post.id}`} key={post.id} className="group">
                 <div className="bg-white rounded-[2rem] overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300">
                   <div className="h-64 overflow-hidden">
                     <img 
-                      src={post.image_url} 
-                      alt={post.title} 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                    />
+  src={(post.image_url && post.image_url !== "") ? post.image_url : "https://images.unsplash.com/photo-1544591918-af9c1e4c752c?q=80&w=800"} 
+  alt={post.title} 
+  className="..."
+/>
                   </div>
                   <div className="p-8">
                     <div className="flex items-center gap-2 text-xs font-bold text-church-600 uppercase tracking-widest mb-4">

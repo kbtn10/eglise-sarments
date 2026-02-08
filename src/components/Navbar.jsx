@@ -16,22 +16,10 @@ import {
   SheetTrigger 
 } from "@/components/ui/sheet"
 import { 
-  Menu, 
-  ChevronDown, 
-  ChevronRight, 
-  Home, 
-  Church, 
-  Heart, 
-  Calendar, 
-  Newspaper, 
-  Cross, 
-  HandHeart,
-  MessageCircle,
-  Sun,
-  Mic2,
-  Compass,
-  Users,
-  Info
+  Menu, ChevronDown, ChevronRight, Home, Church, Heart, 
+  Calendar, Newspaper, Cross, HandHeart, MessageCircle,
+  Sun, Mic2, Compass, Users, Info, Droplets, Sparkles, 
+  Activity, Building2, Coins, FileText, Handshake, Mail
 } from "lucide-react"
 
 const Navbar = () => {
@@ -53,7 +41,7 @@ const Navbar = () => {
         </Link>
 
         {/* --- DESKTOP MENU --- */}
-        <div className="hidden lg:flex items-center space-x-6">
+        <div className="hidden lg:flex items-center space-x-5">
           <Link href="/" className="text-sm font-bold text-slate-600 hover:text-church-800 transition-colors">Accueil</Link>
           
           {/* PAROISSES */}
@@ -62,11 +50,11 @@ const Navbar = () => {
               Paroisses <ChevronDown className="ml-1 h-4 w-4 opacity-50" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="bg-white p-2 min-w-[220px] rounded-2xl shadow-2xl border-slate-100">
-              <DropdownMenuItem asChild><Link href="/paroisses/saint-augustin" className="rounded-lg py-3">Saint-Augustin</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/paroisses/saint-denis" className="rounded-lg py-3">Saint-Denis</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/paroisses/saint-pie-x" className="rounded-lg py-3">Saint-Pie X</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/paroisses/sainte-marie-mere-de-dieu" className="rounded-lg py-3">Ste-Marie Mère de Dieu</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/paroisses/saint-cure-d-ars" className="rounded-lg py-3">Saint-Curé d'Ars</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/paroisses/saint-augustin">Saint-Augustin</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/paroisses/saint-denis">Saint-Denis</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/paroisses/saint-pie-x">Saint-Pie X</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/paroisses/sainte-marie-mere-de-dieu">Ste-Marie Mère de Dieu</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/paroisses/saint-cure-d-ars">Saint-Curé d'Ars</Link></DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
 
@@ -76,37 +64,54 @@ const Navbar = () => {
               Vie de l'Unité <ChevronDown className="ml-1 h-4 w-4 opacity-50" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="bg-white p-2 min-w-[240px] rounded-2xl shadow-2xl border-slate-100">
-              <DropdownMenuItem asChild><Link href="/news"><Newspaper className="mr-2 h-4 w-4 text-church-600" /> Actualités</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/events"><Calendar className="mr-2 h-4 w-4 text-church-600" /> Agenda</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/adoration"><Sun className="mr-2 h-4 w-4 text-amber-500" /> Adoration</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/intentions"><Heart className="mr-2 h-4 w-4 text-red-400" /> Intentions de prière</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/funerailles"><Cross className="mr-2 h-4 w-4 text-slate-400" /> Carnet de Deuil</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/chorales"><Mic2 className="mr-2 h-4 w-4 text-blue-500" /> Chorales</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/vie-unite/news"><Newspaper className="mr-2 h-4 w-4 text-church-600" /> Actualités</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/vie-unite/events"><Calendar className="mr-2 h-4 w-4 text-church-600" /> Agenda</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/vie-unite/adoration"><Sun className="mr-2 h-4 w-4 text-amber-500" /> Adoration</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/vie-unite/intentions"><Heart className="mr-2 h-4 w-4 text-red-400" /> Intentions de prière</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/vie-unite/funerailles"><Cross className="mr-2 h-4 w-4 text-slate-400" /> Carnet de Deuil</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/vie-unite/chorales"><Mic2 className="mr-2 h-4 w-4 text-blue-500" /> Chorales</Link></DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
 
           {/* FORMATION */}
           <DropdownMenu>
             <DropdownMenuTrigger className="flex items-center text-sm font-bold text-slate-600 outline-none hover:text-church-800">
-              Formation / Catéchèse <ChevronDown className="ml-1 h-4 w-4 opacity-50" />
+              Formation <ChevronDown className="ml-1 h-4 w-4 opacity-50" />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="bg-white p-2 min-w-[220px] rounded-2xl shadow-2xl border-slate-100">
-              <DropdownMenuItem asChild><Link href="/approfondir-la-foi"><Compass className="mr-2 h-4 w-4 text-church-600" /> Approfondir la foi</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/catechese-enfants">Catéchèse des enfants</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/catechumenat-adultes">Catéchuménat des adultes</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/soirees-jesus">Soirées Jésus</Link></DropdownMenuItem>
+            <DropdownMenuContent align="start" className="bg-white p-2 min-w-[240px] rounded-2xl shadow-2xl border-slate-100">
+              <DropdownMenuItem asChild><Link href="/catechese/approfondir-la-foi"><Compass className="mr-2 h-4 w-4 text-church-600" /> Approfondir la foi</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/catechese/catechese-enfants"><Users className="mr-2 h-4 w-4 text-purple-500" /> Catéchèse enfants</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/catechese/catechumenat-adultes"><Users className="mr-2 h-4 w-4 text-teal-600" /> Catéchuménat adultes</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/catechese/soirees-jesus"><Sparkles className="mr-2 h-4 w-4 text-amber-500" /> Soirées Jésus</Link></DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
 
-        {/* SACREMENTS*/}
-                  <DropdownMenu>
+          {/* SACREMENTS */}
+          <DropdownMenu>
             <DropdownMenuTrigger className="flex items-center text-sm font-bold text-slate-600 outline-none hover:text-church-800">
               Sacrements <ChevronDown className="ml-1 h-4 w-4 opacity-50" />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="bg-white p-2 min-w-[220px] rounded-2xl shadow-2xl border-slate-100">
-              <DropdownMenuItem asChild><Link href="/sacrements/bapteme">Baptême</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/sacrements/mariage">Mariage</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/sacrements/confirmation">Confirmation</Link></DropdownMenuItem>
+            <DropdownMenuContent align="start" className="bg-white p-2 min-w-[240px] rounded-2xl shadow-2xl border-slate-100">
+              <DropdownMenuItem asChild><Link href="/sacrements/bapteme"><Droplets className="mr-2 h-4 w-4 text-blue-500" /> Baptême</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/sacrements/confirmation-communion"><Sparkles className="mr-2 h-4 w-4 text-amber-500" /> Confirmation</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/sacrements/mariage"><Heart className="mr-2 h-4 w-4 text-rose-500" /> Mariage</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/sacrements/reconciliation"><Sun className="mr-2 h-4 w-4 text-amber-400" /> Réconciliation</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/vivre-la-maladie"><Activity className="mr-2 h-4 w-4 text-teal-500" /> Vivre la maladie</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/sacrements/funerailles"><Cross className="mr-2 h-4 w-4 text-slate-500" /> Funérailles</Link></DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          {/* DIVERS */}
+          <DropdownMenu>
+            <DropdownMenuTrigger className="flex items-center text-sm font-bold text-slate-600 outline-none hover:text-church-800">
+              Divers <ChevronDown className="ml-1 h-4 w-4 opacity-50" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="bg-white p-2 min-w-[220px] rounded-2xl shadow-2xl border-slate-100">
+              <DropdownMenuItem asChild><Link href="/divers/location-salle"><Home className="mr-2 h-4 w-4 text-church-600" /> Location de salle</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/divers/equipe-pastorale"><Users className="mr-2 h-4 w-4 text-church-600" /> Équipe Pastorale</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/divers/combien-ca-coute"><Coins className="mr-2 h-4 w-4 text-amber-600" /> Combien ça coûte ?</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/divers/logement-social"><Building2 className="mr-2 h-4 w-4 text-church-600" /> Logement Social</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/divers/demande-certificat"><FileText className="mr-2 h-4 w-4 text-church-600" /> Demande Certificat</Link></DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
 
@@ -115,14 +120,14 @@ const Navbar = () => {
           </Link>
 
           <Link href="/#contact">
-            <Button className="bg-church-800 text-white! rounded-full px-8 font-bold shadow-lg hover:scale-105 transition-transform">
+            <Button className="bg-church-800 text-white! rounded-full px-6 font-bold shadow-lg hover:scale-105 transition-transform">
               Contact
             </Button>
           </Link>
         </div>
 
-        {/* --- MOBILE MENU TRIGGER --- */}
-        <div className="lg:hidden flex items-center gap-4">
+        {/* --- MOBILE MENU --- */}
+        <div className="lg:hidden">
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="h-12 w-12 rounded-2xl bg-slate-50 text-church-800">
@@ -143,18 +148,18 @@ const Navbar = () => {
                 </SheetHeader>
               </div>
 
-              <div className="flex-grow overflow-y-auto px-6 py-8 space-y-8">
+              <div className="flex-grow overflow-y-auto px-6 py-8 space-y-8 custom-scrollbar">
                 
-                {/* Section 1 : Navigation Rapide */}
+                {/* NAVIGATION RAPIDE */}
                 <div className="space-y-1">
                   <MobileNavLink icon={<Home />} href="/" onClick={closeMenu}>Accueil</MobileNavLink>
-                  <MobileNavLink icon={<Newspaper />} href="/news" onClick={closeMenu}>Actualités</MobileNavLink>
-                  <MobileNavLink icon={<Calendar />} href="/events" onClick={closeMenu}>Agenda Complet</MobileNavLink>
+                  <MobileNavLink icon={<Newspaper className="text-church-600" />} href="/vie-unite/news" onClick={closeMenu}>Actualités</MobileNavLink>
+                  <MobileNavLink icon={<Calendar className="text-church-600" />} href="/vie-unite/events" onClick={closeMenu}>Agenda Complet</MobileNavLink>
                 </div>
 
-                {/* Section 2 : Nos Paroisses */}
+                {/* NOS PAROISSES */}
                 <div className="space-y-3">
-                  <p className="px-4 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Clochers de l'Unité</p>
+                  <p className="px-4 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 italic">Nos Clochers</p>
                   <div className="grid grid-cols-1 gap-1">
                     <MobileSubLink href="/paroisses/saint-augustin" onClick={closeMenu}>Saint-Augustin</MobileSubLink>
                     <MobileSubLink href="/paroisses/saint-denis" onClick={closeMenu}>Saint-Denis</MobileSubLink>
@@ -164,28 +169,40 @@ const Navbar = () => {
                   </div>
                 </div>
 
-                {/* Section 3 : Vie de l'Unité */}
+                {/* VIE DE L'UNITÉ */}
                 <div className="space-y-3">
-                  <p className="px-4 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Vie Spirituelle</p>
+                  <p className="px-4 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 italic">Vie Spirituelle</p>
                   <div className="grid gap-1">
-                    <MobileNavLink icon={<Sun className="text-amber-500" />} href="/adoration" onClick={closeMenu}>Adoration</MobileNavLink>
-                    <MobileNavLink icon={<Mic2 className="text-blue-500" />} href="/chorales" onClick={closeMenu}>Chorales</MobileNavLink>
-                    <MobileNavLink icon={<Heart className="text-red-400" />} href="/intentions" onClick={closeMenu}>Intentions de prière</MobileNavLink>
-                    <MobileNavLink icon={<Cross className="text-slate-400" />} href="/funerailles" onClick={closeMenu}>Carnet de deuil</MobileNavLink>
+                    <MobileNavLink icon={<Sun className="text-amber-500" />} href="/vie-unite/adoration" onClick={closeMenu}>Adoration</MobileNavLink>
+                    <MobileNavLink icon={<Mic2 className="text-blue-500" />} href="/vie-unite/chorales" onClick={closeMenu}>Chorales</MobileNavLink>
+                    <MobileNavLink icon={<Heart className="text-red-400" />} href="/vie-unite/intentions" onClick={closeMenu}>Intentions de prière</MobileNavLink>
+                    <MobileNavLink icon={<Cross className="text-slate-400" />} href="/vie-unite/funerailles" onClick={closeMenu}>Carnet de deuil</MobileNavLink>
                   </div>
                 </div>
 
-                {/* Section 4 : Formation & Dons */}
+                {/* SACREMENTS */}
                 <div className="space-y-3">
-                  <p className="px-4 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Formation & Soutien</p>
+                  <p className="px-4 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 italic">Sacrements</p>
                   <div className="grid gap-1">
-                    <MobileNavLink icon={<Compass className="text-church-600" />} href="/approfondir-la-foi" onClick={closeMenu}>Approfondir la foi</MobileNavLink>
+                    <MobileNavLink icon={<Droplets className="text-blue-500" />} href="/sacrements/bapteme" onClick={closeMenu}>Baptême</MobileNavLink>
+                    <MobileNavLink icon={<Sparkles className="text-amber-500" />} href="/sacrements/confirmation-communion" onClick={closeMenu}>Confirmation & Communion</MobileNavLink>
+                    <MobileNavLink icon={<Heart className="text-rose-500" />} href="/sacrements/mariage" onClick={closeMenu}>Mariage</MobileNavLink>
+                    <MobileNavLink icon={<Activity className="text-teal-500" />} href="/vivre-la-maladie" onClick={closeMenu}>Vivre la maladie</MobileNavLink>
+                  </div>
+                </div>
+
+                {/* DIVERS & SOUTIEN */}
+                <div className="space-y-3 pb-8">
+                  <p className="px-4 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 italic">Services & Soutien</p>
+                  <div className="grid gap-1">
+                    <MobileNavLink icon={<Compass className="text-church-600" />} href="/catechese/approfondir-la-foi" onClick={closeMenu}>Approfondir la foi</MobileNavLink>
+                    <MobileNavLink icon={<Home className="text-slate-500" />} href="/divers/location-salle" onClick={closeMenu}>Location de salle</MobileNavLink>
                     <MobileNavLink icon={<HandHeart className="text-amber-600" />} href="/don" onClick={closeMenu}>Faire un don</MobileNavLink>
                   </div>
                 </div>
               </div>
 
-              {/* Footer Mobile */}
+              {/* FOOTER MOBILE */}
               <div className="p-8 bg-slate-50 border-t mt-auto">
                 <Link href="/#contact" onClick={closeMenu}>
                   <Button className="w-full bg-church-800 text-white! rounded-2xl h-16 font-bold text-lg shadow-xl flex items-center justify-center gap-3">
@@ -203,12 +220,12 @@ const Navbar = () => {
   )
 }
 
-// COMPOSANT HELPER : Lien Principal Mobile
+// COMPOSANTS HELPERS MOBILE
 function MobileNavLink({ icon, href, onClick, children }) {
   return (
     <Link href={href} onClick={onClick} className="flex items-center justify-between p-4 rounded-2xl hover:bg-church-50 transition-all group">
       <div className="flex items-center gap-4 text-slate-700 group-hover:text-church-800">
-        <span className="text-church-600/40 group-hover:text-church-600 transition-colors">{icon}</span>
+        <span className="text-church-600/40 group-hover:text-church-600 transition-colors shrink-0">{icon}</span>
         <span className="text-lg font-bold tracking-tight">{children}</span>
       </div>
       <ChevronRight className="h-5 w-5 text-slate-200 group-hover:text-church-600 group-hover:translate-x-1 transition-all" />
@@ -216,7 +233,6 @@ function MobileNavLink({ icon, href, onClick, children }) {
   )
 }
 
-// COMPOSANT HELPER : Sous-Lien Mobile
 function MobileSubLink({ href, onClick, children }) {
   return (
     <Link href={href} onClick={onClick} className="flex items-center gap-3 px-12 py-3 text-slate-500 hover:text-church-800 font-bold text-base transition-colors">

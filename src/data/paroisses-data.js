@@ -104,7 +104,7 @@ export const PAROISSES_DATA = {
       title: "Salle Paroissiale",
       description: "L'unité pastorale dispose d'une salle pour vos événements et rencontres communautaires.",
       linkText: "Détails et réservations",
-      linkUrl: "#", // On pourra lier la page des salles plus tard
+      linkUrl: "/divers/location-salle", // On pourra lier la page des salles plus tard
       icon: "home"
     },
     presentation_links: [
@@ -146,7 +146,7 @@ export const PAROISSES_DATA = {
     },
     presentation_links: [
       { label: "Facebook : Communauté Philippine", url: "https://www.facebook.com" },
-      { label: "Location des salles paroissiales", url: "#" }
+
     ],
     history: {
       title: "Une église cosmopolite",

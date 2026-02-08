@@ -94,14 +94,14 @@ export default async function ParoissePage({ params }) {
       {data.panorama?.description || data.feature_card?.description}
     </p>
     
-    <Button asChild className="bg-white text-church-800 hover:bg-church-50 rounded-full h-12 px-8 font-bold shadow-lg">
+    {/* <Button asChild className="bg-white text-church-800 hover:bg-church-50 rounded-full h-12 px-8 font-bold shadow-lg">
       <a 
         href={data.panorama?.email ? `mailto:${data.panorama.email}` : data.feature_card.linkUrl}
         target="_blank"
       >
         {data.panorama ? `Contacter le Panorama` : data.feature_card.linkText}
       </a>
-    </Button>
+    </Button> */}
   </section>
 )}
 

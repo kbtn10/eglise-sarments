@@ -37,10 +37,10 @@ const Footer = () => {
           <div>
             <h4 className="font-serif text-xl font-bold mb-8 text-church-100 italic">Liens Rapides</h4>
             <ul className="space-y-4">
-              <FooterLink href="/messes">Horaires des Messes</FooterLink>
-              <FooterLink href="/news">Actualités</FooterLink>
-              <FooterLink href="/events">Agenda</FooterLink>
-              <FooterLink href="/intentions">Mur des Intentions</FooterLink>
+              <FooterLink href="/vie-unite/messes">Horaires des Messes</FooterLink>
+              <FooterLink href="/vie-unite/news">Actualités</FooterLink>
+              <FooterLink href="/vie-unite/events">Agenda</FooterLink>
+              <FooterLink href="/vie-unite/intentions">Mur des Intentions</FooterLink>
               <FooterLink href="/don" className="text-amber-400 font-bold">
                 <Heart className="h-4 w-4 inline mr-2 fill-amber-400" /> Soutenir l'Unité
               </FooterLink>

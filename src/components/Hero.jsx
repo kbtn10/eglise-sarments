@@ -29,7 +29,7 @@ const Hero = () => {
         </p>
         
         <div className="mt-12 flex flex-col sm:flex-row gap-5 justify-center">
-  <Link href="/messes">
+  <Link href="/vie-unite/messes">
     <Button size="lg" className="bg-white text-church-900 hover:bg-church-50 rounded-full px-10 text-lg font-bold h-16 shadow-xl transition-all">
       <Clock className="mr-2 h-6 w-6" />
       Horaires des Messes
