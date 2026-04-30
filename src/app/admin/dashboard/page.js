@@ -1,25 +1,37 @@
 "use client"
-import { useEffect, useState, useRef } from "react"
+import { useEffect, useState } from "react"
 import { supabase } from "@/lib/supabase"
 import { useRouter } from "next/navigation"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "sonner"
-import { 
-  LogOut, Plus, Trash2, Edit2, Upload, Mail, CheckCircle, 
-  MessageSquareOff, Cross, Calendar, Newspaper, Heart, 
-  ChevronRight, Eye, User, Clock, Inbox, Mic2, Compass, New, FileText
+import {
+  LogOut, Plus, Trash2, Edit2, Upload, Mail, MessageSquareOff,
+  Cross, Calendar, Newspaper, Heart, Clock, Inbox, FileText,
+  Menu, Check
 } from "lucide-react"
 import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
+  Dialog, DialogContent, DialogHeader, DialogTitle,
 } from "@/components/ui/dialog"
 
+const SECTIONS = [
+  { id: "messages", label: "Messages", icon: Inbox },
+  { id: "news", label: "Actualités", icon: Newspaper },
+  { id: "events", label: "Agenda", icon: Calendar },
+  { id: "intentions", label: "Intentions", icon: Heart },
+  { id: "funerailles", label: "Décès", icon: Cross },
+  { id: "certs", label: "Certificats", icon: FileText },
+]
+
+const inputClass =
+  "h-11 border-[#E2E8F0] rounded-lg px-4 bg-white text-[#1E293B] focus-visible:border-[#3B82F6] focus-visible:ring-[3px] focus-visible:ring-[#3B82F6]/20"
+const textareaClass =
+  "border-[#E2E8F0] rounded-lg px-4 py-3 bg-white text-[#1E293B] focus-visible:border-[#3B82F6] focus-visible:ring-[3px] focus-visible:ring-[#3B82F6]/20"
+
 export default function AdminDashboard() {
+  const router = useRouter()
+
+  // --- AUTH & DATA ---
   const [user, setUser] = useState(null)
   const [messages, setMessages] = useState([])
   const [news, setNews] = useState([])
@@ -27,21 +39,26 @@ export default function AdminDashboard() {
   const [intentions, setIntentions] = useState([])
   const [funerailles, setFunerailles] = useState([])
   const [certificats, setCertificats] = useState([])
-const [selectedCert, setSelectedCert] = useState(null)
-const [isCertOpen, setIsCertOpen] = useState(false)
-  
-  // États pour les modales
-  const [isModalOpen, setIsModalOpen] = useState(false)
-  const [modalType, setModalType] = useState("news") 
-  const [editingItem, setEditingItem] = useState(null) 
-  const [uploading, setUploading] = useState(false)
 
-  // État pour la lecture des messages
+  // --- UI STATE ---
+  const [activeSection, setActiveSection] = useState("messages")
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  // --- MODALS ---
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [modalType, setModalType] = useState("news")
+  const [editingItem, setEditingItem] = useState(null)
+  const [uploading, setUploading] = useState(false)
+  const [selectedFileName, setSelectedFileName] = useState(null)
+
   const [selectedMessage, setSelectedMessage] = useState(null)
   const [isMessageOpen, setIsMessageOpen] = useState(false)
-const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
-const [itemToDelete, setItemToDelete] = useState(null)
-  const router = useRouter()
+
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
+  const [itemToDelete, setItemToDelete] = useState(null)
+
+  const [selectedCert, setSelectedCert] = useState(null)
+  const [isCertOpen, setIsCertOpen] = useState(false)
 
   useEffect(() => {
     const checkUser = async () => {
@@ -62,64 +79,61 @@ const [itemToDelete, setItemToDelete] = useState(null)
     const { data: intent } = await supabase.from('intentions').select('*').order('created_at', { ascending: false })
     const { data: funs } = await supabase.from('funerailles').select('*').order('date_funerailles', { ascending: true })
     const { data: certs } = await supabase.from('demandes_certificat').select('*').order('created_at', { ascending: false })
-setCertificats(certs || [])
-    
+
     setMessages(msg || [])
     setNews(nw || [])
     setEvents(ev || [])
     setIntentions(intent || [])
     setFunerailles(funs || [])
+    setCertificats(certs || [])
   }
 
-  // --- LOGIQUE D'UPLOAD ---
+  // --- IMAGE UPLOAD ---
   async function uploadImage(file) {
     if (!file) return null
     const fileExt = file.name.split('.').pop()
     const fileName = `${Math.random()}.${fileExt}`
-    const { data, error } = await supabase.storage.from('images').upload(fileName, file)
+    const { error } = await supabase.storage.from('images').upload(fileName, file)
     if (error) throw error
     const { data: { publicUrl } } = supabase.storage.from('images').getPublicUrl(fileName)
     return publicUrl
   }
 
+  // --- DELETE FLOW ---
   const triggerDelete = (table, id, label) => {
-  setItemToDelete({ table, id, label })
-  setIsDeleteModalOpen(true)
-}
-
-// 2. On exécute la suppression réelle
-const confirmDelete = async () => {
-  if (!itemToDelete) return
-  
-  const { table, id } = itemToDelete
-  const { error } = await supabase.from(table).delete().eq('id', id)
-
-  if (error) {
-    toast.error("Erreur lors de la suppression")
-  } else {
-    toast.success("Élément supprimé définitivement")
-    fetchData()
+    setItemToDelete({ table, id, label })
+    setIsDeleteModalOpen(true)
   }
-  
-  setIsDeleteModalOpen(false)
-  setItemToDelete(null)
-}
+  const confirmDelete = async () => {
+    if (!itemToDelete) return
+    const { table, id } = itemToDelete
+    const { error } = await supabase.from(table).delete().eq('id', id)
+    if (error) toast.error("Erreur lors de la suppression")
+    else {
+      toast.success("Élément supprimé définitivement")
+      fetchData()
+    }
+    setIsDeleteModalOpen(false)
+    setItemToDelete(null)
+    if (isMessageOpen) setIsMessageOpen(false)
+    if (isCertOpen) setIsCertOpen(false)
+  }
 
-  // --- LOGIQUE SAUVEGARDE ---
+  // --- SAVE FLOW ---
   const handleSave = async (e) => {
-    e.preventDefault();
-    setUploading(true);
-    const formData = new FormData(e.target);
+    e.preventDefault()
+    setUploading(true)
+    const formData = new FormData(e.target)
     try {
-      let payload = {};
-      let table = "";
+      let payload = {}
+      let table = ""
 
       if (modalType === "news") {
-        table = "news";
-        let imageUrl = formData.get('image_url');
-        const imageFile = formData.get('image_file');
+        table = "news"
+        let imageUrl = formData.get('image_url')
+        const imageFile = formData.get('image_file')
         if (imageFile && imageFile.size > 0) {
-          imageUrl = await uploadImage(imageFile);
+          imageUrl = await uploadImage(imageFile)
         }
         payload = {
           title: formData.get('title'),
@@ -128,10 +142,9 @@ const confirmDelete = async () => {
           category: formData.get('category'),
           image_url: imageUrl || null,
           is_featured: formData.get('is_featured') === 'on'
-        };
-      } 
-      else if (modalType === "event") {
-        table = "events";
+        }
+      } else if (modalType === "event") {
+        table = "events"
         payload = {
           title: formData.get('title'),
           description: formData.get('description'),
@@ -140,498 +153,846 @@ const confirmDelete = async () => {
           day: formData.get('day'),
           month: formData.get('month'),
           event_date: formData.get('event_date')
-        };
-      } 
-      else if (modalType === "funerailles") {
-        table = "funerailles";
+        }
+      } else if (modalType === "funerailles") {
+        table = "funerailles"
         payload = {
           nom_defunt: formData.get('nom_defunt'),
           date_funerailles: formData.get('date_funerailles'),
           heure: formData.get('heure'),
           lieu: formData.get('lieu')
-        };
+        }
       }
 
       if (editingItem) {
-        await supabase.from(table).update(payload).eq('id', editingItem.id);
-        toast.success("Modifié avec succès");
+        await supabase.from(table).update(payload).eq('id', editingItem.id)
+        toast.success("Modifié avec succès")
       } else {
-        await supabase.from(table).insert([payload]);
-        toast.success("Ajouté avec succès");
+        await supabase.from(table).insert([payload])
+        toast.success("Ajouté avec succès")
       }
-
-      setIsModalOpen(false);
-      fetchData();
+      setIsModalOpen(false)
+      fetchData()
     } catch (err) {
-      toast.error("Erreur de sauvegarde");
+      toast.error("Erreur de sauvegarde")
     } finally {
-      setUploading(false);
+      setUploading(false)
     }
-  };
+  }
 
   const openModal = (type, item = null) => {
     setModalType(type)
     setEditingItem(item)
+    setSelectedFileName(null)
     setIsModalOpen(true)
   }
 
-  const deleteItem = async (table, id) => {
-    if(!confirm("Êtes-vous sûr de vouloir supprimer cet élément ?")) return
-    await supabase.from(table).delete().eq('id', id)
-    fetchData()
-  }
-
-  // --- ACTIONS MESSAGES ---
   const viewMessage = (msg) => {
     setSelectedMessage(msg)
     setIsMessageOpen(true)
   }
 
-  if (!user) return <div className="flex h-screen items-center justify-center font-serif text-church-800 italic animate-pulse">Chargement sécurisé...</div>
+  const handleSignOut = async () => {
+    await supabase.auth.signOut()
+    router.push("/admin/login")
+  }
+
+  const handleNavigate = (sectionId) => {
+    setActiveSection(sectionId)
+    setMobileMenuOpen(false)
+  }
+
+  if (!user) {
+    return (
+      <div className="flex h-screen items-center justify-center bg-[#F8FAFC]">
+        <div className="text-[#64748B] animate-pulse">Chargement sécurisé...</div>
+      </div>
+    )
+  }
+
+  const activeLabel = SECTIONS.find(s => s.id === activeSection)?.label || ""
+  const userInitial = (user.email?.[0] || "?").toUpperCase()
+  const userName = user.email?.split('@')[0] || "Admin"
+
+  const NavItem = ({ section }) => {
+    const Icon = section.icon
+    const isActive = activeSection === section.id
+    return (
+      <button
+        onClick={() => handleNavigate(section.id)}
+        className={
+          "w-full flex items-center gap-3 py-3 text-sm font-medium transition-colors duration-200 border-l-[3px] " +
+          (isActive
+            ? "bg-[#1E293B] text-white border-[#3B82F6] pl-[17px] pr-5"
+            : "text-[#94A3B8] hover:bg-[#1E293B] hover:text-white border-transparent pl-[17px] pr-5")
+        }
+      >
+        <Icon className="h-4 w-4" />
+        {section.label}
+      </button>
+    )
+  }
+
+  const SidebarContent = (
+    <div className="flex flex-col h-full bg-[#0F172A] text-white">
+      <div className="bg-[#1E293B] px-5 py-5 flex items-center gap-3">
+        <div className="bg-[#3B82F6] p-2 rounded-lg text-white shrink-0">
+          <Inbox className="h-5 w-5" />
+        </div>
+        <div className="min-w-0">
+          <p className="text-sm font-semibold text-white truncate">Espace Secrétariat</p>
+          <p className="text-[11px] text-[#94A3B8] truncate">Sarments Forestois</p>
+        </div>
+      </div>
+      <nav className="flex-1 py-4 space-y-1 overflow-y-auto">
+        {SECTIONS.map(s => <NavItem key={s.id} section={s} />)}
+      </nav>
+      <div className="border-t border-[#334155] p-3">
+        <button
+          onClick={handleSignOut}
+          className="w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-[#94A3B8] hover:bg-[#1E293B] hover:text-white rounded-lg transition-colors"
+        >
+          <LogOut className="h-4 w-4" />
+          Déconnexion
+        </button>
+      </div>
+    </div>
+  )
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] pb-20">
-      {/* HEADER AMÉLIORÉ */}
-      <header className="bg-white border-b border-slate-200 p-4 px-8 flex justify-between items-center sticky top-0 z-30 shadow-sm">
-        <div className="flex items-center gap-3">
-            <div className="bg-church-800 p-2 rounded-lg text-white">
-                <Inbox className="h-5 w-5" />
-            </div>
-            <h1 className="font-serif font-bold text-xl text-slate-800">Espace Secrétariat</h1>
-        </div>
-        <Button variant="ghost" onClick={() => supabase.auth.signOut().then(() => router.push("/admin/login"))} className="text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all">
-          <LogOut className="mr-2 h-4 w-4" /> Déconnexion
-        </Button>
-      </header>
+    <div className="min-h-screen bg-[#F8FAFC]">
+      {/* === SIDEBAR DESKTOP === */}
+      <aside className="hidden md:block fixed inset-y-0 left-0 w-[260px] z-40">
+        {SidebarContent}
+      </aside>
 
-      <main className="container mx-auto mt-8 px-4 max-w-6xl">
-        <Tabs defaultValue="messages">
-          <TabsList className="flex overflow-x-auto justify-start mb-8 h-16 bg-white border border-slate-200 shadow-sm p-1.5 rounded-2xl gap-1">
-            <TabsTrigger value="messages" className="rounded-xl px-6 font-bold flex gap-2 items-center data-[state=active]:bg-church-800 data-[state=active]:text-white!">
-               <Mail className="h-4 w-4" /> Messages
-            </TabsTrigger>
-            <TabsTrigger value="news" className="rounded-xl px-6 font-bold flex gap-2 items-center data-[state=active]:bg-church-800 data-[state=active]:text-white!">
-               <Newspaper className="h-4 w-4" /> Actualités
-            </TabsTrigger>
-            <TabsTrigger value="events" className="rounded-xl px-6 font-bold flex gap-2 items-center data-[state=active]:bg-church-800 data-[state=active]:text-white!">
-               <Calendar className="h-4 w-4" /> Agenda
-            </TabsTrigger>
-            <TabsTrigger value="intentions" className="rounded-xl px-6 font-bold flex gap-2 items-center data-[state=active]:bg-church-800 data-[state=active]:text-white!">
-               <Heart className="h-4 w-4" /> Intentions
-            </TabsTrigger>
-            <TabsTrigger value="funerailles" className="rounded-xl px-6 font-bold flex gap-2 items-center data-[state=active]:bg-church-800 data-[state=active]:text-white!">
-               <Cross className="h-4 w-4" /> Décès
-            </TabsTrigger>
-            <TabsTrigger value="certs" className="rounded-xl px-6 font-bold flex gap-2 items-center data-[state=active]:bg-church-800 data-[state=active]:text-white!">
-   <FileText className="h-4 w-4" /> Certificats
-</TabsTrigger>
-          </TabsList>
+      {/* === SIDEBAR MOBILE === */}
+      {mobileMenuOpen && (
+        <div
+          className="md:hidden fixed inset-0 bg-black/40 z-40 animate-in fade-in duration-200"
+          onClick={() => setMobileMenuOpen(false)}
+        />
+      )}
+      <aside
+        className={
+          "md:hidden fixed inset-y-0 left-0 w-[260px] z-50 transition-transform duration-200 " +
+          (mobileMenuOpen ? "translate-x-0" : "-translate-x-full")
+        }
+      >
+        {SidebarContent}
+      </aside>
 
-          {/* TAB : MESSAGES (INBOX STYLE) */}
-          <TabsContent value="messages" className="space-y-4 outline-none">
-            <div className="flex justify-between items-center mb-6">
-                <h2 className="text-2xl font-serif font-bold text-slate-800">Boîte de réception</h2>
-                <span className="bg-church-50 text-church-800 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest">{messages.length} messages</span>
+      {/* === MAIN === */}
+      <div className="md:ml-[260px] flex flex-col min-h-screen">
+        <header className="sticky top-0 h-16 bg-white border-b border-[#E2E8F0] flex items-center justify-between px-4 md:px-8 z-30">
+          <div className="flex items-center gap-3">
+            <button
+              className="md:hidden p-2 -ml-2 text-[#64748B] hover:text-[#1E293B] transition-colors"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Ouvrir le menu"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+            <h1 className="text-2xl font-semibold text-[#1E293B]">{activeLabel}</h1>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="hidden sm:block text-right">
+              <p className="text-sm font-medium text-[#1E293B] leading-tight">{userName}</p>
+              <p className="text-xs text-[#64748B] leading-tight">Admin</p>
             </div>
-            
-            {messages.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-32 bg-white rounded-[2.5rem] border-2 border-dashed border-slate-200 text-slate-400">
-                <MessageSquareOff className="h-16 w-16 mb-4 opacity-10" />
-                <p className="font-serif italic text-lg">Votre boîte est vide.</p>
-              </div>
-            ) : (
-              <div className="bg-white rounded-[2rem] shadow-sm border border-slate-200 overflow-hidden divide-y divide-slate-100">
-                {messages.map(msg => (
-                  <div 
-                    key={msg.id} 
-                    onClick={() => viewMessage(msg)}
-                    className="flex items-center gap-4 p-5 hover:bg-slate-50 cursor-pointer transition-colors group"
-                  >
-                    <div className="h-10 w-10 rounded-full bg-church-50 flex items-center justify-center text-church-800 font-bold shrink-0">
-                      {msg.nom[0].toUpperCase()}
-                    </div>
-                    <div className="flex-grow min-w-0">
-                      <div className="flex justify-between items-baseline mb-1">
-                        <p className="font-bold text-slate-900 truncate">{msg.nom}</p>
-                        <span className="text-[11px] text-slate-400 font-medium whitespace-nowrap">
-                            {new Date(msg.created_at).toLocaleDateString()}
-                        </span>
-                      </div>
-                      <p className="text-sm text-slate-500 truncate italic">"{msg.message}"</p>
-                    </div>
-                    <ChevronRight className="h-4 w-4 text-slate-300 group-hover:text-church-800 transition-all group-hover:translate-x-1" />
-                  </div>
-                ))}
-              </div>
-            )}
-          </TabsContent>
+            <div className="h-9 w-9 rounded-full bg-[#3B82F6] text-white flex items-center justify-center text-sm font-semibold">
+              {userInitial}
+            </div>
+          </div>
+        </header>
 
-          {/* TAB : ACTUALITÉS (GRID STYLE) */}
-          <TabsContent value="news" className="outline-none">
-            <div className="flex justify-between items-center mb-8">
-              <h2 className="text-2xl font-serif font-bold text-slate-800">Dernières Actualités</h2>
-              <Button onClick={() => openModal("news")} className="bg-church-800 text-white! rounded-2xl h-12 px-6 font-bold shadow-lg">
-                <Plus className="mr-2" /> Créer une news
-              </Button>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {news.map(item => (
-                <div key={item.id} className="bg-white p-5 rounded-2xl flex items-center justify-between border border-slate-200 shadow-sm hover:shadow-md transition-all">
-                  <div className="flex items-center gap-4 min-w-0">
-                    <img 
-                        src={(item.image_url && item.image_url !== "") ? item.image_url : "https://placehold.co/100x100?text=News"} 
-                        className="w-14 h-14 rounded-xl object-cover shrink-0" 
-                        alt=""
-                    />
-                    <div className="truncate">
-                      <p className="font-bold text-slate-800 truncate">{item.title}</p>
-                      <span className="text-[10px] font-black uppercase text-slate-400 tracking-wider">{item.category}</span>
-                    </div>
-                  </div>
-                  <div className="flex gap-1">
-                    <Button variant="ghost" size="icon" onClick={() => openModal("news", item)} className="text-slate-400 hover:text-church-800"><Edit2 className="h-4 w-4" /></Button>
-                    <Button variant="ghost" size="icon" onClick={() => triggerDelete('news', item.id, item.title)}  className="text-slate-400 hover:text-red-500"><Trash2 className="h-4 w-4" /></Button>
-                  </div>
+        <main key={activeSection} className="p-4 md:p-8 flex-1 animate-in fade-in duration-300">
+          {activeSection === "messages" && (
+            <MessagesSection messages={messages} onView={viewMessage} />
+          )}
+          {activeSection === "news" && (
+            <NewsSection
+              news={news}
+              onCreate={() => openModal("news")}
+              onEdit={(item) => openModal("news", item)}
+              onDelete={(item) => triggerDelete('news', item.id, item.title)}
+            />
+          )}
+          {activeSection === "events" && (
+            <EventsSection
+              events={events}
+              onCreate={() => openModal("event")}
+              onEdit={(item) => openModal("event", item)}
+              onDelete={(item) => triggerDelete('events', item.id, item.title)}
+            />
+          )}
+          {activeSection === "intentions" && (
+            <IntentionsSection
+              intentions={intentions}
+              onApprove={async (id) => {
+                await supabase.from('intentions').update({ is_approved: true }).eq('id', id)
+                fetchData()
+              }}
+              onDelete={(item) => triggerDelete('intentions', item.id, item.texte)}
+            />
+          )}
+          {activeSection === "funerailles" && (
+            <FuneraillesSection
+              funerailles={funerailles}
+              onCreate={() => openModal("funerailles")}
+              onEdit={(item) => openModal("funerailles", item)}
+              onDelete={(item) => triggerDelete('funerailles', item.id, item.nom_defunt)}
+            />
+          )}
+          {activeSection === "certs" && (
+            <CertsSection
+              certificats={certificats}
+              onView={(c) => { setSelectedCert(c); setIsCertOpen(true) }}
+              onMarkDone={async (id) => {
+                await supabase.from('demandes_certificat').update({ est_traite: true }).eq('id', id)
+                fetchData()
+              }}
+              onDelete={(c) => triggerDelete('demandes_certificat', c.id, `Demande de ${c.nom}`)}
+            />
+          )}
+        </main>
+      </div>
+
+      {/* === MODAL: VIEW MESSAGE === */}
+      <Dialog open={isMessageOpen} onOpenChange={setIsMessageOpen}>
+        <DialogContent className="bg-white rounded-xl max-w-2xl p-0 overflow-hidden border-none max-h-[90vh] flex flex-col">
+          <div className="overflow-y-auto p-8 custom-scrollbar">
+            <DialogHeader className="mb-6">
+              <div className="flex items-center gap-4 text-left">
+                <div className="h-12 w-12 rounded-full bg-[#3B82F6] text-white flex items-center justify-center text-lg font-semibold shrink-0">
+                  {selectedMessage?.nom?.[0]?.toUpperCase() || "?"}
                 </div>
-              ))}
-            </div>
-          </TabsContent>
-
-          {/* TAB : AGENDA (LIST STYLE) */}
-          <TabsContent value="events" className="outline-none">
-            <div className="flex justify-between items-center mb-8">
-              <h2 className="text-2xl font-serif font-bold text-slate-800">Agenda de l'Unité</h2>
-              <Button onClick={() => openModal("event")} className="bg-church-800 text-white! rounded-2xl h-12 px-6 font-bold">
-                <Plus className="mr-2" /> Ajouter un événement
-              </Button>
-            </div>
-            <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden divide-y divide-slate-100 shadow-sm">
-              {events.map(ev => (
-                <div key={ev.id} className="flex items-center justify-between p-5 hover:bg-slate-50 transition-colors">
-                  <div className="flex items-center gap-6">
-                    <div className="bg-church-50 text-church-800 h-14 w-14 rounded-xl flex flex-col items-center justify-center font-black leading-none shrink-0 border border-church-100">
-                        <span className="text-lg">{ev.day}</span>
-                        <span className="text-[9px] uppercase">{ev.month}</span>
-                    </div>
-                    <div>
-                      <p className="font-bold text-slate-800 text-lg">{ev.title}</p>
-                      <p className="text-sm text-slate-400 flex items-center gap-1"><Clock className="h-3 w-3" /> {ev.location}</p>
-                    </div>
-                  </div>
-                  <div className="flex gap-1">
-                    <Button variant="ghost" size="icon" onClick={() => openModal("event", ev)} className="text-slate-400 hover:text-church-800"><Edit2 className="h-4 w-4" /></Button>
-                    <Button variant="ghost" size="icon" onClick={() => triggerDelete('events', ev.id, ev.title)} className="text-slate-400 hover:text-red-500"><Trash2 className="h-4 w-4" /></Button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </TabsContent>
-
-          {/* TAB : MODÉRATION INTENTIONS */}
-          <TabsContent value="intentions" className="space-y-6 outline-none">
-            <h2 className="text-2xl font-serif font-bold text-slate-800 italic">Intentions en attente de validation</h2>
-            <div className="grid gap-4">
-              {intentions.filter(i => !i.is_approved).map(int => (
-                <div key={int.id} className="bg-white p-8 rounded-[2rem] border border-slate-200 shadow-sm relative group overflow-hidden">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-church-50 -mr-16 -mt-16 rounded-full opacity-50"></div>
-                  <p className="font-serif italic text-xl text-slate-700 leading-relaxed relative z-10">"{int.texte}"</p>
-                  <div className="mt-6 flex justify-between items-center relative z-10 pt-6 border-t border-slate-50">
-                    <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">Envoyé par {int.prenom}</span>
-                    <div className="flex gap-2">
-                      <Button onClick={() => supabase.from('intentions').update({is_approved: true}).eq('id', int.id).then(fetchData)} className="bg-green-600 text-white! rounded-xl font-bold h-10 px-6">Approuver</Button>
-                      <Button onClick={() => triggerDelete('intentions', int.id, int.texte)} variant="ghost" className="text-slate-300 hover:text-red-500"><Trash2 className="h-5 w-5" /></Button>
-                    </div>
-                  </div>
-                </div>
-              ))}
-              {intentions.filter(i => !i.is_approved).length === 0 && <p className="text-slate-400 text-center py-20 italic">Rien à modérer pour l'instant.</p>}
-            </div>
-          </TabsContent>
-
-          {/* TAB : FUNÉRAILLES */}
-          <TabsContent value="funerailles" className="outline-none">
-            <div className="flex justify-between items-center mb-8">
-              <h2 className="text-2xl font-serif font-bold text-slate-800">Annonces de décès</h2>
-              <Button onClick={() => openModal("funerailles")} className="bg-church-800 text-white! rounded-2xl h-12 px-6 font-bold shadow-lg">
-                <Plus className="mr-2" /> Signaler un décès
-              </Button>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {funerailles.map(f => (
-                <div key={f.id} className="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm relative group">
-                  <div className="bg-slate-50 p-4 rounded-2xl mb-4 inline-block"><Cross className="h-6 w-6 text-slate-300" /></div>
-                  <h3 className="text-xl font-bold text-slate-800 mb-2">{f.nom_defunt}</h3>
-                  <p className="text-sm text-slate-500 leading-relaxed mb-6">
-                     Célébration le {new Date(f.date_funerailles).toLocaleDateString()} <br /> 
-                     à <strong>{f.heure}</strong> — Église {f.lieu}
+                <div className="min-w-0">
+                  <DialogTitle className="text-xl font-semibold text-[#1E293B] truncate">
+                    {selectedMessage?.nom}
+                  </DialogTitle>
+                  <p className="text-sm text-[#64748B] flex items-center gap-1.5 mt-0.5 truncate">
+                    <Mail className="h-3.5 w-3.5 shrink-0" /> {selectedMessage?.email}
                   </p>
-                  <div className="flex justify-end gap-1 border-t border-slate-50 pt-4">
-                    <Button variant="ghost" size="icon" onClick={() => openModal("funerailles", f)} className="text-slate-300 hover:text-church-800"><Edit2 className="h-4 w-4" /></Button>
-                    <Button variant="ghost" size="icon" onClick={() => triggerDelete('funerailles', f.id, f.nom_defunt)} className="text-slate-300 hover:text-red-500"><Trash2 className="h-4 w-4" /></Button>
-                  </div>
                 </div>
-              ))}
+              </div>
+            </DialogHeader>
+            <div className="text-xs text-[#94A3B8] flex items-center gap-1.5 border-y border-[#E2E8F0] py-2.5 mb-6">
+              <Clock className="h-3 w-3" /> Reçu le {selectedMessage?.created_at && new Date(selectedMessage.created_at).toLocaleString()}
             </div>
-          </TabsContent>
-
-          <TabsContent value="certs" className="space-y-6 outline-none">
-    <h2 className="text-2xl font-serif font-bold text-slate-800">Demandes de Certificats</h2>
-    <div className="grid gap-4">
-        {certificats.map(c => (
-            <div key={c.id} className={`bg-white p-6 rounded-3xl border shadow-sm flex justify-between items-center ${c.est_traite ? 'opacity-50 grayscale' : 'border-slate-200'}`}>
-                <div>
-                    <div className="flex items-center gap-2 mb-2">
-                        <span className={`h-2 w-2 rounded-full ${c.est_traite ? 'bg-slate-400' : 'bg-green-500 animate-pulse'}`}></span>
-                        <p className="font-bold text-slate-900">{c.prenom} {c.nom}</p>
-                    </div>
-                    <p className="text-xs text-slate-400">Pour : <span className="text-church-600 font-bold">{c.motif}</span></p>
-                    <p className="text-[10px] text-slate-300 mt-1 uppercase">Demande reçue le {new Date(c.created_at).toLocaleDateString()}</p>
-                </div>
-                <div className="flex gap-2">
- <Button 
-    variant="outline"
-    onClick={() => {
-        setSelectedCert(c);
-        setIsCertOpen(true);
-    }}
-    className="rounded-xl h-10 border-slate-200"
->
-    Détails
-</Button>
-                    {!c.est_traite && (
-                        <Button 
-                            onClick={() => supabase.from('demandes_certificat').update({est_traite: true}).eq('id', c.id).then(fetchData)}
-                            className="bg-church-800 text-white! rounded-xl h-10"
-                        >Marquer comme fait</Button>
-                    )}
-                    <Button variant="ghost" onClick={() => triggerDelete('demandes_certificat', c.id, `Demande de ${c.nom}`)} className="text-red-400"><Trash2 className="h-5 w-5" /></Button>
-                </div>
+            <div className="bg-[#F8FAFC] p-6 rounded-xl text-[#1E293B] leading-relaxed border border-[#E2E8F0] whitespace-pre-wrap">
+              {selectedMessage?.message}
             </div>
-        ))}
-        {certificats.length === 0 && <p className="text-center py-20 text-slate-400 italic">Aucune demande reçue.</p>}
-    </div>
-</TabsContent>
-        </Tabs>
-      </main>
-
-{/* --- MODALE DE LECTURE MESSAGE CORRIGÉE --- */}
-<Dialog open={isMessageOpen} onOpenChange={setIsMessageOpen}>
-  <DialogContent className="bg-white! rounded-[2.5rem] max-w-2xl p-0 overflow-hidden border-none shadow-3xl max-h-[90vh] flex flex-col">
-    {/* Conteneur défilable */}
-    <div className="overflow-y-auto p-8 md:p-12 custom-scrollbar">
-      <DialogHeader className="mb-8">
-        <div className="flex items-center gap-4 mb-4">
-          <div className="h-16 w-16 rounded-3xl bg-church-50 flex items-center justify-center text-church-800 font-black text-2xl">
-            {selectedMessage?.nom?.[0].toUpperCase()}
+            <div className="mt-6 flex justify-end gap-3">
+              <button
+                onClick={() => setIsMessageOpen(false)}
+                className="bg-transparent border border-[#E2E8F0] text-[#64748B] hover:bg-[#F1F5F9] rounded-lg px-5 h-11 font-medium transition-colors"
+              >
+                Fermer
+              </button>
+              <button
+                onClick={() => triggerDelete('messages', selectedMessage.id, `Message de ${selectedMessage.nom}`)}
+                className="bg-[#EF4444] hover:bg-[#DC2626] text-white rounded-lg px-5 h-11 font-medium transition-colors inline-flex items-center gap-2"
+              >
+                <Trash2 className="h-4 w-4" /> Supprimer
+              </button>
+            </div>
           </div>
-          <div>
-             <DialogTitle className="text-3xl font-serif font-bold text-slate-900">{selectedMessage?.nom}</DialogTitle>
-             <p className="text-church-600 font-bold flex items-center gap-1 mt-1 text-sm">
-                <Mail className="h-3 w-3" /> {selectedMessage?.email}
-             </p>
-          </div>
-        </div>
-        <div className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-300 flex items-center gap-2 border-y border-slate-50 py-3">
-           <Clock className="h-3 w-3" /> Reçu le {new Date(selectedMessage?.created_at).toLocaleString()}
-        </div>
-      </DialogHeader>
+        </DialogContent>
+      </Dialog>
 
-      <div className="bg-slate-50 p-8 rounded-[2rem] text-lg text-slate-700 leading-relaxed italic border border-slate-100">
-         {selectedMessage?.message}
-      </div>
+      {/* === MODAL: CREATE/EDIT === */}
+      <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+        <DialogContent className="bg-white rounded-xl max-w-xl p-0 border-none overflow-hidden max-h-[90vh] flex flex-col">
+          <div className="overflow-y-auto p-8 custom-scrollbar">
+            <DialogHeader className="mb-6">
+              <DialogTitle className="text-xl font-semibold text-[#1E293B] text-left">
+                {editingItem ? "Modifier" : "Nouveau contenu"}
+              </DialogTitle>
+            </DialogHeader>
 
-      <div className="mt-8 flex justify-end gap-3">
-          <Button variant="ghost" onClick={() => setIsMessageOpen(false)} className="rounded-xl px-8 h-12 font-bold text-slate-400">Fermer</Button>
-          <Button 
-              onClick={() => triggerDelete('messages', selectedMessage.id, `Message de ${selectedMessage.nom}`)}  
-              className="bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded-xl px-8 h-12 font-bold transition-all"
-          >
-              <Trash2 className="mr-2 h-4 w-4" /> Supprimer
-          </Button>
-      </div>
-    </div>
-  </DialogContent>
-</Dialog>
-
-      {/* --- MODALE UNIQUE CRUD (ADD & EDIT) --- */}
-<Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-  <DialogContent className="bg-white! p-0 border-none shadow-2xl rounded-[2.5rem] max-w-lg overflow-hidden max-h-[90vh] flex flex-col">
-    {/* Conteneur défilable */}
-    <div className="p-10 bg-white overflow-y-auto custom-scrollbar">
-      <DialogHeader className="mb-8">
-        <DialogTitle className="font-serif text-3xl text-church-800">
-          {editingItem ? "Mise à jour" : "Nouveau contenu"}
-        </DialogTitle>
-      </DialogHeader>
-
-            <form onSubmit={handleSave} className="space-y-5 pb-4">
+            <form onSubmit={handleSave} className="space-y-5">
               {modalType === "news" && (
                 <>
-                  <div className="space-y-1"><label className="text-[10px] font-black uppercase text-slate-400 px-1 tracking-widest">Titre de la news</label><Input name="title" defaultValue={editingItem?.title} required className="rounded-xl h-12" /></div>
-                  <div className="space-y-1"><label className="text-[10px] font-black uppercase text-slate-400 px-1 tracking-widest">Résumé home page</label><Textarea name="excerpt" defaultValue={editingItem?.excerpt} required className="h-20 rounded-xl" /></div>
-                  <div className="space-y-1"><label className="text-[10px] font-black uppercase text-slate-400 px-1 tracking-widest">Contenu complet</label><Textarea name="content" defaultValue={editingItem?.content} required className="min-h-[200px] rounded-xl text-base" /></div>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-1"><label className="text-[10px] font-black uppercase text-slate-400 px-1 tracking-widest">Catégorie</label><Input name="category" defaultValue={editingItem?.category} required className="rounded-xl h-12" /></div>
-                    <div className="flex items-center gap-2 pt-4"><input type="checkbox" name="is_featured" defaultChecked={editingItem?.is_featured} id="feat" className="h-5 w-5 rounded-md" /><label htmlFor="feat" className="font-bold text-sm text-slate-700">À la une</label></div>
+                  <FormField label="Titre">
+                    <Input name="title" defaultValue={editingItem?.title} required className={inputClass} />
+                  </FormField>
+                  <FormField label="Résumé">
+                    <Textarea name="excerpt" defaultValue={editingItem?.excerpt} required className={`min-h-[80px] ${textareaClass}`} />
+                  </FormField>
+                  <FormField label="Contenu complet">
+                    <Textarea name="content" defaultValue={editingItem?.content} required className={`min-h-[160px] ${textareaClass}`} />
+                  </FormField>
+                  <div className="grid grid-cols-2 gap-4 items-end">
+                    <FormField label="Catégorie">
+                      <Input name="category" defaultValue={editingItem?.category} required className={inputClass} />
+                    </FormField>
+                    <div className="flex items-center gap-2 h-11">
+                      <input
+                        type="checkbox"
+                        name="is_featured"
+                        defaultChecked={editingItem?.is_featured}
+                        id="feat"
+                        className="h-4 w-4 rounded accent-[#3B82F6]"
+                      />
+                      <label htmlFor="feat" className="text-sm font-medium text-[#475569]">À la une</label>
+                    </div>
                   </div>
-                  <div className="p-5 bg-slate-50 rounded-2xl border border-slate-100 space-y-4">
-                    <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Image de l'article</p>
-                    <input type="file" name="image_file" accept="image/*" className="text-xs w-full file:bg-white file:border file:border-slate-200 file:rounded-lg file:px-4 file:py-2 file:mr-4" />
-                    <Input name="image_url" defaultValue={editingItem?.image_url} placeholder="Ou coller une URL ici" className="h-10 text-xs bg-white" />
-                  </div>
+                  <FormField label="Image de l'article">
+                    <label
+                      htmlFor="news-image-upload"
+                      className="block cursor-pointer border-2 border-dashed border-[#CBD5E1] hover:border-[#3B82F6] rounded-xl bg-[#F8FAFC] p-6 text-center transition-colors"
+                    >
+                      <Upload className="h-6 w-6 mx-auto mb-2 text-[#64748B]" />
+                      <p className="text-sm text-[#64748B]">
+                        {selectedFileName || "Cliquer ou glisser une image"}
+                      </p>
+                    </label>
+                    <input
+                      id="news-image-upload"
+                      type="file"
+                      name="image_file"
+                      accept="image/*"
+                      className="sr-only"
+                      onChange={(e) => setSelectedFileName(e.target.files?.[0]?.name || null)}
+                    />
+                    <Input
+                      name="image_url"
+                      defaultValue={editingItem?.image_url}
+                      placeholder="Ou coller une URL d'image"
+                      className={`${inputClass} mt-3 text-sm`}
+                    />
+                  </FormField>
                 </>
               )}
 
               {modalType === "event" && (
                 <>
-                  <Input name="title" defaultValue={editingItem?.title} placeholder="Nom de l'événement" required className="h-12 rounded-xl" />
-                  <Input name="location" defaultValue={editingItem?.location} placeholder="Lieu et Heure" required className="h-12 rounded-xl" />
+                  <FormField label="Nom de l'événement">
+                    <Input name="title" defaultValue={editingItem?.title} required className={inputClass} />
+                  </FormField>
+                  <FormField label="Lieu et heure">
+                    <Input name="location" defaultValue={editingItem?.location} required className={inputClass} />
+                  </FormField>
                   <div className="grid grid-cols-2 gap-4">
-                    <Input name="day" defaultValue={editingItem?.day} placeholder="Jour (26)" required />
-                    <Input name="month" defaultValue={editingItem?.month} placeholder="Mois (JANV)" required />
+                    <FormField label="Jour">
+                      <Input name="day" defaultValue={editingItem?.day} placeholder="26" required className={inputClass} />
+                    </FormField>
+                    <FormField label="Mois">
+                      <Input name="month" defaultValue={editingItem?.month} placeholder="JANV" required className={inputClass} />
+                    </FormField>
                   </div>
-                  <Input name="event_date" type="date" defaultValue={editingItem?.event_date} required className="h-12 rounded-xl" />
-                  <Textarea name="description" defaultValue={editingItem?.description} placeholder="Description courte" className="rounded-xl" />
-                  <Input name="category" defaultValue={editingItem?.category} placeholder="Catégorie (ex: MESSE)" required className="h-12 rounded-xl" />
+                  <FormField label="Date">
+                    <Input name="event_date" type="date" defaultValue={editingItem?.event_date} required className={inputClass} />
+                  </FormField>
+                  <FormField label="Description">
+                    <Textarea name="description" defaultValue={editingItem?.description} className={`min-h-[100px] ${textareaClass}`} />
+                  </FormField>
+                  <FormField label="Catégorie">
+                    <Input name="category" defaultValue={editingItem?.category} placeholder="MESSE" required className={inputClass} />
+                  </FormField>
                 </>
               )}
 
               {modalType === "funerailles" && (
                 <>
-                  <Input name="nom_defunt" defaultValue={editingItem?.nom_defunt} placeholder="Nom du défunt" required className="h-12 rounded-xl" />
-                  <Input name="date_funerailles" type="date" defaultValue={editingItem?.date_funerailles} required className="h-12 rounded-xl" />
+                  <FormField label="Nom du défunt">
+                    <Input name="nom_defunt" defaultValue={editingItem?.nom_defunt} required className={inputClass} />
+                  </FormField>
+                  <FormField label="Date des funérailles">
+                    <Input name="date_funerailles" type="date" defaultValue={editingItem?.date_funerailles} required className={inputClass} />
+                  </FormField>
                   <div className="grid grid-cols-2 gap-4">
-                    <Input name="heure" defaultValue={editingItem?.heure} placeholder="Heure (ex: 10h30)" required />
-                    <Input name="lieu" defaultValue={editingItem?.lieu} placeholder="Lieu (ex: St-Augustin)" required />
+                    <FormField label="Heure">
+                      <Input name="heure" defaultValue={editingItem?.heure} placeholder="10h30" required className={inputClass} />
+                    </FormField>
+                    <FormField label="Lieu">
+                      <Input name="lieu" defaultValue={editingItem?.lieu} placeholder="St-Augustin" required className={inputClass} />
+                    </FormField>
                   </div>
                 </>
               )}
 
-             <Button type="submit" disabled={uploading} className="w-full bg-church-800 text-white! font-bold h-16 rounded-2xl text-lg shadow-xl hover:scale-[1.02] transition-all mt-4">
-          {uploading ? "Traitement..." : "Enregistrer les modifications"}
-        </Button>
-      </form>
-    </div>
-  </DialogContent>
-</Dialog>
-
-{/* --- MODALE DE CONFIRMATION DE SUPPRESSION (CUSTOM) --- */}
-<Dialog open={isDeleteModalOpen} onOpenChange={setIsDeleteModalOpen}>
-  <DialogContent className="bg-white! rounded-[2.5rem] max-w-sm p-0 overflow-hidden border-none shadow-3xl">
-    <div className="p-8 text-center">
-      <div className="bg-red-50 w-20 h-20 rounded-3xl flex items-center justify-center mx-auto mb-6 text-red-500">
-        <Trash2 className="h-10 w-10" />
-      </div>
-      
-      <DialogTitle className="text-2xl font-serif font-bold text-slate-900 mb-2">
-        Êtes-vous sûr ?
-      </DialogTitle>
-      
-      <p className="text-slate-500 text-sm leading-relaxed mb-8">
-        Cette action est irréversible. Vous allez supprimer définitivement : <br />
-        <span className="font-bold text-slate-800">"{itemToDelete?.label}"</span>
-      </p>
-
-      <div className="flex flex-col gap-3">
-        <Button 
-          onClick={confirmDelete}
-          className="w-full bg-red-500 text-white! font-bold h-14 rounded-2xl shadow-lg hover:bg-red-600 transition-all"
-        >
-          Oui, supprimer
-        </Button>
-        <Button 
-          variant="ghost" 
-          onClick={() => setIsDeleteModalOpen(false)}
-          className="w-full text-slate-400 font-bold h-12 rounded-xl"
-        >
-          Annuler
-        </Button>
-      </div>
-    </div>
-  </DialogContent>
-</Dialog>
-{/* --- MODALE DÉTAILS CERTIFICAT (STRUCTURE PRO) --- */}
-<Dialog open={isCertOpen} onOpenChange={setIsCertOpen}>
-  <DialogContent className="bg-white! rounded-[2.5rem] max-w-2xl p-0 overflow-hidden border-none shadow-3xl max-h-[90vh] flex flex-col">
-    <div className="overflow-y-auto p-8 md:p-12 custom-scrollbar">
-      <DialogHeader className="mb-8 text-left">
-        <div className="flex items-center gap-4 mb-4">
-          <div className="h-16 w-16 rounded-3xl bg-blue-50 flex items-center justify-center text-blue-600 font-black text-2xl">
-            {selectedCert?.nom?.[0].toUpperCase()}
+              <div className="flex justify-end gap-3 pt-4">
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(false)}
+                  className="bg-transparent border border-[#E2E8F0] text-[#64748B] hover:bg-[#F1F5F9] rounded-lg px-5 h-11 font-medium transition-colors"
+                >
+                  Annuler
+                </button>
+                <button
+                  type="submit"
+                  disabled={uploading}
+                  className="bg-[#3B82F6] hover:bg-[#2563EB] disabled:opacity-60 text-white rounded-lg px-5 h-11 font-medium transition-colors min-w-[160px]"
+                >
+                  {uploading ? "Traitement..." : "Enregistrer"}
+                </button>
+              </div>
+            </form>
           </div>
-          <div>
-            <DialogTitle className="text-3xl font-serif font-bold text-slate-900">
-              {selectedCert?.prenom} {selectedCert?.nom}
+        </DialogContent>
+      </Dialog>
+
+      {/* === MODAL: DELETE CONFIRMATION === */}
+      <Dialog open={isDeleteModalOpen} onOpenChange={setIsDeleteModalOpen}>
+        <DialogContent className="bg-white rounded-xl max-w-sm p-0 border-none overflow-hidden">
+          <div className="p-8 text-center">
+            <div className="bg-[#FEF2F2] w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-5 text-[#EF4444]">
+              <Trash2 className="h-7 w-7" />
+            </div>
+            <DialogTitle className="text-xl font-semibold text-[#1E293B] mb-2">
+              Confirmer la suppression
             </DialogTitle>
-            <p className="text-slate-400 font-bold uppercase text-[10px] tracking-widest mt-1">Demande de Certificat de Baptême</p>
-          </div>
-        </div>
-      </DialogHeader>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        
-        {/* SECTION IDENTITÉ */}
-        <div className="space-y-6">
-          <SectionTitle label="Identité & Contact" />
-          <InfoLabel label="Date de naissance" value={selectedCert?.date_naissance ? new Date(selectedCert.date_naissance).toLocaleDateString('fr-FR') : "Non précisée"} />
-          <InfoLabel label="Email" value={selectedCert?.email} isLink href={`mailto:${selectedCert?.email}`} />
-          <InfoLabel label="Téléphone" value={selectedCert?.telephone} isLink href={`tel:${selectedCert?.telephone}`} />
-        </div>
-
-        {/* SECTION PARENTS */}
-        <div className="space-y-6">
-          <SectionTitle label="Parents" />
-          <InfoLabel label="Nom du Père" value={selectedCert?.nom_pere} />
-          <InfoLabel label="Nom de la Mère" value={selectedCert?.nom_mere} />
-        </div>
-
-        {/* SECTION BAPTÊME */}
-        <div className="md:col-span-2 bg-slate-50 p-6 rounded-3xl space-y-6 border border-slate-100">
-          <SectionTitle label="Informations sur le Baptême" />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <InfoLabel label="Église" value={selectedCert?.eglise_bapteme} />
-            <InfoLabel label="Date (approximative)" value={selectedCert?.date_bapteme ? new Date(selectedCert.date_bapteme).toLocaleDateString('fr-FR') : "Inconnue"} />
-            <div className="md:col-span-2">
-              <InfoLabel label="Adresse au moment du baptême" value={selectedCert?.adresse_moment_bapteme} />
+            <p className="text-sm text-[#64748B] leading-relaxed mb-6">
+              Cette action est irréversible. Vous allez supprimer :<br />
+              <span className="font-medium text-[#1E293B]">"{itemToDelete?.label}"</span>
+            </p>
+            <div className="flex flex-col gap-2">
+              <button
+                onClick={confirmDelete}
+                className="bg-[#EF4444] hover:bg-[#DC2626] text-white rounded-lg h-11 font-medium transition-colors"
+              >
+                Oui, supprimer
+              </button>
+              <button
+                onClick={() => setIsDeleteModalOpen(false)}
+                className="bg-transparent text-[#64748B] hover:bg-[#F1F5F9] rounded-lg h-11 font-medium transition-colors"
+              >
+                Annuler
+              </button>
             </div>
           </div>
-        </div>
+        </DialogContent>
+      </Dialog>
 
-        {/* SECTION ENVOI & MOTIF */}
-        <div className="md:col-span-2 space-y-6">
-          <SectionTitle label="Traitement de la demande" />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <InfoLabel label="Motif de la demande" value={selectedCert?.motif} highlight />
-            <InfoLabel label="Adresse d'envoi" value={selectedCert?.adresse_envoi} />
+      {/* === MODAL: CERT DETAILS === */}
+      <Dialog open={isCertOpen} onOpenChange={setIsCertOpen}>
+        <DialogContent className="bg-white rounded-xl max-w-2xl p-0 border-none overflow-hidden max-h-[90vh] flex flex-col">
+          <div className="overflow-y-auto p-8 custom-scrollbar">
+            <DialogHeader className="mb-6">
+              <div className="flex items-center gap-4 text-left">
+                <div className="h-12 w-12 rounded-full bg-[#3B82F6] text-white flex items-center justify-center text-lg font-semibold shrink-0">
+                  {selectedCert?.nom?.[0]?.toUpperCase() || "?"}
+                </div>
+                <div className="min-w-0">
+                  <DialogTitle className="text-xl font-semibold text-[#1E293B] truncate">
+                    {selectedCert?.prenom} {selectedCert?.nom}
+                  </DialogTitle>
+                  <p className="text-xs text-[#64748B] uppercase tracking-wider mt-0.5">
+                    Demande de Certificat de Baptême
+                  </p>
+                </div>
+              </div>
+            </DialogHeader>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-4">
+                <SubsectionTitle label="Identité & Contact" />
+                <InfoLabel
+                  label="Date de naissance"
+                  value={selectedCert?.date_naissance ? new Date(selectedCert.date_naissance).toLocaleDateString('fr-FR') : "Non précisée"}
+                />
+                <InfoLabel label="Email" value={selectedCert?.email} isLink href={`mailto:${selectedCert?.email}`} />
+                <InfoLabel label="Téléphone" value={selectedCert?.telephone} isLink href={`tel:${selectedCert?.telephone}`} />
+              </div>
+              <div className="space-y-4">
+                <SubsectionTitle label="Parents" />
+                <InfoLabel label="Nom du Père" value={selectedCert?.nom_pere} />
+                <InfoLabel label="Nom de la Mère" value={selectedCert?.nom_mere} />
+              </div>
+              <div className="md:col-span-2 bg-[#F8FAFC] p-5 rounded-xl border border-[#E2E8F0] space-y-4">
+                <SubsectionTitle label="Informations sur le baptême" />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <InfoLabel label="Église" value={selectedCert?.eglise_bapteme} />
+                  <InfoLabel
+                    label="Date (approximative)"
+                    value={selectedCert?.date_bapteme ? new Date(selectedCert.date_bapteme).toLocaleDateString('fr-FR') : "Inconnue"}
+                  />
+                  <div className="md:col-span-2">
+                    <InfoLabel label="Adresse au moment du baptême" value={selectedCert?.adresse_moment_bapteme} />
+                  </div>
+                </div>
+              </div>
+              <div className="md:col-span-2 space-y-4">
+                <SubsectionTitle label="Traitement de la demande" />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <InfoLabel label="Motif" value={selectedCert?.motif} highlight />
+                  <InfoLabel label="Adresse d'envoi" value={selectedCert?.adresse_envoi} />
+                </div>
+                {selectedCert?.remarques && (
+                  <div className="p-4 bg-[#FFFBEB] rounded-lg border border-[#F59E0B]/30">
+                    <p className="text-xs font-semibold text-[#F59E0B] uppercase mb-1.5">Remarques</p>
+                    <p className="text-sm text-[#475569] italic">"{selectedCert.remarques}"</p>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="mt-8 flex justify-end gap-3 pt-5 border-t border-[#E2E8F0]">
+              <button
+                onClick={() => setIsCertOpen(false)}
+                className="bg-transparent border border-[#E2E8F0] text-[#64748B] hover:bg-[#F1F5F9] rounded-lg px-5 h-11 font-medium transition-colors"
+              >
+                Fermer
+              </button>
+              <button
+                onClick={() => triggerDelete('demandes_certificat', selectedCert.id, `Demande de ${selectedCert.nom}`)}
+                className="bg-[#EF4444] hover:bg-[#DC2626] text-white rounded-lg px-5 h-11 font-medium transition-colors inline-flex items-center gap-2"
+              >
+                <Trash2 className="h-4 w-4" /> Supprimer
+              </button>
+            </div>
           </div>
-          {selectedCert?.remarques && (
-             <div className="mt-4 p-4 bg-amber-50 rounded-2xl border border-amber-100">
-                <p className="text-[10px] font-black text-amber-600 uppercase mb-2">Remarques éventuelles</p>
-                <p className="text-slate-600 italic">"{selectedCert.remarques}"</p>
-             </div>
-          )}
-        </div>
-      </div>
-
-      <div className="mt-12 flex justify-end gap-3 pt-6 border-t border-slate-100">
-        <Button variant="ghost" onClick={() => setIsCertOpen(false)} className="rounded-xl px-8 h-12 font-bold text-slate-400">Fermer</Button>
-        <Button 
-          onClick={() => triggerDelete('demandes_certificat', selectedCert.id, `Demande de ${selectedCert.nom}`)}
-          className="bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded-xl px-8 h-12 font-bold transition-all"
-        >
-          Supprimer
-        </Button>
-      </div>
-    </div>
-  </DialogContent>
-</Dialog>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
 
-function SectionTitle({ label }) {
+// === SECTION COMPONENTS ===
+
+function SectionHeader({ title, action }) {
   return (
-    <h4 className="text-[11px] font-black uppercase tracking-[0.2em] text-church-600 border-b border-church-100 pb-2 mb-4">
+    <div className="flex justify-between items-center mb-6 gap-4 flex-wrap">
+      <h2 className="text-lg font-semibold text-[#1E293B]">{title}</h2>
+      {action}
+    </div>
+  )
+}
+
+function PrimaryButton({ onClick, children }) {
+  return (
+    <button
+      onClick={onClick}
+      className="bg-[#3B82F6] hover:bg-[#2563EB] text-white rounded-lg h-10 px-5 font-medium inline-flex items-center gap-2 transition-colors text-sm"
+    >
+      {children}
+    </button>
+  )
+}
+
+function IconButton({ onClick, children, variant = "edit" }) {
+  const styles = variant === "delete"
+    ? "text-[#EF4444] hover:bg-[#FEF2F2]"
+    : "text-[#64748B] hover:bg-[#F1F5F9]"
+  return (
+    <button
+      onClick={onClick}
+      className={`w-9 h-9 rounded-lg flex items-center justify-center transition-colors ${styles}`}
+    >
+      {children}
+    </button>
+  )
+}
+
+function EmptyState({ icon: Icon, label }) {
+  return (
+    <div className="flex flex-col items-center justify-center py-20 bg-white rounded-xl border border-[#E2E8F0] text-[#94A3B8]">
+      <Icon className="h-10 w-10 mb-3 opacity-30" />
+      <p className="text-sm">{label}</p>
+    </div>
+  )
+}
+
+function CardThumbnail({ src, fallback }) {
+  if (src) {
+    return <img src={src} className="w-[60px] h-[60px] rounded-lg object-cover shrink-0" alt="" />
+  }
+  return (
+    <div className="w-[60px] h-[60px] rounded-lg bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center text-xl font-semibold shrink-0">
+      {fallback?.[0]?.toUpperCase() || "?"}
+    </div>
+  )
+}
+
+function CategoryBadge({ children }) {
+  if (!children) return null
+  return (
+    <span className="inline-flex items-center px-3 py-0.5 rounded-full bg-[#EFF6FF] text-[#3B82F6] text-[11px] font-medium uppercase tracking-wide">
+      {children}
+    </span>
+  )
+}
+
+function MessagesSection({ messages, onView }) {
+  if (messages.length === 0) {
+    return <EmptyState icon={MessageSquareOff} label="Votre boîte est vide." />
+  }
+  return (
+    <>
+      <SectionHeader title={`${messages.length} message${messages.length > 1 ? "s" : ""}`} />
+      <div className="space-y-3">
+        {messages.map(msg => (
+          <button
+            key={msg.id}
+            onClick={() => onView(msg)}
+            className="w-full text-left bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.05)] hover:shadow-md hover:border-[#CBD5E1] transition-all duration-200 flex items-center gap-4 animate-in fade-in duration-300"
+          >
+            <span className="h-2 w-2 rounded-full bg-[#3B82F6] shrink-0" />
+            <div className="h-10 w-10 rounded-full bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center font-semibold shrink-0">
+              {msg.nom?.[0]?.toUpperCase() || "?"}
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex justify-between items-baseline gap-3 mb-0.5">
+                <p className="font-semibold text-[#1E293B] truncate text-sm">{msg.nom}</p>
+                <span className="text-[13px] text-[#94A3B8] whitespace-nowrap">
+                  {new Date(msg.created_at).toLocaleDateString()}
+                </span>
+              </div>
+              <p className="text-sm text-[#64748B] truncate">{msg.email}</p>
+              <p className="text-sm text-[#64748B] truncate mt-1 italic">"{msg.message}"</p>
+            </div>
+          </button>
+        ))}
+      </div>
+    </>
+  )
+}
+
+function NewsSection({ news, onCreate, onEdit, onDelete }) {
+  return (
+    <>
+      <SectionHeader
+        title="Toutes les actualités"
+        action={
+          <PrimaryButton onClick={onCreate}>
+            <Plus className="h-4 w-4" /> Créer une news
+          </PrimaryButton>
+        }
+      />
+      {news.length === 0 ? (
+        <EmptyState icon={Newspaper} label="Aucune actualité publiée." />
+      ) : (
+        <div className="space-y-3">
+          {news.map(item => (
+            <div
+              key={item.id}
+              className="bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.05)] hover:shadow-md hover:border-[#CBD5E1] transition-all duration-200 flex items-center gap-4 animate-in fade-in duration-300"
+            >
+              <CardThumbnail src={item.image_url} fallback={item.title} />
+              <div className="flex-1 min-w-0">
+                <p className="font-semibold text-[#1E293B] truncate mb-1.5">{item.title}</p>
+                <div className="flex items-center gap-3 flex-wrap">
+                  <CategoryBadge>{item.category}</CategoryBadge>
+                  {item.is_featured && (
+                    <span className="inline-flex items-center px-3 py-0.5 rounded-full bg-[#FFFBEB] text-[#F59E0B] text-[11px] font-medium uppercase tracking-wide">
+                      À la une
+                    </span>
+                  )}
+                  {item.created_at && (
+                    <span className="text-[13px] text-[#94A3B8]">
+                      {new Date(item.created_at).toLocaleDateString()}
+                    </span>
+                  )}
+                </div>
+              </div>
+              <div className="flex gap-1 shrink-0">
+                <IconButton onClick={() => onEdit(item)}><Edit2 className="h-4 w-4" /></IconButton>
+                <IconButton onClick={() => onDelete(item)} variant="delete"><Trash2 className="h-4 w-4" /></IconButton>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </>
+  )
+}
+
+function EventsSection({ events, onCreate, onEdit, onDelete }) {
+  return (
+    <>
+      <SectionHeader
+        title="Agenda de l'unité"
+        action={
+          <PrimaryButton onClick={onCreate}>
+            <Plus className="h-4 w-4" /> Ajouter un événement
+          </PrimaryButton>
+        }
+      />
+      {events.length === 0 ? (
+        <EmptyState icon={Calendar} label="Aucun événement programmé." />
+      ) : (
+        <div className="space-y-3">
+          {events.map(ev => (
+            <div
+              key={ev.id}
+              className="bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.05)] hover:shadow-md hover:border-[#CBD5E1] transition-all duration-200 flex items-center gap-4 animate-in fade-in duration-300"
+            >
+              <div className="bg-[#EFF6FF] text-[#3B82F6] h-[60px] w-[60px] rounded-lg flex flex-col items-center justify-center font-bold leading-none shrink-0">
+                <span className="text-lg">{ev.day}</span>
+                <span className="text-[10px] uppercase mt-0.5">{ev.month}</span>
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-semibold text-[#1E293B] truncate mb-1">{ev.title}</p>
+                <div className="flex items-center gap-3 flex-wrap">
+                  {ev.category && <CategoryBadge>{ev.category}</CategoryBadge>}
+                  {ev.location && (
+                    <span className="text-[13px] text-[#64748B] flex items-center gap-1">
+                      <Clock className="h-3 w-3" /> {ev.location}
+                    </span>
+                  )}
+                </div>
+              </div>
+              <div className="flex gap-1 shrink-0">
+                <IconButton onClick={() => onEdit(ev)}><Edit2 className="h-4 w-4" /></IconButton>
+                <IconButton onClick={() => onDelete(ev)} variant="delete"><Trash2 className="h-4 w-4" /></IconButton>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </>
+  )
+}
+
+function IntentionsSection({ intentions, onApprove, onDelete }) {
+  const pending = intentions.filter(i => !i.is_approved)
+  return (
+    <>
+      <SectionHeader title="Intentions en attente de validation" />
+      {pending.length === 0 ? (
+        <EmptyState icon={Heart} label="Rien à modérer pour l'instant." />
+      ) : (
+        <div className="space-y-3">
+          {pending.map(int => (
+            <div
+              key={int.id}
+              className="bg-white border border-[#E2E8F0] rounded-xl p-6 shadow-[0_1px_3px_rgba(0,0,0,0.05)] hover:shadow-md hover:border-[#CBD5E1] transition-all duration-200 animate-in fade-in duration-300"
+            >
+              <p className="text-[#1E293B] leading-relaxed italic mb-4">"{int.texte}"</p>
+              <div className="flex justify-between items-center pt-4 border-t border-[#E2E8F0] gap-3 flex-wrap">
+                <span className="text-xs text-[#94A3B8] uppercase tracking-wide">
+                  Envoyé par <span className="font-medium text-[#475569]">{int.prenom}</span>
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => onApprove(int.id)}
+                    className="bg-[#10B981] hover:bg-[#059669] text-white rounded-lg h-9 px-4 font-medium text-sm inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    <Check className="h-4 w-4" /> Approuver
+                  </button>
+                  <IconButton onClick={() => onDelete(int)} variant="delete"><Trash2 className="h-4 w-4" /></IconButton>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </>
+  )
+}
+
+function FuneraillesSection({ funerailles, onCreate, onEdit, onDelete }) {
+  return (
+    <>
+      <SectionHeader
+        title="Annonces de décès"
+        action={
+          <PrimaryButton onClick={onCreate}>
+            <Plus className="h-4 w-4" /> Signaler un décès
+          </PrimaryButton>
+        }
+      />
+      {funerailles.length === 0 ? (
+        <EmptyState icon={Cross} label="Aucune annonce." />
+      ) : (
+        <div className="space-y-3">
+          {funerailles.map(f => (
+            <div
+              key={f.id}
+              className="bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.05)] hover:shadow-md hover:border-[#CBD5E1] transition-all duration-200 flex items-center gap-4 animate-in fade-in duration-300"
+            >
+              <div className="w-[60px] h-[60px] rounded-lg bg-[#F1F5F9] text-[#64748B] flex items-center justify-center shrink-0">
+                <Cross className="h-6 w-6" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-semibold text-[#1E293B] truncate mb-1">{f.nom_defunt}</p>
+                <p className="text-[13px] text-[#64748B]">
+                  {new Date(f.date_funerailles).toLocaleDateString('fr-FR')} à <span className="font-medium text-[#475569]">{f.heure}</span> · Église {f.lieu}
+                </p>
+              </div>
+              <div className="flex gap-1 shrink-0">
+                <IconButton onClick={() => onEdit(f)}><Edit2 className="h-4 w-4" /></IconButton>
+                <IconButton onClick={() => onDelete(f)} variant="delete"><Trash2 className="h-4 w-4" /></IconButton>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </>
+  )
+}
+
+function CertsSection({ certificats, onView, onMarkDone, onDelete }) {
+  return (
+    <>
+      <SectionHeader title="Demandes de certificats" />
+      {certificats.length === 0 ? (
+        <EmptyState icon={FileText} label="Aucune demande reçue." />
+      ) : (
+        <div className="space-y-3">
+          {certificats.map(c => (
+            <div
+              key={c.id}
+              className={`bg-white border rounded-xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.05)] hover:shadow-md transition-all duration-200 flex items-center gap-4 animate-in fade-in duration-300 ${c.est_traite ? "border-[#E2E8F0] opacity-70" : "border-[#E2E8F0] hover:border-[#CBD5E1]"}`}
+            >
+              <span className={`h-2.5 w-2.5 rounded-full shrink-0 ${c.est_traite ? "bg-[#94A3B8]" : "bg-[#10B981]"}`} />
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2 mb-1 flex-wrap">
+                  <p className="font-semibold text-[#1E293B] truncate">{c.prenom} {c.nom}</p>
+                  {c.est_traite && (
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#F1F5F9] text-[#64748B] text-[11px] font-medium uppercase">
+                      Traité
+                    </span>
+                  )}
+                </div>
+                <p className="text-[13px] text-[#64748B]">
+                  Motif : <span className="font-medium text-[#475569]">{c.motif}</span>
+                </p>
+                <p className="text-[12px] text-[#94A3B8] mt-0.5">
+                  Reçue le {new Date(c.created_at).toLocaleDateString()}
+                </p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0 flex-wrap justify-end">
+                <button
+                  onClick={() => onView(c)}
+                  className="bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#475569] rounded-lg h-9 px-4 font-medium text-sm transition-colors"
+                >
+                  Détails
+                </button>
+                {!c.est_traite && (
+                  <button
+                    onClick={() => onMarkDone(c.id)}
+                    className="bg-[#3B82F6] hover:bg-[#2563EB] text-white rounded-lg h-9 px-4 font-medium text-sm transition-colors"
+                  >
+                    Marquer comme fait
+                  </button>
+                )}
+                <IconButton onClick={() => onDelete(c)} variant="delete"><Trash2 className="h-4 w-4" /></IconButton>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </>
+  )
+}
+
+// === FORM HELPERS ===
+
+function FormField({ label, children }) {
+  return (
+    <div>
+      <label className="block text-sm font-medium text-[#475569] mb-1.5">{label}</label>
+      {children}
+    </div>
+  )
+}
+
+function SubsectionTitle({ label }) {
+  return (
+    <h4 className="text-xs font-semibold uppercase tracking-wide text-[#64748B] border-b border-[#E2E8F0] pb-2 mb-3">
       {label}
     </h4>
   )
@@ -639,12 +1000,12 @@ function SectionTitle({ label }) {
 
 function InfoLabel({ label, value, isLink, href, highlight }) {
   return (
-    <div className="space-y-1">
-      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">{label}</p>
-      {isLink ? (
-        <a href={href} className="text-church-800 font-bold hover:underline block truncate">{value || "—"}</a>
+    <div>
+      <p className="text-[11px] font-medium text-[#94A3B8] uppercase tracking-wide mb-1">{label}</p>
+      {isLink && value ? (
+        <a href={href} className="text-sm text-[#3B82F6] hover:underline block truncate font-medium">{value}</a>
       ) : (
-        <p className={`font-medium ${highlight ? 'text-church-800 font-bold' : 'text-slate-700'}`}>
+        <p className={`text-sm ${highlight ? "text-[#1E293B] font-semibold" : "text-[#475569]"}`}>
           {value || "—"}
         </p>
       )}
