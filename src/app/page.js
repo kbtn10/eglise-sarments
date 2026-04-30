@@ -1,5 +1,8 @@
 import { supabase } from "@/lib/supabase";
 import Navbar from "@/components/Navbar";
+
+export const dynamic = 'force-dynamic';
+
 import Hero from "@/components/Hero";
 import Paroisses from "@/components/Paroisses";
 import News from "@/components/News";

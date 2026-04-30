@@ -1,5 +1,8 @@
 import { supabase } from "@/lib/supabase"
 import { notFound } from "next/navigation"
+
+export const dynamic = 'force-dynamic'
+
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import { Calendar, Tag, ChevronLeft } from "lucide-react"
