@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
-import { Droplets, Baby, Users, Sparkles, Info, Mail, Phone, ChevronRight, FileText, Quote } from "lucide-react"
+import { Droplets, Baby, Users, Sparkles, Info, Phone, ChevronRight, FileText, Quote } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 
@@ -43,7 +43,7 @@ export default function BaptemePage() {
 
               <div className="grid md:grid-cols-2 gap-10 text-lg text-slate-600 leading-relaxed">
                 <p>
-                  Baptême vient d’un verbe grec qui signifie **« plonger, immerger »**. Être baptisé, c’est être plongé dans la mort et la résurrection du Christ pour participer à sa vie de ressuscité.
+                  Baptême vient d’un verbe grec qui signifie <strong>« plonger, immerger »</strong>. Être baptisé, c’est être plongé dans la mort et la résurrection du Christ pour participer à sa vie de ressuscité.
                 </p>
                 <p>
                   C’est le sacrement de la naissance à la vie chrétienne. Marqué du signe de la croix et plongé dans l’eau, le baptisé devient fils d’un même Père et frère de Jésus-Christ.
@@ -74,7 +74,7 @@ export default function BaptemePage() {
                     <AgeCard 
                         icon={<Baby className="text-blue-500" />}
                         title="Bébés & Petits"
-                        delay="3 mois à l'avance"
+                        delay="2 mois à l'avance"
                         text="Contactez-nous bien à temps. Nous vous proposerons un parcours de préparation individuel et en communauté."
                     />
                     {/* Enfants / Jeunes */}
@@ -94,26 +94,20 @@ export default function BaptemePage() {
                 </div>
             </section>
 
-            {/* SECTION 3 : LE CONTACT (PHOTO DE CHRISTIAN) */}
+            {/* SECTION 3 : LE CONTACT */}
             <section className="bg-church-900 text-white p-8 md:p-12 rounded-[4rem] shadow-2xl relative overflow-hidden">
                <div className="relative z-10 flex flex-col md:flex-row items-center gap-10">
-                  <div className="w-40 h-40 rounded-3xl overflow-hidden shadow-xl border-4 border-white/10 shrink-0">
-                    <img src="/christian.jpg" alt="Christian Van Robaeys" className="w-full h-full object-cover" />
-                  </div>
                   <div className="flex-grow space-y-4 text-center md:text-left">
                     <div>
-                        <h4 className="text-2xl font-serif font-bold">Christian Van Robaeys</h4>
-                        <p className="text-blue-300 font-bold uppercase text-xs tracking-widest mt-1">Diacre responsable</p>
+                        <h4 className="text-2xl font-serif font-bold">Père Charles Claver</h4>
+                        <p className="text-blue-300 font-bold uppercase text-xs tracking-widest mt-1">Prêtre responsable</p>
                     </div>
                     <p className="text-slate-300 leading-relaxed italic">
                         « Je prendrai rendez-vous pour accueillir votre demande et vous indiquer les modalités pratiques pour le lieu et la date. »
                     </p>
                     <div className="flex flex-wrap justify-center md:justify-start gap-4 pt-2">
-                        <a href="tel:0477690120" className="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-5 py-2 rounded-xl transition-all font-bold">
-                            <Phone className="h-4 w-4" /> 0477 / 69.01.20
-                        </a>
-                        <a href="mailto:cvrdia@outlook.be" className="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-5 py-2 rounded-xl transition-all font-bold">
-                            <Mail className="h-4 w-4" /> cvrdia@outlook.be
+                        <a href="tel:0492208143" className="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-5 py-2 rounded-xl transition-all font-bold">
+                            <Phone className="h-4 w-4" /> 0492 / 20.81.43
                         </a>
                     </div>
                   </div>

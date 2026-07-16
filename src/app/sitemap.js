@@ -8,6 +8,7 @@ const STATIC_ROUTES = [
   { path: "/", priority: 1.0, changeFrequency: "weekly" },
   { path: "/vie-unite/messes", priority: 0.9, changeFrequency: "monthly" },
   { path: "/vie-unite/news", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/vie-unite/feuilles", priority: 0.8, changeFrequency: "weekly" },
   { path: "/vie-unite/events", priority: 0.8, changeFrequency: "weekly" },
   { path: "/vie-unite/funerailles", priority: 0.6, changeFrequency: "weekly" },
   { path: "/vie-unite/adoration", priority: 0.6, changeFrequency: "monthly" },
@@ -26,7 +27,6 @@ const STATIC_ROUTES = [
   { path: "/divers/demande-certificat", priority: 0.6, changeFrequency: "yearly" },
   { path: "/divers/location-salle", priority: 0.6, changeFrequency: "yearly" },
   { path: "/divers/combien-ca-coute", priority: 0.5, changeFrequency: "yearly" },
-  { path: "/divers/logement-social", priority: 0.5, changeFrequency: "yearly" },
   { path: "/vivre-la-maladie", priority: 0.6, changeFrequency: "monthly" },
   { path: "/don", priority: 0.6, changeFrequency: "yearly" },
 ]

@@ -71,41 +71,25 @@ export default function CatechumenatAdultesPage() {
                 <p className="text-slate-400 mt-2">N'hésitez pas à nous contacter pour en savoir plus</p>
               </div>
               
-              <div className="grid md:grid-cols-2 gap-8">
-                {/* Christian */}
-                <ProfileCard 
-                  img="/christian.jpg" // Place ton image dans public/christian.jpg
-                  name="Christian Van Robaeys"
-                  role="Diacre"
-                  phone="0477 / 69.01.20"
-                  email="cvrdia@outlook.be"
-                />
-                {/* Marie */}
-                <ProfileCard 
-                  img="/marie.jpg" // Place ton image dans public/marie.jpg
-                  name="Marie de Wilde"
-                  role="Animatrice pastorale"
-                  phone="0476 / 81.39.62"
-                  email="mariedewilde@sarmentsforestois.be"
+              {/* Coordonnées d'André, Odile et Virginie à compléter : elles
+                  s'affichent en « … » en attendant. */}
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <ProfileCard name="André" />
+                <ProfileCard
+                  name="Anicet"
+                  phone="0488 / 36.66.93"
+                  email="placidanicet.ngboyo@gmail.com"
                   bgColor="bg-church-50"
                 />
+                <ProfileCard
+                  name="Charles"
+                  phone="0492 / 20.81.43"
+                />
+                <ProfileCard name="Odile" bgColor="bg-church-50" />
+                <ProfileCard name="Virginie" />
               </div>
             </section>
 
-            {/* SECTION 4 : NOURRIR LA FOI */}
-            <section className="bg-church-900 text-white p-8 md:p-20 rounded-[4rem] shadow-2xl relative overflow-hidden">
-               <div className="relative z-10">
-                  <h2 className="text-3xl md:text-5xl font-serif font-bold mb-10">Nourrir et approfondir la foi</h2>
-                  <div className="grid md:grid-cols-3 gap-8">
-                    <Activity icon={<Heart />} title="Messes dominicales" text="Le premier lieu pour nourrir sa foi et rencontrer la communauté." />
-                    <Activity icon={<BookOpen />} title="Groupe biblique" text="Partager et découvrir les textes de la Bible ensemble." />
-                    <Activity icon={<MessageCircle />} title="Soirées 'Vous avez dit Jésus ?'" text="Des temps d'échange et de réflexion réguliers." />
-                  </div>
-               </div>
-               <div className="absolute top-0 right-0 opacity-5 -mr-16 -mt-16">
-                  <UserCircle className="h-64 w-64" />
-               </div>
-            </section>
 
           </div>
         </div>
@@ -125,24 +109,40 @@ function QuestionCard({ text }) {
   )
 }
 
+// Les coordonnées manquantes s'affichent en « … » plutôt qu'en lien : un
+// href="tel:…" serait un lien mort sur lequel les visiteurs cliqueraient.
 function ProfileCard({ img, name, role, phone, email, bgColor = "bg-white" }) {
   return (
     <div className={`${bgColor} p-8 rounded-[3rem] shadow-xl border border-slate-100 flex flex-col md:flex-row items-center gap-8 group transition-all hover:shadow-2xl`}>
-      <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-white shadow-lg shrink-0">
-        <img src={img} alt={name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-      </div>
+      {img && (
+        <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-white shadow-lg shrink-0">
+          <img src={img} alt={name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+        </div>
+      )}
       <div className="text-center md:text-left space-y-4">
         <div>
           <h3 className="text-2xl font-serif font-bold text-church-800">{name}</h3>
-          <p className="text-slate-400 font-bold uppercase text-xs tracking-widest">{role}</p>
+          {role && <p className="text-slate-400 font-bold uppercase text-xs tracking-widest">{role}</p>}
         </div>
         <div className="space-y-2">
-          <a href={`tel:${phone}`} className="flex items-center justify-center md:justify-start gap-2 text-church-600 font-bold hover:text-church-900 transition-colors">
-            <Phone className="h-4 w-4" /> {phone}
-          </a>
-          <a href={`mailto:${email}`} className="flex items-center justify-center md:justify-start gap-2 text-slate-500 hover:text-church-900 transition-colors text-sm truncate">
-            <Mail className="h-4 w-4" /> {email}
-          </a>
+          {phone ? (
+            <a href={`tel:${phone.replace(/[^0-9+]/g, '')}`} className="flex items-center justify-center md:justify-start gap-2 text-church-600 font-bold hover:text-church-900 transition-colors">
+              <Phone className="h-4 w-4" /> {phone}
+            </a>
+          ) : (
+            <p className="flex items-center justify-center md:justify-start gap-2 text-slate-300 font-bold">
+              <Phone className="h-4 w-4" /> …
+            </p>
+          )}
+          {email ? (
+            <a href={`mailto:${email}`} className="flex items-center justify-center md:justify-start gap-2 text-slate-500 hover:text-church-900 transition-colors text-sm truncate">
+              <Mail className="h-4 w-4" /> {email}
+            </a>
+          ) : (
+            <p className="flex items-center justify-center md:justify-start gap-2 text-slate-300 text-sm">
+              <Mail className="h-4 w-4" /> …
+            </p>
+          )}
         </div>
       </div>
     </div>

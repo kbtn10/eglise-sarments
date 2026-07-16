@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
-import { Sparkles, BookOpen, Users, Info, Mail, Phone, ChevronRight, GraduationCap, Flame } from "lucide-react"
+import { Sparkles, BookOpen, Users, Info, Phone, ChevronRight, GraduationCap, Flame } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 
@@ -23,6 +23,9 @@ export default function ConfirmationCommunionPage() {
             <h1 className="text-4xl md:text-7xl font-serif font-bold tracking-tight">
               Confirmation & <br className="md:hidden" /> Première Communion
             </h1>
+            <p className="mt-4 text-xl opacity-90 font-medium">
+              La préparation aux sacrements de l'initiation chrétienne : baptême, confirmation, communion
+            </p>
           </div>
         </section>
 
@@ -81,9 +84,6 @@ export default function ConfirmationCommunionPage() {
                     <h3 className="text-3xl md:text-5xl font-serif font-bold text-amber-300 italic">
                         Et pour les adultes ?
                     </h3>
-                    <p className="text-xl leading-relaxed text-church-100">
-                        Que ce soit pour devenir parrain ou marraine, pour préparer un futur mariage ou par désir personnel de retrouver la foi : **il n'est jamais trop tard.**
-                    </p>
                     <div className="space-y-4">
                         <div className="flex items-center gap-4 text-church-100">
                             <div className="h-2 w-2 rounded-full bg-amber-400"></div>
@@ -106,30 +106,34 @@ export default function ConfirmationCommunionPage() {
                </div>
             </section>
 
-            {/* SECTION 3 : LE CONTACT (PHOTO DE CHRISTIAN) */}
+            {/* SECTION 3 : LES CONTACTS */}
             <section className="space-y-8">
               <div className="text-center">
-                <h2 className="text-3xl font-serif font-bold text-church-800">Votre interlocuteur</h2>
+                <h2 className="text-3xl font-serif font-bold text-church-800">Vos interlocuteurs</h2>
                 <p className="text-slate-400 mt-2">Pour toute question ou inscription</p>
               </div>
               
-              <div className="bg-white p-8 md:p-12 rounded-[3rem] shadow-xl border border-slate-100 flex flex-col md:flex-row items-center gap-12 max-w-4xl mx-auto">
-                <div className="w-40 h-40 rounded-3xl overflow-hidden shadow-lg border-4 border-slate-50 shrink-0">
-                   <img src="/christian.jpg" alt="Christian Van Robaeys" className="w-full h-full object-cover" />
-                </div>
-                <div className="flex-grow space-y-4 text-center md:text-left">
+              <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div className="bg-white p-8 md:p-10 rounded-[3rem] shadow-xl border border-slate-100 text-center md:text-left space-y-4">
                     <div>
-                        <h3 className="text-2xl font-serif font-bold text-church-900">Christian Van Robaeys</h3>
-                        <p className="text-slate-400 font-bold uppercase text-xs tracking-widest">Coordinateur</p>
+                        <h3 className="text-2xl font-serif font-bold text-church-900">Virginie</h3>
+                        <p className="text-slate-400 font-bold uppercase text-xs tracking-widest">Catéchèse</p>
+                    </div>
+                    {/* Coordonnées de Virginie à compléter. */}
+                    <p className="flex items-center justify-center md:justify-start gap-3 text-slate-300 font-bold">
+                        <span className="bg-slate-50 p-2 rounded-lg"><Phone className="h-4 w-4" /></span> …
+                    </p>
+                </div>
+
+                <div className="bg-white p-8 md:p-10 rounded-[3rem] shadow-xl border border-slate-100 text-center md:text-left space-y-4">
+                    <div>
+                        <h3 className="text-2xl font-serif font-bold text-church-900">Père Charles Claver</h3>
+                        <p className="text-slate-400 font-bold uppercase text-xs tracking-widest">Catéchuménat</p>
                     </div>
                     <div className="flex flex-col gap-3">
-                        <a href="tel:0477690120" className="flex items-center justify-center md:justify-start gap-3 text-church-800 font-bold hover:text-church-600 transition-colors">
+                        <a href="tel:0492208143" className="flex items-center justify-center md:justify-start gap-3 text-church-800 font-bold hover:text-church-600 transition-colors">
                             <div className="bg-church-50 p-2 rounded-lg"><Phone className="h-4 w-4" /></div>
-                            0477 / 69.01.20
-                        </a>
-                        <a href="mailto:cvrdia@outlook.be" className="flex items-center justify-center md:justify-start gap-3 text-slate-500 hover:text-church-800 transition-colors">
-                            <div className="bg-slate-50 p-2 rounded-lg"><Mail className="h-4 w-4" /></div>
-                            cvrdia@outlook.be
+                            0492 / 20.81.43
                         </a>
                     </div>
                 </div>

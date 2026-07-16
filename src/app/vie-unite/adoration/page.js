@@ -44,7 +44,7 @@ export default function AdorationPage() {
                 <p>
                   Jésus nous promet d’être présent avec nous toujours. Sa présence se donne de bien des manières : 
                   dans le frère, dans chaque personne que nous rencontrons, dans sa Parole... 
-                  Et le Seigneur se donne de manière singulière dans le **sacrement de l’eucharistie**.
+                  Et le Seigneur se donne de manière singulière dans le <strong>sacrement de l’eucharistie</strong>.
                 </p>
                 <p>
                   S’exposer à la lumière de Jésus-Hostie et prendre le temps de regarder Dieu et se laisser regarder par Lui 
@@ -72,10 +72,9 @@ export default function AdorationPage() {
                       day="Tous les Mercredis" 
                       time="Après la messe de 18h" 
                     />
-                    <AdorationTime 
-                      day="Chaque 1er Vendredi du mois" 
-                      time="De 16h à 19h" 
-                      note="Vêpres à 18h30 (sauf juil/août)"
+                    <AdorationTime
+                      day="Chaque 1er Vendredi du mois"
+                      time="De 16h à 19h"
                     />
                   </ul>
                 </div>

@@ -64,6 +64,13 @@ export default function FuneraillesInfoPage() {
                             L’entreprise de pompes funèbres nous communiquera vos coordonnées, et nous prendrons contact avec vous immédiatement pour organiser la rencontre.
                         </p>
                     </div>
+
+                    <div className="mt-4 flex items-start gap-4 bg-white/10 p-6 rounded-2xl">
+                        <Info className="h-6 w-6 text-amber-300 shrink-0 mt-1" />
+                        <p className="text-sm font-medium">
+                            Les funérailles sont célébrées tous les jours, sauf le lundi et le samedi — sauf cas pastoral particulier.
+                        </p>
+                    </div>
                   </div>
                 </div>
               </div>

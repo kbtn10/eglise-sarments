@@ -76,10 +76,10 @@ export default function ChoralesPage() {
                     phone="02/332.38.03" 
                   />
                   <div className="h-px bg-slate-200 w-full"></div>
-                  <ContactCard 
-                    name="Raoul Tchomthe" 
+                  <ContactCard
+                    name="Jean-Pierre"
                     role="Direction des Chœurs"
-                    phone="0465/54.66.90" 
+                    phone="0465/67.66.69"
                   />
                 </div>
               </div>

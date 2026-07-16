@@ -51,9 +51,9 @@ export default function VivreLaMaladiePage() {
 
             {/* SERVICES PROPOSÉS - CARTES CLAIRES */}
             <section className="grid md:grid-cols-3 gap-6">
-                <ServiceCard 
-                    title="Visite amicale" 
-                    text="Recevoir une visite d'un membre des paroisses pour rompre la solitude." 
+                <ServiceCard
+                    title="Visite amicale et fraternelle"
+                    text="Recevoir une visite d'un membre des paroisses pour rompre la solitude."
                 />
                 <ServiceCard 
                     title="Communion" 
@@ -72,11 +72,10 @@ export default function VivreLaMaladiePage() {
                     <Home className="text-teal-400" /> Messes dans les Homes de Forest
                   </h3>
                   <div className="grid md:grid-cols-2 gap-6">
-                    <HomeItem name="AUGUSTIN" address="Avenue Saint-Augustin, 50" />
-                    <HomeItem name="VAL DES ROSES" address="Rue Roosendael, 175" />
-                    <HomeItem name="VESPER" address="Avenue du Domaine, 13" />
-                    <HomeItem name="NEW PHILIP" address="Avenue Monte Carlo, 178" />
-                    <HomeItem name="NUANCE" address="Rue du Patinage, 20" />
+                    <HomeItem name="AUGUSTIN" address="Avenue Saint-Augustin, 50" time="3e samedi du mois — 11h00" />
+                    <HomeItem name="VAL DES ROSES" address="Rue Roosendael, 175" time="2e jeudi du mois — 10h30" />
+                    <HomeItem name="VESPER" address="Avenue du Domaine, 13" time="3e jeudi du mois — 14h00" />
+                    <HomeItem name="NUANCE" address="Rue du Patinage, 20" time="2e vendredi du mois — 10h30" />
                   </div>
                </div>
             </section>
@@ -98,18 +97,19 @@ export default function VivreLaMaladiePage() {
                 <h2 className="text-3xl font-serif font-bold text-church-800">Contacter l'équipe des visiteurs</h2>
               </div>
               <div className="grid md:grid-cols-3 gap-8">
-                <ContactPerson 
+                <ContactPerson
                     name="Abbé Anicet Placide Ngboyo"
+                    role="Abbé-aumônier"
                     phone="0488 / 36.66.93"
                     email="placidanicet.ngboyo@gmail.com"
                 />
-                <ContactPerson 
-                    name="Monique Van Overstraeten"
-                    phone="02 / 374.35.15"
+                <ContactPerson
+                    name="Mireille"
+                    phone="0476 / 38.37.27"
                 />
-                <ContactPerson 
-                    name="Marie Claire Michaux"
-                    phone="02 / 347.15.61"
+                <ContactPerson
+                    name="Roseline"
+                    phone="0472 / 66.72.34"
                 />
               </div>
             </section>
@@ -134,25 +134,31 @@ function ServiceCard({ title, text }) {
     )
 }
 
-function HomeItem({ name, address }) {
+function HomeItem({ name, address, time }) {
     return (
         <div className="flex items-center gap-4 p-4 bg-white/5 rounded-2xl border border-white/10 group hover:bg-white/10 transition-all">
             <div className="h-2 w-2 rounded-full bg-teal-400 group-hover:scale-150 transition-transform"></div>
             <div>
                 <p className="font-bold tracking-wider">{name}</p>
                 <p className="text-xs text-church-200">{address} — 1190 Bruxelles</p>
+                {time && (
+                    <p className="text-xs font-bold text-teal-400 mt-1">{time}</p>
+                )}
             </div>
         </div>
     )
 }
 
-function ContactPerson({ name, phone, email }) {
+function ContactPerson({ name, role, phone, email }) {
     return (
         <div className="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm flex flex-col items-center text-center">
             <div className="bg-slate-50 p-4 rounded-2xl mb-4 text-church-600">
                 <Phone className="h-6 w-6" />
             </div>
-            <h4 className="font-bold text-church-800 mb-4 leading-tight">{name}</h4>
+            <h4 className={`font-bold text-church-800 leading-tight ${role ? "mb-1" : "mb-4"}`}>{name}</h4>
+            {role && (
+                <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">{role}</p>
+            )}
             <a href={`tel:${phone.replace(/\s/g, '')}`} className="text-lg font-serif font-bold text-church-900 hover:text-teal-600 transition-colors">{phone}</a>
             {email && (
                 <a href={`mailto:${email}`} className="mt-2 text-sm text-slate-400 hover:text-church-800 transition-colors break-all">{email}</a>

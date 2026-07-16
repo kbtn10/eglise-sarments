@@ -28,40 +28,6 @@ export default function ApprofondirFoiPage() {
         <div className="container mx-auto px-4 mt-[-30px] md:-mt-12 relative z-20">
           <div className="max-w-5xl mx-auto space-y-16">
             
-            {/* SECTION 1 : FRATELLI TUTTI (LE PAPE) */}
-            <section className="bg-white p-8 md:p-16 rounded-[3rem] shadow-2xl border border-slate-50 overflow-hidden relative group">
-              <div className="flex flex-col lg:flex-row items-center gap-12">
-                <div className="lg:w-1/3">
-                  <div className="relative rounded-2xl overflow-hidden shadow-xl border-4 border-slate-50 rotate-[-2deg] group-hover:rotate-0 transition-transform duration-500">
-                    <img 
-                      src="https://images.unsplash.com/photo-1549488344-cbb6c34cf08b?q=80&w=800" 
-                      alt="Pape François" 
-                      className="w-full h-auto"
-                    />
-                    <div className="absolute inset-0 bg-church-800/10"></div>
-                  </div>
-                </div>
-                <div className="lg:w-2/3">
-                  <span className="bg-church-50 text-church-700 px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-6 inline-block">
-                    Encyclique • Pape François
-                  </span>
-                  <h2 className="text-3xl md:text-5xl font-serif font-bold text-church-900 leading-tight mb-6">
-                    ‘Fratelli Tutti’
-                  </h2>
-                  <p className="text-xl text-slate-500 font-serif italic mb-6">
-                    Le « cœur du message franciscain » délivré au monde.
-                  </p>
-                  <p className="text-lg text-slate-600 leading-relaxed mb-8">
-                    Signée le 3 octobre, cette troisième encyclique est une longue exhortation à la fraternité humaine et à l'amitié sociale. Le Souverain pontife y lance également sept appels concrets pour un monde plus juste.
-                  </p>
-                  <Button asChild className="bg-church-800 text-white rounded-2xl h-14 px-8 font-bold text-lg group">
-                    <a href="https://www.vatican.va" target="_blank">
-                      Découvrir l'encyclique <ExternalLink className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                    </a>
-                  </Button>
-                </div>
-              </div>
-            </section>
 
             {/* SECTION 2 : LE MOOC DE LA MESSE (FORMATION) */}
             <section className="bg-church-900 text-white p-8 md:p-20 rounded-[4rem] shadow-2xl relative overflow-hidden">

@@ -18,6 +18,7 @@ const SECTIONS = [
   { id: "messages", label: "Messages", icon: Inbox },
   { id: "news", label: "Actualités", icon: Newspaper },
   { id: "events", label: "Agenda", icon: Calendar },
+  { id: "feuilles", label: "Feuilles", icon: FileText },
   { id: "intentions", label: "Intentions", icon: Heart },
   { id: "funerailles", label: "Décès", icon: Cross },
   { id: "certs", label: "Certificats", icon: FileText },
@@ -39,6 +40,7 @@ export default function AdminDashboard() {
   const [intentions, setIntentions] = useState([])
   const [funerailles, setFunerailles] = useState([])
   const [certificats, setCertificats] = useState([])
+  const [feuilles, setFeuilles] = useState([])
 
   // --- UI STATE ---
   const [activeSection, setActiveSection] = useState("messages")
@@ -79,6 +81,7 @@ export default function AdminDashboard() {
     const { data: intent } = await supabase.from('intentions').select('*').order('created_at', { ascending: false })
     const { data: funs } = await supabase.from('funerailles').select('*').order('date_funerailles', { ascending: true })
     const { data: certs } = await supabase.from('demandes_certificat').select('*').order('created_at', { ascending: false })
+    const { data: feuil } = await supabase.from('feuilles').select('*').order('date_semaine', { ascending: false })
 
     setMessages(msg || [])
     setNews(nw || [])
@@ -86,6 +89,7 @@ export default function AdminDashboard() {
     setIntentions(intent || [])
     setFunerailles(funs || [])
     setCertificats(certs || [])
+    setFeuilles(feuil || [])
   }
 
   // --- IMAGE UPLOAD ---
@@ -161,6 +165,25 @@ export default function AdminDashboard() {
           date_funerailles: formData.get('date_funerailles'),
           heure: formData.get('heure'),
           lieu: formData.get('lieu')
+        }
+      } else if (modalType === "feuille") {
+        table = "feuilles"
+        // La feuille est une photo ou un PDF : le fichier est obligatoire à la
+        // création, et optionnel en modification (on garde alors l'existant).
+        let fileUrl = editingItem?.file_url || null
+        const file = formData.get('feuille_file')
+        if (file && file.size > 0) {
+          fileUrl = await uploadImage(file)
+        }
+        if (!fileUrl) {
+          toast.error("Merci de choisir un fichier (photo ou PDF).")
+          setUploading(false)
+          return
+        }
+        payload = {
+          titre: formData.get('titre'),
+          date_semaine: formData.get('date_semaine'),
+          file_url: fileUrl,
         }
       }
 
@@ -324,6 +347,14 @@ export default function AdminDashboard() {
               onCreate={() => openModal("event")}
               onEdit={(item) => openModal("event", item)}
               onDelete={(item) => triggerDelete('events', item.id, item.title)}
+            />
+          )}
+          {activeSection === "feuilles" && (
+            <FeuillesSection
+              feuilles={feuilles}
+              onCreate={() => openModal("feuille")}
+              onEdit={(item) => openModal("feuille", item)}
+              onDelete={(item) => triggerDelete('feuilles', item.id, item.titre)}
             />
           )}
           {activeSection === "intentions" && (
@@ -510,6 +541,44 @@ export default function AdminDashboard() {
                       <Input name="lieu" defaultValue={editingItem?.lieu} placeholder="St-Augustin" required className={inputClass} />
                     </FormField>
                   </div>
+                </>
+              )}
+
+              {modalType === "feuille" && (
+                <>
+                  <FormField label="Titre">
+                    <Input name="titre" defaultValue={editingItem?.titre} placeholder="Feuille de semaine" required className={inputClass} />
+                  </FormField>
+                  <FormField label="Semaine du">
+                    <Input name="date_semaine" type="date" defaultValue={editingItem?.date_semaine} required className={inputClass} />
+                  </FormField>
+                  <FormField label="Fichier (photo ou PDF)">
+                    <label
+                      htmlFor="feuille-upload"
+                      className="block cursor-pointer border-2 border-dashed border-[#CBD5E1] hover:border-[#3B82F6] rounded-xl bg-[#F8FAFC] p-6 text-center transition-colors"
+                    >
+                      <Upload className="h-6 w-6 mx-auto mb-2 text-[#64748B]" />
+                      <p className="text-sm text-[#64748B]">
+                        {selectedFileName || "Cliquer ou glisser la feuille (JPG, PNG ou PDF)"}
+                      </p>
+                    </label>
+                    <input
+                      id="feuille-upload"
+                      type="file"
+                      name="feuille_file"
+                      accept="image/*,application/pdf"
+                      className="sr-only"
+                      onChange={(e) => setSelectedFileName(e.target.files?.[0]?.name || null)}
+                    />
+                    {editingItem?.file_url && (
+                      <p className="mt-3 text-xs text-[#64748B]">
+                        Fichier actuel conservé si vous n'en choisissez pas un nouveau.{" "}
+                        <a href={editingItem.file_url} target="_blank" rel="noopener noreferrer" className="text-[#3B82F6] font-medium underline">
+                          Voir
+                        </a>
+                      </p>
+                    )}
+                  </FormField>
                 </>
               )}
 
@@ -910,6 +979,51 @@ function FuneraillesSection({ funerailles, onCreate, onEdit, onDelete }) {
                 <p className="font-semibold text-[#1E293B] truncate mb-1">{f.nom_defunt}</p>
                 <p className="text-[13px] text-[#64748B]">
                   {new Date(f.date_funerailles).toLocaleDateString('fr-FR')} à <span className="font-medium text-[#475569]">{f.heure}</span> · Église {f.lieu}
+                </p>
+              </div>
+              <div className="flex gap-1 shrink-0">
+                <IconButton onClick={() => onEdit(f)}><Edit2 className="h-4 w-4" /></IconButton>
+                <IconButton onClick={() => onDelete(f)} variant="delete"><Trash2 className="h-4 w-4" /></IconButton>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </>
+  )
+}
+
+function FeuillesSection({ feuilles, onCreate, onEdit, onDelete }) {
+  return (
+    <>
+      <SectionHeader
+        title="Feuilles de semaine"
+        action={
+          <PrimaryButton onClick={onCreate}>
+            <Plus className="h-4 w-4" /> Déposer une feuille
+          </PrimaryButton>
+        }
+      />
+      {feuilles.length === 0 ? (
+        <EmptyState icon={FileText} label="Aucune feuille déposée." />
+      ) : (
+        <div className="space-y-3">
+          {feuilles.map(f => (
+            <div
+              key={f.id}
+              className="bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.05)] hover:shadow-md hover:border-[#CBD5E1] transition-all duration-200 flex items-center gap-4 animate-in fade-in"
+            >
+              <div className="w-[60px] h-[60px] rounded-lg bg-[#F1F5F9] text-[#64748B] flex items-center justify-center shrink-0">
+                <FileText className="h-6 w-6" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-semibold text-[#1E293B] truncate mb-1">{f.titre}</p>
+                <p className="text-[13px] text-[#64748B]">
+                  Semaine du <span className="font-medium text-[#475569]">{new Date(f.date_semaine).toLocaleDateString('fr-FR')}</span>
+                  {" · "}
+                  <a href={f.file_url} target="_blank" rel="noopener noreferrer" className="text-[#3B82F6] hover:underline">
+                    Voir le fichier
+                  </a>
                 </p>
               </div>
               <div className="flex gap-1 shrink-0">

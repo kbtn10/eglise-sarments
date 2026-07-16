@@ -20,7 +20,7 @@ import {
   Menu, ChevronDown, ChevronRight, Home, Church, Heart, 
   Calendar, Newspaper, Cross, HandHeart, MessageCircle,
   Sun, Mic2, Compass, Users, Info, Droplets, Sparkles, 
-  Activity, Building2, Coins, FileText, Handshake, Mail
+  Activity, Coins, FileText, Handshake, Mail
 } from "lucide-react"
 
 const Navbar = () => {
@@ -68,6 +68,7 @@ const Navbar = () => {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="bg-white p-2 min-w-[240px] rounded-2xl shadow-2xl border-slate-100">
               <DropdownMenuItem asChild><Link href="/vie-unite/news"><Newspaper className="mr-2 h-4 w-4 text-church-600" /> Actualités</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/vie-unite/feuilles"><FileText className="mr-2 h-4 w-4 text-church-600" /> Feuilles de semaine</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link href="/vie-unite/events"><Calendar className="mr-2 h-4 w-4 text-church-600" /> Agenda</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link href="/vie-unite/adoration"><Sun className="mr-2 h-4 w-4 text-amber-500" /> Adoration</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link href="/vie-unite/intentions"><Heart className="mr-2 h-4 w-4 text-red-400" /> Intentions de prière</Link></DropdownMenuItem>
@@ -113,7 +114,6 @@ const Navbar = () => {
               <DropdownMenuItem asChild><Link href="/divers/location-salle"><Home className="mr-2 h-4 w-4 text-church-600" /> Location de salle</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link href="/divers/equipe-pastorale"><Users className="mr-2 h-4 w-4 text-church-600" /> Équipe Pastorale</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link href="/divers/combien-ca-coute"><Coins className="mr-2 h-4 w-4 text-amber-600" /> Combien ça coûte ?</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/divers/logement-social"><Building2 className="mr-2 h-4 w-4 text-church-600" /> Logement Social</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link href="/divers/demande-certificat"><FileText className="mr-2 h-4 w-4 text-church-600" /> Demande Certificat</Link></DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -157,6 +157,7 @@ const Navbar = () => {
                 <div className="space-y-1">
                   <MobileNavLink icon={<Home />} href="/" onClick={closeMenu}>Accueil</MobileNavLink>
                   <MobileNavLink icon={<Newspaper className="text-church-600" />} href="/vie-unite/news" onClick={closeMenu}>Actualités</MobileNavLink>
+                  <MobileNavLink icon={<FileText className="text-church-600" />} href="/vie-unite/feuilles" onClick={closeMenu}>Feuilles de semaine</MobileNavLink>
                   <MobileNavLink icon={<Calendar className="text-church-600" />} href="/vie-unite/events" onClick={closeMenu}>Agenda Complet</MobileNavLink>
                 </div>
 

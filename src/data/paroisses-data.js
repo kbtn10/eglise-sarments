@@ -4,13 +4,14 @@ export const PAROISSES_DATA = {
   image: "https://www.sarmentsforestois.be/wp-content/uploads/2013/12/sa3-e1407097405864-1024x500.jpg", // Utilise ton image ici
   address: "Place de l'Altitude Cent – 1190 Forest",
   transports: [
-    { type: "T", line: "51", stop: "Altitude Cent" },
+    { type: "T", line: "18", stop: "Altitude Cent" },
     { type: "B", line: "48", stop: "Altitude Cent" },
+    { type: "B", line: "37", stop: "Molière" },
     { type: "B", line: "54", stop: "Tournoi" }
   ],
   celebrations: [
     { day: "Dimanche", time: "10h00", info: "Messe dominicale" },
-    { day: "Mercredi", time: "18h00", info: "Messe (écoute et pardon dès 17h)" },
+    { day: "Mercredi", time: "18h00", info: "Écoute et pardon, messe et adoration" },
     { day: "1er Vendredi", time: "16h-18h", info: "Adoration eucharistique" }
   ],
   ouvertures: [
@@ -21,7 +22,7 @@ export const PAROISSES_DATA = {
   panorama: {
     title: "Activités culturelles & Panorama",
     email: "fesa@proximus.be",
-    description: "L’église Saint Augustin est célèbre pour son panorama exceptionnel. L'accès est possible accompagné.",
+    description: "L’église Saint Augustin est célèbre pour son panorama exceptionnel. L'accès accompagné est possible.",
     note: "Pendant la mauvaise saison, visites privées pour groupes uniquement. L'agenda peut être perturbé par les travaux de rénovation."
   },
   presentation_links: [
@@ -42,16 +43,18 @@ export const PAROISSES_DATA = {
     image: "https://www.sarmentsforestois.be/wp-content/uploads/2013/12/sd1.jpg", // Placeholder église classique
     address: "Chaussée de Bruxelles, 26 – 1190 Forest",
     transports: [
-      { type: "T", line: "32", stop: "Saint-Denis" },
       { type: "T", line: "82", stop: "Saint-Denis" },
-      { type: "T", line: "97", stop: "Saint-Denis" },
       { type: "B", line: "50", stop: "Saint-Denis" },
-      { type: "B", line: "54", stop: "Saint-Denis" }
+      { type: "B", line: "54", stop: "Saint-Denis" },
+      { type: "B", line: "74", stop: "Saint-Denis" }
     ],
     celebrations: [
       { day: "Dimanche", time: "11h30", info: "Messe dominicale" },
-      { day: "Vendredi", time: "18h00", info: "Messe (Pardon dès 17h, Adoration jusqu'à 19h)" },
-      { day: "Samedi", time: "09h-10h", info: "Prière mariale et Adoration" }
+      { day: "Vendredi", time: "16h00", info: "Chapelet avec la Légion de Marie, suivi de la prière de Montligeon (âmes du purgatoire)" },
+      { day: "Vendredi", time: "17h — 18h", info: "Écoute et pardon" },
+      { day: "Vendredi", time: "18h00", info: "Messe suivie de l'adoration" },
+      { day: "Samedi", time: "09h-10h", info: "Prière mariale et Adoration" },
+      { day: "Samedi", time: "10h — 11h30", info: "Écoute et pardon" }
     ],
     ouvertures: [
       { day: "Célébrations", time: "Ouverte uniquement durant les offices" }
@@ -76,9 +79,9 @@ export const PAROISSES_DATA = {
     ],
     history: {
       title: "Présentation de l'église",
-      content: `L'église Saint-Denis est un témoin précieux de l'histoire de Forest. 
-      
-      Ancienne église abbatiale, elle participe activement à la vie culturelle de la commune, notamment à travers ses concerts d'orgue renommés. 
+      content: `L'église Saint-Denis est un témoin précieux de l'histoire de Forest : sa construction remonte à la fin du 13e siècle.
+
+      Ancienne église abbatiale, elle participe activement à la vie culturelle de la commune, notamment à travers ses concerts d'orgue renommés.
       
       Chaque année, elle ouvre ses portes lors des Journées des Églises Ouvertes pour faire découvrir ses trésors architecturaux et son ambiance recueillie.`
     }
@@ -88,12 +91,13 @@ export const PAROISSES_DATA = {
     image: "https://www.sarmentsforestois.be/wp-content/uploads/2013/12/spx1.jpg", 
     address: "Rue Roosendael, 121 – 1190 Forest",
     transports: [
-      { type: "T", line: "51", stop: "Roosendael" },
+      { type: "T", line: "18", stop: "Roosendael" },
       { type: "B", line: "48", stop: "Forestoise" },
-      { type: "P", line: "Parking", stop: "Attenant à l'église" } // On ajoute le parking ici
+      { type: "P", line: "Parking", stop: "Gratuit pendant le culte" }
     ],
     celebrations: [
-      { day: "Mardi", time: "18h00", info: "Messe (Pardon dès 17h, Adoration jusqu'à 19h)" },
+      { day: "Mardi", time: "17h — 18h", info: "Écoute et pardon" },
+      { day: "Mardi", time: "18h00", info: "Messe suivie de l'adoration" },
       { day: "Samedi", time: "18h00", info: "Messe dominicale anticipée" },
       { day: "Dimanche", time: "11h00", info: "Messe dominicale" }
     ],
@@ -107,16 +111,25 @@ export const PAROISSES_DATA = {
       linkUrl: "/divers/location-salle", // On pourra lier la page des salles plus tard
       icon: "home"
     },
+    visites: {
+      title: "Réservation de la salle paroissiale",
+      contact_name: "Philippe Decoster",
+      phone: "0494 / 279 262",
+      email: "sallestpiex@gmail.com",
+      description: "Philippe Decoster est le responsable des locations. Disponible par téléphone de 14h à 17h, du lundi au jeudi."
+    },
     presentation_links: [
       { label: "Reportage BX1 (Patrimoine 2009)", url: "https://bx1.be" },
       { label: "Plan d'accès détaillé", url: "https://google.com/maps" }
     ],
     history: {
       title: "Vie de la paroisse",
-      content: `L'église Saint-Pie X est un lieu de rassemblement dynamique au cœur du quartier Roosendael. 
-      
-      Outre les célébrations régulières, elle est connue pour sa facilité d'accès grâce à son parking privé et sa salle paroissiale qui accueille de nombreuses activités de l'Unité. 
-      
+      content: `Construite en 1967, l'église Saint-Pie X est un lieu de rassemblement dynamique au cœur du quartier Roosendael.
+
+      Outre les célébrations régulières, elle est connue pour sa facilité d'accès grâce à son parking gratuit pendant le culte et sa salle paroissiale qui accueille de nombreuses activités de l'Unité.
+
+      L'église est partagée avec la communauté protestante ukrainienne, dans un esprit d'accueil et de fraternité entre nos communautés.
+
       Son architecture moderne offre un cadre de prière lumineux et spacieux.`
     }
   },
@@ -125,9 +138,7 @@ export const PAROISSES_DATA = {
     image: "https://www.sarmentsforestois.be/wp-content/uploads/2014/08/smmdd1-e1407406789303.jpg", 
     address: "Rue du Melon, 37 – 1190 Forest",
     transports: [
-      { type: "T", line: "32", stop: "Union" },
       { type: "T", line: "82", stop: "Union" },
-      { type: "T", line: "97", stop: "Union" },
       { type: "B", line: "48", stop: "Lainé" }
     ],
     celebrations: [
@@ -162,9 +173,7 @@ export const PAROISSES_DATA = {
     image: "https://www.sarmentsforestois.be/wp-content/uploads/2013/12/sca-e1407514331936.jpg", 
     address: "Avenue de Haveskercke, 25 – 1190 Forest",
     transports: [
-      { type: "T", line: "32", stop: "Max Waller" },
       { type: "T", line: "82", stop: "Max Waller" },
-      { type: "T", line: "97", stop: "Max Waller" },
       { type: "B", line: "50", stop: "Max Waller" }
     ],
     celebrations: [

@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
-import { Heart, Calendar, Users, Info, Mail, Phone, ChevronRight, Sparkles } from "lucide-react"
+import { Heart, Calendar, Users, Info, Phone, ChevronRight, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export const metadata = {
@@ -66,7 +66,7 @@ export default function MariagePage() {
                   <div>
                     <h3 className="text-2xl md:text-3xl font-serif font-bold mb-4 text-amber-300">Délai de préparation</h3>
                     <p className="text-xl leading-relaxed">
-                        Dès que votre décision est prise, prévenez l'Église **au moins 6 mois à l'avance** auprès du prêtre ou du diacre.
+                        Dès que votre décision est prise, prévenez l'Église <strong>au moins 6 mois à l'avance</strong> auprès du prêtre ou du diacre.
                     </p>
                     <div className="mt-8 p-6 bg-white/5 rounded-2xl border border-white/10">
                         <p className="text-sm italic opacity-80 leading-relaxed">
@@ -77,44 +77,30 @@ export default function MariagePage() {
                </div>
             </section>
 
-            {/* SECTION 4 : LE CONTACT (PHOTO DE CHRISTIAN) */}
+            {/* SECTION 4 : LE CONTACT */}
             <section className="space-y-8">
               <div className="text-center">
                 <h2 className="text-3xl font-serif font-bold text-church-800">Renseignements & Inscriptions</h2>
               </div>
               
               <div className="bg-white p-8 md:p-12 rounded-[3rem] shadow-xl border border-slate-100 flex flex-col md:flex-row items-center gap-12">
-                <div className="w-48 h-48 rounded-3xl overflow-hidden shadow-lg border-4 border-slate-50 shrink-0 rotate-[-2deg]">
-                   <img src="/christian.jpg" alt="Christian Van Robaeys" className="w-full h-full object-cover" />
-                </div>
                 <div className="flex-grow space-y-4 text-center md:text-left">
                     <div>
-                        <h3 className="text-2xl font-serif font-bold text-church-900">Christian Van Robaeys</h3>
-                        <p className="text-slate-400 font-bold uppercase text-xs tracking-widest">Diacre de l'Unité</p>
+                        <h3 className="text-2xl font-serif font-bold text-church-900">Père Charles Claver</h3>
+                        <p className="text-slate-400 font-bold uppercase text-xs tracking-widest">Prêtre de l'Unité</p>
                     </div>
                     <p className="text-slate-600 font-medium italic">
                         Responsable pour les paroisses Saint-Augustin, Saint-Denis, Ste Marie, Mère de Dieu et St-Pie X.
                     </p>
                     <div className="pt-4">
-                        <a href="mailto:cvrdia@outlook.be" className="inline-flex items-center gap-2 bg-church-50 text-church-800 px-6 py-3 rounded-xl font-bold hover:bg-church-800 hover:text-white transition-all border border-church-100">
-                            <Mail className="h-5 w-5" /> cvrdia@outlook.be
+                        <a href="tel:0492208143" className="inline-flex items-center gap-2 bg-church-50 text-church-800 px-6 py-3 rounded-xl font-bold hover:bg-church-800 hover:text-white transition-all border border-church-100">
+                            <Phone className="h-5 w-5" /> 0492 / 20.81.43
                         </a>
                     </div>
                 </div>
               </div>
             </section>
 
-            {/* SECTION 5 : NOTE SUR LA PRÉPARATION (*) */}
-            <section className="bg-slate-50 p-10 rounded-[3rem] border border-slate-100">
-                <div className="flex items-center gap-3 mb-6">
-                    <Info className="h-6 w-6 text-church-600" />
-                    <h4 className="font-bold text-church-800 uppercase tracking-widest text-sm">Le saviez-vous ?</h4>
-                </div>
-                <p className="text-lg text-slate-600 leading-relaxed italic">
-                    La « préparation au mariage » peut s’intituler plus précisément **« préparation à la vie conjugale et familiale »**. 
-                    Il ne s'agit pas uniquement de préparer la cérémonie religieuse elle-même, mais bien le projet de vie qui suit, à la lumière de l’enseignement du Christ.
-                </p>
-            </section>
 
           </div>
         </div>

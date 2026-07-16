@@ -49,9 +49,12 @@ export default function ReconciliationPage() {
                     </h3>
                 </div>
                 <div className="aspect-video w-full rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white bg-slate-200">
-                    <iframe 
+                    {/* URL d'intégration (/embed/) et non le lien de partage youtu.be :
+                        ce dernier renvoie X-Frame-Options: SAMEORIGIN, que le navigateur
+                        refuse d'afficher dans un iframe — le cadre restait vide. */}
+                    <iframe
                         className="w-full h-full"
-                        src="https://youtu.be/eKfPCas5Pzc" // Lien exemple basé sur l'image Alfred
+                        src="https://www.youtube.com/embed/eKfPCas5Pzc"
                         title="Alfred et la confession"
                         frameBorder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -68,16 +71,16 @@ export default function ReconciliationPage() {
                     </h3>
                     <p className="text-lg text-slate-600 leading-relaxed">
                         Le pardon se demande à quelqu'un d'autre. Dans la confession, nous demandons à Jésus son pardon. 
-                        Ce n'est pas le fruit de nos efforts, mais un **cadeau**, un don de l'Esprit-Saint.
+                        Ce n'est pas le fruit de nos efforts, mais un <strong>cadeau</strong>, un don de l'Esprit-Saint.
                     </p>
                 </div>
                 <div className="bg-church-800 text-white p-10 rounded-[3rem] shadow-xl relative overflow-hidden">
                     <Heart className="absolute -right-6 -top-6 h-32 w-32 opacity-10" />
                     <Quote className="text-amber-400 mb-4 h-8 w-8 opacity-50" />
                     <p className="text-xl font-serif italic leading-relaxed mb-6">
-                        « Quand nous recevons le pardon de Jésus, nous sommes en paix, avec cette paix de l’âme qui est si belle et que seul Jésus peut donner. »
+                        « Celui qui dépose les armes de l’orgueil et se laisse continuellement renouveler par le pardon de Dieu devient un artisan de réconciliation dans la vie de tous les jours. »
                     </p>
-                    <p className="text-sm font-bold text-church-200 uppercase tracking-widest">— Pape François</p>
+                    <p className="text-sm font-bold text-church-200 uppercase tracking-widest">— Pape Léon XIV</p>
                 </div>
             </section>
 
@@ -90,15 +93,20 @@ export default function ReconciliationPage() {
               <div className="grid md:grid-cols-2 gap-8">
                 {/* Lieux fixes */}
                 <div className="space-y-4">
-                    <LocationCard 
-                        church="Saint-Augustin" 
-                        time="Tous les mercredis" 
-                        hours="17h00 — 19h00" 
+                    <LocationCard
+                        church="Saint-Augustin"
+                        time="Tous les mercredis"
+                        hours="17h00 — 19h00"
                     />
-                    <LocationCard 
-                        church="Saint-Denis" 
-                        time="Tous les samedis" 
-                        hours="09h30 — 10h30" 
+                    <LocationCard
+                        church="Saint-Denis"
+                        time="Tous les vendredis"
+                        hours="17h00 — 18h00"
+                    />
+                    <LocationCard
+                        church="Saint-Denis"
+                        time="Tous les samedis"
+                        hours="10h00 — 11h30"
                     />
                 </div>
 
