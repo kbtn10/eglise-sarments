@@ -1,5 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { Mail, Phone, MapPin, Facebook, Heart, ChevronRight } from "lucide-react"
 
 const Footer = () => {
@@ -14,10 +15,14 @@ const Footer = () => {
           
           {/* 1. À propos & Logo */}
           <div className="space-y-6">
-            <Link href="/" className="inline-block">
-              <span className="font-serif text-3xl font-bold tracking-tight text-white">
-                Sarments <br /> Forestois
-              </span>
+            <Link href="/" className="inline-block" aria-label="Sarments Forestois — Accueil">
+              <Image
+                src="/logo.png"
+                alt="Sarments Forestois"
+                width={240}
+                height={160}
+                className="h-20 w-auto brightness-0 invert opacity-90"
+              />
             </Link>
             <p className="text-slate-400 leading-relaxed text-sm lg:text-base">
               L'Unité Pastorale de Forest regroupe cinq clochers unis par la foi. 

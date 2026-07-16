@@ -1,6 +1,7 @@
 "use client"
 import React, { useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -31,13 +32,15 @@ const Navbar = () => {
       <div className="container mx-auto flex h-20 items-center justify-between px-4 lg:px-8">
         
         {/* LOGO */}
-        <Link href="/" className="flex items-center space-x-2 group">
-          <div className="bg-church-800 p-2 rounded-xl group-hover:rotate-6 transition-transform">
-             <Cross className="h-5 w-5 text-white" />
-          </div>
-          <span className="font-serif text-xl md:text-2xl font-bold text-church-800 tracking-tight leading-tight">
-            Sarments <br className="hidden xs:block" /> Forestois
-          </span>
+        <Link href="/" className="flex items-center group" aria-label="Sarments Forestois — Accueil">
+          <Image
+            src="/logo.png"
+            alt="Sarments Forestois"
+            width={192}
+            height={128}
+            priority
+            className="h-14 w-auto md:h-16 group-hover:scale-105 transition-transform"
+          />
         </Link>
 
         {/* --- DESKTOP MENU --- */}
