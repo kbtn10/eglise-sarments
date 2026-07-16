@@ -43,7 +43,7 @@ const Contact = () => {
           <div className="space-y-8">
             <h2 className="text-4xl font-serif font-bold text-church-800">Nous Contacter</h2>
             <p className="text-lg text-slate-600">
-              Besoin Test d'un renseignement ? Notre équipe est là pour vous accompagner.
+              Besoin d'un renseignement ? Notre équipe est là pour vous accompagner.
             </p>
             {/* ... tes icônes MapPin, Phone, etc ... */}
           </div>
