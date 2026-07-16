@@ -5,6 +5,17 @@ import Footer from "@/components/Footer"
 import { MapPin, Clock, Info, ExternalLink, Mail, Camera, Music, Users, Home, ChevronRight, Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
+export async function generateMetadata({ params }) {
+  const { slug } = await params
+  const data = PAROISSES_DATA[slug]
+  if (!data) return {}
+
+  return {
+    title: `Paroisse ${data.name}`,
+    description: `Paroisse ${data.name} à Forest — ${data.address}. Horaires des célébrations, heures d'ouverture et accès.`,
+  }
+}
+
 export default async function ParoissePage({ params }) {
   const { slug } = await params
   const data = PAROISSES_DATA[slug]

@@ -3,6 +3,11 @@ import Footer from "@/components/Footer"
 import { HelpCircle, Landmark, HeartHandshake, CircleDollarSign, Lightbulb, Info, ChevronRight, Coins } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
+export const metadata = {
+  title: "Combien ça coûte ?",
+  description: "Offrandes et participations aux frais pour les sacrements et célébrations à Forest : la transparence sur les montants.",
+}
+
 export default function CombienCaCoutePage() {
   return (
     <>

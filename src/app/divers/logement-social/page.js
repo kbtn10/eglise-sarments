@@ -3,6 +3,11 @@ import Footer from "@/components/Footer"
 import { Building2, Heart, Users, Handshake, CheckCircle, Info, Home, MapPin } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
+export const metadata = {
+  title: "Logement social",
+  description: "Informations et accompagnement sur le logement social à Forest.",
+}
+
 export default function LogementSocialPage() {
   return (
     <>

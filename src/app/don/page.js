@@ -2,6 +2,11 @@ import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import { Heart, Landmark, QrCode } from "lucide-react"
 
+export const metadata = {
+  title: "Faire un don",
+  description: "Soutenez l'unité pastorale des Sarments Forestois : dons en ligne, virement et informations pratiques.",
+}
+
 export default function DonPage() {
   return (
     <>

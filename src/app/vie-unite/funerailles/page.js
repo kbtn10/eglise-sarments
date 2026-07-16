@@ -6,6 +6,11 @@ export const dynamic = 'force-dynamic'
 import Footer from "@/components/Footer"
 import { Cross } from "lucide-react"
 
+export const metadata = {
+  title: "Carnet de deuil",
+  description: "Les annonces de funérailles de l'unité pastorale des Sarments Forestois à Forest.",
+}
+
 export default async function FuneraillesPage() {
   const { data: funs } = await supabase
     .from('funerailles')

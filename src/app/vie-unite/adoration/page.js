@@ -2,6 +2,11 @@ import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import { Clock, Quote, Sun, MapPin, Heart, ChevronRight } from "lucide-react"
 
+export const metadata = {
+  title: "Adoration",
+  description: "Les temps d'adoration eucharistique dans l'unité pastorale des Sarments Forestois à Forest.",
+}
+
 export default function AdorationPage() {
   return (
     <>

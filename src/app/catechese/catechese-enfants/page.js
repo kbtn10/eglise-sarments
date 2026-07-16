@@ -3,6 +3,11 @@ import Footer from "@/components/Footer"
 import { BookOpen, Calendar, Baby, Users, GraduationCap, Clock, Mail, Phone, MapPin, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
+export const metadata = {
+  title: "Catéchèse des enfants",
+  description: "La catéchèse des enfants à Forest : parcours, inscriptions et informations pratiques.",
+}
+
 export default function CatecheseEnfantsPage() {
   return (
     <>

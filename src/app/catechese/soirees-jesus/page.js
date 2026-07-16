@@ -3,6 +3,11 @@ import Footer from "@/components/Footer"
 import { MessageSquare, Calendar, MapPin, Users, Sparkles, Info, Quote, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
+export const metadata = {
+  title: "Soirées Jésus",
+  description: "Les Soirées Jésus de l'unité pastorale des Sarments Forestois : rencontres, louange et partage.",
+}
+
 export default function SoireesJesusPage() {
   return (
     <>

@@ -1,6 +1,6 @@
 "use client"
 import { useState } from "react"
-import { supabase } from "@/lib/supabase"
+import { supabaseBrowser as supabase } from "@/lib/supabase-browser"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
 import { Lock } from "lucide-react"

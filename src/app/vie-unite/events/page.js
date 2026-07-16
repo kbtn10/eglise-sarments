@@ -6,6 +6,11 @@ export const dynamic = 'force-dynamic';
 import Footer from "@/components/Footer";
 import { Bell, MapPin, ChevronRight } from "lucide-react";
 
+export const metadata = {
+  title: "Agenda",
+  description: "L'agenda des événements de l'unité pastorale des Sarments Forestois à Forest.",
+}
+
 export default async function EventsPage() {
   const { data: events } = await supabase
     .from('events')

@@ -8,6 +8,27 @@ import Footer from "@/components/Footer"
 import { Calendar, Tag, ChevronLeft } from "lucide-react"
 import Link from "next/link"
 
+export async function generateMetadata({ params }) {
+  const { id } = await params
+  const { data: post } = await supabase
+    .from('news')
+    .select('title, excerpt, image_url')
+    .eq('id', id)
+    .single()
+
+  if (!post) return {}
+
+  return {
+    title: post.title,
+    description: post.excerpt || undefined,
+    openGraph: {
+      title: post.title,
+      description: post.excerpt || undefined,
+      images: post.image_url ? [post.image_url] : undefined,
+    },
+  }
+}
+
 export default async function ArticleDetailPage({ params }) {
   const { id } = await params
   const { data: post, error } = await supabase.from('news').select('*').eq('id', id).single()
@@ -24,7 +45,7 @@ export default async function ArticleDetailPage({ params }) {
       <Navbar />
       <main className="min-h-screen bg-white pb-24">
         <div className="container mx-auto px-4 pt-10">
-          <Link href="/news" className="group flex items-center text-slate-400 hover:text-church-800 transition-colors w-fit">
+          <Link href="/vie-unite/news" className="group flex items-center text-slate-400 hover:text-church-800 transition-colors w-fit">
             <ChevronLeft className="mr-1 h-4 w-4" />
             <span className="text-xs font-bold uppercase tracking-widest text-slate-500">Retour</span>
           </Link>

@@ -3,6 +3,11 @@ import Footer from "@/components/Footer"
 import { Heart, Calendar, Users, Info, Mail, Phone, ChevronRight, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
+export const metadata = {
+  title: "Mariage",
+  description: "Se marier à l'église à Forest : préparation, démarches et contacts de l'unité pastorale des Sarments Forestois.",
+}
+
 export default function MariagePage() {
   return (
     <>

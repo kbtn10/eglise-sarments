@@ -4,6 +4,11 @@ import { Sparkles, BookOpen, Users, Info, Mail, Phone, ChevronRight, GraduationC
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 
+export const metadata = {
+  title: "Confirmation et communion",
+  description: "Préparer la première communion et la confirmation à Forest : parcours, inscriptions et contacts.",
+}
+
 export default function ConfirmationCommunionPage() {
   return (
     <>
@@ -48,7 +53,7 @@ export default function ConfirmationCommunionPage() {
                   </div>
 
                   <Button asChild className="bg-church-800 text-white rounded-2xl h-14 px-8 font-bold group">
-                    <Link href="/catechese-enfants">
+                    <Link href="/catechese/catechese-enfants">
                       Voir la page Catéchèse <ChevronRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                     </Link>
                   </Button>
@@ -93,7 +98,7 @@ export default function ConfirmationCommunionPage() {
                   <div className="lg:col-span-5 bg-white/10 backdrop-blur-md p-8 rounded-[3rem] border border-white/20 text-center">
                      <p className="text-lg font-serif italic mb-6">"Nous vous accueillons tel que vous êtes pour cheminer ensemble."</p>
                      <Button className="w-full bg-white text-church-900 hover:bg-amber-100 rounded-2xl h-14 font-bold">
-                        <Link href="/catechumenat-adultes">
+                        <Link href="/catechese/catechumenat-adultes">
                                                 En savoir plus sur le parcours adulte
                         </Link>
                      </Button>

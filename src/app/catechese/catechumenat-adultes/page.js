@@ -3,6 +3,11 @@ import Footer from "@/components/Footer"
 import { MessageCircle, Phone, Mail, BookOpen, Sparkles, Heart, ChevronRight, UserCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
+export const metadata = {
+  title: "Catéchuménat des adultes",
+  description: "Devenir chrétien adulte à Forest : baptême, communion et confirmation des adultes.",
+}
+
 export default function CatechumenatAdultesPage() {
   return (
     <>

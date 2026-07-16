@@ -2,6 +2,11 @@ import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import { Clock, Info, Calendar, AlertCircle, Cross } from "lucide-react"
 
+export const metadata = {
+  title: "Horaires des messes",
+  description: "Tous les horaires des messes des cinq paroisses de l'unité pastorale des Sarments Forestois à Forest.",
+}
+
 export default function MessesPage() {
   return (
     <>

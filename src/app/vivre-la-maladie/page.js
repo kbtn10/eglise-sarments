@@ -3,6 +3,11 @@ import Footer from "@/components/Footer"
 import { Heart, HandHelping, Phone, Mail, Home, Church, ChevronRight, UserPlus, Info } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
+export const metadata = {
+  title: "Vivre la maladie",
+  description: "Accompagnement des malades à Forest : visites, communion à domicile et sacrement des malades.",
+}
+
 export default function VivreLaMaladiePage() {
   return (
     <>

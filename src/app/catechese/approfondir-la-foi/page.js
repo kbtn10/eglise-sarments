@@ -3,6 +3,11 @@ import Footer from "@/components/Footer"
 import { BookOpen, ExternalLink, Compass, HelpCircle, GraduationCap, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
+export const metadata = {
+  title: "Approfondir la foi",
+  description: "Formations, groupes et parcours pour approfondir sa foi dans l'unité pastorale des Sarments Forestois.",
+}
+
 export default function ApprofondirFoiPage() {
   return (
     <>

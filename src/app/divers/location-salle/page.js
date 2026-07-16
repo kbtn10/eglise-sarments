@@ -1,7 +1,12 @@
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
-import { MapPin, Mail, Phone, Clock, AlertTriangle, info, Users, Info, ChevronRight } from "lucide-react"
+import { MapPin, Mail, Phone, Clock, AlertTriangle, Users, Info, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
+
+export const metadata = {
+  title: "Location de salle",
+  description: "Louer une salle paroissiale à Forest : capacité, tarifs, disponibilités et contacts.",
+}
 
 export default function LocationSallePage() {
   return (

@@ -3,6 +3,11 @@ import Footer from "@/components/Footer"
 import { Music, Phone, Mail, Mic2, Users, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
+export const metadata = {
+  title: "Chorales",
+  description: "Les chorales de l'unité pastorale des Sarments Forestois : répétitions, répertoire et contacts.",
+}
+
 export default function ChoralesPage() {
   return (
     <>

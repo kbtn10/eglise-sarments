@@ -1,7 +1,12 @@
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
-import { Cross, Phone, Heart, Users, ChevronRight, Info, Candle } from "lucide-react"
+import { Cross, Phone, Heart, Users, ChevronRight, Info } from "lucide-react"
 import { Button } from "@/components/ui/button"
+
+export const metadata = {
+  title: "Funérailles",
+  description: "Accompagnement dans le deuil à Forest : organiser des funérailles religieuses, démarches et soutien.",
+}
 
 export default function FuneraillesInfoPage() {
   return (
@@ -84,7 +89,7 @@ export default function FuneraillesInfoPage() {
                     <h4 className="text-xl font-bold text-church-800 mb-2">Le Carnet de Deuil</h4>
                     <p className="text-slate-400 text-sm mb-6">Consulter les dates et lieux des funérailles à venir dans l'Unité.</p>
                     <Button variant="outline" asChild className="rounded-xl px-8 border-church-200 text-church-800 font-bold">
-                        <a href="/funerailles">Voir les annonces</a>
+                        <a href="/vie-unite/funerailles">Voir les annonces</a>
                     </Button>
                 </div>
             </section>

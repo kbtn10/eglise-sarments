@@ -4,6 +4,11 @@ import { Droplets, Baby, Users, Sparkles, Info, Mail, Phone, ChevronRight, FileT
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 
+export const metadata = {
+  title: "Baptême",
+  description: "Préparer un baptême dans l'unité pastorale des Sarments Forestois à Forest : démarches, contacts et déroulement.",
+}
+
 export default function BaptemePage() {
   return (
     <>
@@ -52,7 +57,7 @@ export default function BaptemePage() {
                     <p className="font-bold text-blue-900">Besoin d'un certificat de baptême ?</p>
                 </div>
                 <Button asChild variant="link" className="text-blue-700 font-bold underline decoration-blue-300">
-                    <Link href="/contact">Cliquez ici pour la demande</Link>
+                    <Link href="/#contact">Cliquez ici pour la demande</Link>
                 </Button>
               </div>
             </section>

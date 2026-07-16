@@ -7,6 +7,11 @@ import Footer from "@/components/Footer";
 import { ArrowRight, Calendar, Tag } from "lucide-react";
 import Link from "next/link";
 
+export const metadata = {
+  title: "Actualités",
+  description: "Les actualités de l'unité pastorale des Sarments Forestois à Forest.",
+}
+
 export default async function NewsPage() {
   const { data: news } = await supabase
     .from('news')
