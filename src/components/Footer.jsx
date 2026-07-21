@@ -74,7 +74,7 @@ const Footer = () => {
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="h-5 w-5 text-church-600 shrink-0" />
-                <a href="tel:023456789" className="text-sm hover:text-white transition-colors">02 345 67 89</a>
+                <a href="tel:023444117" className="text-sm hover:text-white transition-colors">02 344 41 17</a>
               </div>
               <Link href="/#contact" className="inline-block pt-4">
                 <span className="text-xs font-bold uppercase tracking-widest text-white border-b-2 border-church-600 pb-1 hover:border-white transition-all">
