@@ -92,7 +92,7 @@ export default function AdorationPage() {
                     />
                     <AdorationTime 
                       day="Tous les Samedis" 
-                      time="À l’issue de la messe de 9h" 
+                      time="À l’issue de la prière mariale"
                       note="(Sauf juillet et août)"
                     />
                   </ul>

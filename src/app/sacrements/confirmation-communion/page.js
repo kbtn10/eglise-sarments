@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
-import { Sparkles, BookOpen, Users, Info, Phone, ChevronRight, GraduationCap, Flame } from "lucide-react"
+import { Sparkles, BookOpen, Users, Info, Phone, Mail, ChevronRight, GraduationCap, Flame } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 
@@ -134,6 +134,10 @@ export default function ConfirmationCommunionPage() {
                         <a href="tel:0492208143" className="flex items-center justify-center md:justify-start gap-3 text-church-800 font-bold hover:text-church-600 transition-colors">
                             <div className="bg-church-50 p-2 rounded-lg"><Phone className="h-4 w-4" /></div>
                             0492 / 20.81.43
+                        </a>
+                        <a href="mailto:claverndandu@yahoo.fr" className="flex items-center justify-center md:justify-start gap-3 text-church-800 font-bold hover:text-church-600 transition-colors">
+                            <div className="bg-church-50 p-2 rounded-lg"><Mail className="h-4 w-4" /></div>
+                            claverndandu@yahoo.fr
                         </a>
                     </div>
                 </div>

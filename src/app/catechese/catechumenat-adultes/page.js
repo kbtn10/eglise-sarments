@@ -84,6 +84,7 @@ export default function CatechumenatAdultesPage() {
                 <ProfileCard
                   name="Charles"
                   phone="0492 / 20.81.43"
+                  email="claverndandu@yahoo.fr"
                 />
                 <ProfileCard name="Odile" bgColor="bg-church-50" />
                 <ProfileCard name="Virginie" />

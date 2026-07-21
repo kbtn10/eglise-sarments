@@ -33,9 +33,8 @@ export default function CatecheseEnfantsPage() {
             <section className="bg-white p-8 md:p-16 rounded-[3rem] shadow-2xl border border-slate-50 overflow-hidden">
               <div className="grid lg:grid-cols-2 gap-12 items-center">
                 <div>
-                  <span className="text-purple-600 font-black uppercase tracking-[0.3em] text-xs mb-4 block">Édition 2024 / 2025</span>
                   <h2 className="text-3xl md:text-5xl font-serif font-bold text-church-800 leading-tight mb-8">
-                    C'est déjà la <br /><span className="text-purple-500 italic">rentrée caté !</span>
+                    C'est déjà la <br /><span className="text-purple-500 italic">catéchèse !</span>
                   </h2>
                   <div className="space-y-4 text-lg text-slate-600">
                     <p className="font-bold text-church-900">J'inscris mon enfant :</p>
@@ -54,8 +53,8 @@ export default function CatecheseEnfantsPage() {
                 </div>
 <div className="relative w-full mt-8 lg:mt-0">
    <img 
-      src="/kt_2024.jpeg" 
-      alt="Illustration Caté" 
+      src="/catechese-sarments.png"
+      alt="Affiche de la catéchèse des Sarments Forestois"
       className="w-full h-auto rounded-[2rem] shadow-lg lg:shadow-none" 
    />
 </div>

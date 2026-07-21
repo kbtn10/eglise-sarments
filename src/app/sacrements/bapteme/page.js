@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
-import { Droplets, Baby, Users, Sparkles, Info, Phone, ChevronRight, FileText, Quote } from "lucide-react"
+import { Droplets, Baby, Users, Sparkles, Info, Phone, Mail, ChevronRight, FileText, Quote } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 
@@ -108,6 +108,9 @@ export default function BaptemePage() {
                     <div className="flex flex-wrap justify-center md:justify-start gap-4 pt-2">
                         <a href="tel:0492208143" className="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-5 py-2 rounded-xl transition-all font-bold">
                             <Phone className="h-4 w-4" /> 0492 / 20.81.43
+                        </a>
+                        <a href="mailto:claverndandu@yahoo.fr" className="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-5 py-2 rounded-xl transition-all font-bold">
+                            <Mail className="h-4 w-4" /> claverndandu@yahoo.fr
                         </a>
                     </div>
                   </div>

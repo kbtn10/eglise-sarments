@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
-import { Heart, Calendar, Users, Info, Phone, ChevronRight, Sparkles } from "lucide-react"
+import { Heart, Calendar, Users, Info, Phone, Mail, ChevronRight, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export const metadata = {
@@ -92,9 +92,12 @@ export default function MariagePage() {
                     <p className="text-slate-600 font-medium italic">
                         Responsable pour les paroisses Saint-Augustin, Saint-Denis, Ste Marie, Mère de Dieu et St-Pie X.
                     </p>
-                    <div className="pt-4">
+                    <div className="pt-4 flex flex-wrap justify-center md:justify-start gap-3">
                         <a href="tel:0492208143" className="inline-flex items-center gap-2 bg-church-50 text-church-800 px-6 py-3 rounded-xl font-bold hover:bg-church-800 hover:text-white transition-all border border-church-100">
                             <Phone className="h-5 w-5" /> 0492 / 20.81.43
+                        </a>
+                        <a href="mailto:claverndandu@yahoo.fr" className="inline-flex items-center gap-2 bg-church-50 text-church-800 px-6 py-3 rounded-xl font-bold hover:bg-church-800 hover:text-white transition-all border border-church-100">
+                            <Mail className="h-5 w-5" /> claverndandu@yahoo.fr
                         </a>
                     </div>
                 </div>
