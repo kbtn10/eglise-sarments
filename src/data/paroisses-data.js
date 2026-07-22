@@ -25,6 +25,14 @@ export const PAROISSES_DATA = {
     description: "L’église Saint Augustin est célèbre pour son panorama exceptionnel. L'accès accompagné est possible.",
     note: "Pendant la mauvaise saison, visites privées pour groupes uniquement. L'agenda peut être perturbé par les travaux de rénovation."
   },
+  visites: {
+    title: "Visites de l’église et accès au panorama",
+    email: "st.augustin.1190@proximus.be",
+    description: "En 2026, l’église ouvre à l’occasion des Journées Églises Ouvertes, de la Brocante GESTU et du Weekend du Patrimoine. Un accès accompagné au panorama est proposé, avec des départs chaque heure et des groupes de 15 personnes maximum.",
+    poster: "/ecsa-affiche-visites-2026.png",
+    posterAlt: "Affiche des visites 2026 de l’église Saint-Augustin",
+    pdf: "/ecsa-affiche-visites-2026.pdf"
+  },
   presentation_links: [
     { label: "Inventaire du patrimoine (Heritage)", url: "https://heritage.brussels/fr/objects/1000000" },
     { label: "Fiche Wikipedia", url: "https://fr.wikipedia.org/wiki/Église_Saint-Augustin_de_Forest" }

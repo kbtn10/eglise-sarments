@@ -119,16 +119,41 @@ export default async function ParoissePage({ params }) {
               {/* VISITES GUIDÉES */}
               {data.visites && (
                 <section className="bg-white border-2 border-slate-50 rounded-[2.5rem] p-10 flex flex-col md:flex-row gap-8 items-center shadow-sm">
-                  <div className="bg-church-50 p-6 rounded-full">
-                    <Users className="h-10 w-10 text-church-600" />
-                  </div>
+                  {data.visites.poster ? (
+                    <div className="w-full md:w-2/5 shrink-0 overflow-hidden rounded-3xl border border-slate-100 shadow-md bg-white">
+                      <img
+                        src={data.visites.poster}
+                        alt={data.visites.posterAlt || `Affiche - ${data.visites.title}`}
+                        className="w-full h-auto"
+                      />
+                    </div>
+                  ) : (
+                    <div className="bg-church-50 p-6 rounded-full">
+                      <Users className="h-10 w-10 text-church-600" />
+                    </div>
+                  )}
                   <div className="flex-grow text-center md:text-left">
                     <h2 className="text-2xl font-serif font-bold text-church-800 mb-2">{data.visites.title}</h2>
                     <p className="text-slate-500 mb-4">{data.visites.description}</p>
                     <div className="flex flex-wrap justify-center md:justify-start gap-4 text-sm font-bold">
-                      <span className="flex items-center gap-1 text-church-800"><Phone className="h-4 w-4"/> {data.visites.phone}</span>
-                      <span className="flex items-center gap-1 text-church-800"><Mail className="h-4 w-4"/> {data.visites.email}</span>
+                      {data.visites.phone && (
+                        <a href={`tel:${data.visites.phone.replace(/[^0-9+]/g, '')}`} className="flex items-center gap-1 text-church-800 hover:text-church-600 transition-colors">
+                          <Phone className="h-4 w-4"/> {data.visites.phone}
+                        </a>
+                      )}
+                      {data.visites.email && (
+                        <a href={`mailto:${data.visites.email}`} className="flex items-center gap-1 text-church-800 hover:text-church-600 transition-colors break-all">
+                          <Mail className="h-4 w-4"/> {data.visites.email}
+                        </a>
+                      )}
                     </div>
+                    {data.visites.pdf && (
+                      <Button asChild className="mt-6 bg-church-800 text-white rounded-2xl h-12 px-6 font-bold">
+                        <a href={data.visites.pdf} target="_blank" rel="noopener noreferrer">
+                          Ouvrir l’affiche en PDF <ExternalLink className="ml-2 h-4 w-4" />
+                        </a>
+                      </Button>
+                    )}
                   </div>
                 </section>
               )}
