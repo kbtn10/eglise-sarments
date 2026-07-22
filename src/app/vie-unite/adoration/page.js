@@ -74,7 +74,7 @@ export default function AdorationPage() {
                     />
                     <AdorationTime
                       day="Chaque 1er Vendredi du mois"
-                      time="De 16h à 19h"
+                      time="De 16h à 18h"
                     />
                   </ul>
                 </div>
