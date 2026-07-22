@@ -113,6 +113,7 @@ const Navbar = () => {
             <DropdownMenuContent align="end" className="bg-white p-2 min-w-[220px] rounded-2xl shadow-2xl border-slate-100">
               <DropdownMenuItem asChild><Link href="/divers/location-salle"><Home className="mr-2 h-4 w-4 text-church-600" /> Location de salle</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link href="/divers/equipe-pastorale"><Users className="mr-2 h-4 w-4 text-church-600" /> Équipe Pastorale</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/divers/equipe-relais-locale"><Handshake className="mr-2 h-4 w-4 text-[#84931a]" /> Équipe relais locale</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link href="/divers/combien-ca-coute"><Coins className="mr-2 h-4 w-4 text-amber-600" /> Combien ça coûte ?</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link href="/divers/demande-certificat"><FileText className="mr-2 h-4 w-4 text-church-600" /> Demande Certificat</Link></DropdownMenuItem>
             </DropdownMenuContent>
@@ -201,6 +202,7 @@ const Navbar = () => {
                   <div className="grid gap-1">
                     <MobileNavLink icon={<Compass className="text-church-600" />} href="/catechese/approfondir-la-foi" onClick={closeMenu}>Approfondir la foi</MobileNavLink>
                     <MobileNavLink icon={<Home className="text-slate-500" />} href="/divers/location-salle" onClick={closeMenu}>Location de salle</MobileNavLink>
+                    <MobileNavLink icon={<Handshake className="text-[#84931a]" />} href="/divers/equipe-relais-locale" onClick={closeMenu}>Équipe relais locale</MobileNavLink>
                     <MobileNavLink icon={<HandHeart className="text-amber-600" />} href="/don" onClick={closeMenu}>Faire un don</MobileNavLink>
                   </div>
                 </div>
