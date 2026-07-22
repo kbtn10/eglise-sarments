@@ -87,11 +87,9 @@ export const PAROISSES_DATA = {
     ],
     history: {
       title: "Présentation de l'église",
-      content: `L'église Saint-Denis est un témoin précieux de l'histoire de Forest : sa construction remonte à la fin du 13e siècle.
-
-      Ancienne église abbatiale, elle participe activement à la vie culturelle de la commune, notamment à travers ses concerts d'orgue renommés.
-      
-      Chaque année, elle ouvre ses portes lors des Journées des Églises Ouvertes pour faire découvrir ses trésors architecturaux et son ambiance recueillie.`
+      content: `L’église Saint-Denis est un témoin précieux de l’histoire de Forest. Ses origines remontent au XIIe siècle, époque où une église paroissiale romane fut construite pour les habitants, parallèlement à l’abbaye bénédictine voisine. Agrandie et partiellement reconstruite au XIIIe siècle dans un style gothique naissant, elle a traversé les siècles en tant qu’église paroissiale. Aujourd’hui, elle participe activement à la vie culturelle de la commune, notamment à travers ses concerts d’orgue renommés. Chaque année, elle ouvre ses portes lors des Journées des Églises Ouvertes pour faire découvrir ses richesses architecturales et son ambiance recueillie.`,
+      sourceLabel: "Wikipédia — Église Saint-Denis de Forest",
+      sourceUrl: "https://fr.wikipedia.org/wiki/Église_Saint-Denis_de_Forest"
     }
   },
   "saint-pie-x": {
@@ -121,10 +119,10 @@ export const PAROISSES_DATA = {
     },
     visites: {
       title: "Réservation de la salle paroissiale",
-      contact_name: "Philippe Decoster",
+      contact_name: "Philippe de Coster",
       phone: "0494 / 279 262",
-      email: "sallestpiex@gmail.com",
-      description: "Philippe Decoster est le responsable des locations. Disponible par téléphone de 14h à 17h, du lundi au jeudi."
+      email: "philippedecoster@gmail.com",
+      description: "Philippe de Coster est le responsable des locations. Disponible par téléphone de 14h à 17h, du lundi au jeudi."
     },
     presentation_links: [
       { label: "Reportage BX1 (Patrimoine 2009)", url: "https://bx1.be" },
@@ -168,12 +166,10 @@ export const PAROISSES_DATA = {
 
     ],
     history: {
-      title: "Une église cosmopolite",
-      content: `L'église Sainte-Marie Mère de Dieu est un véritable carrefour culturel au sein de notre Unité Pastorale. 
-      
-      Lieu de rassemblement privilégié pour les fidèles d'origine philippine, elle propose des célébrations en anglais qui attirent des fidèles de toute la région bruxelloise. 
-      
-      Située dans le quartier dynamique de l'Union, elle participe à la diversité spirituelle de Forest à travers un accueil fraternel et une vie communautaire active.`
+      title: "Présentation de l'église",
+      content: `L’église Sainte-Marie Mère de Dieu est un témoin précieux de l’histoire plus récente de Forest. Construite en 1948 par l’architecte Jo de Bouver dans un style Art déco affirmé, elle se distingue par son élévation en briques klinkaert rehaussées de pierre bleue et blanche, ses baies en ogive et son avant-corps à façade-pignon couronné d’une statue de la Vierge à l’Enfant. Édifiée au lendemain de la Seconde Guerre mondiale pour répondre aux besoins d’un quartier en pleine expansion, elle incarne l’architecture religieuse moderne de l’époque. Aujourd’hui, elle participe activement à la vie culturelle et spirituelle de la commune, notamment en accueillant la communauté catholique philippine depuis 2016. Chaque année, elle ouvre ses portes lors des Journées des Églises Ouvertes pour faire découvrir son architecture élégante et son ambiance recueillie.`,
+      sourceLabel: "Inventaire du patrimoine architectural — Sainte-Marie Mère de Dieu",
+      sourceUrl: "https://monument.heritage.brussels/fr/buildings/38864"
     }
   },
   "saint-cure-d-ars": {
@@ -201,12 +197,10 @@ export const PAROISSES_DATA = {
       { label: "Plan d'accès détaillé", url: "https://google.com/maps" }
     ],
     history: {
-      title: "Votre église de quartier",
-      content: `L'église du Saint-Curé d'Ars est un lieu de prière chaleureux situé au cœur d'un quartier résidentiel de Forest. 
-      
-      Elle rassemble une communauté fidèle autour de la figure spirituelle de Jean-Marie Vianney. 
-      
-      Sa situation géographique, parfaitement desservie par les transports à l'arrêt Max Waller, en fait un point de rencontre accessible et vivant pour toute l'Unité Pastorale.`
+      title: "Présentation de l'église",
+      content: `L’église Saint-Curé d’Ars est un témoin précieux de l’histoire plus récente de Forest. Édifiée en 1960 dans le quartier en expansion de l’avenue de Haveskercke, elle fait partie d’un complexe paroissial original intégrant église, école et salle communautaire. Conçue comme une église à l’étage supérieur d’un bâtiment fonctionnel, elle a été bâtie pour répondre aux besoins spirituels d’un quartier en pleine croissance après la Seconde Guerre mondiale. Dédiée à saint Jean-Marie Vianney, le saint Curé d’Ars, patron des prêtres, elle incarne l’architecture religieuse sobre et moderne des années 1960. Aujourd’hui, elle participe activement à la vie culturelle et spirituelle de la commune au sein de l’Unité pastorale des Sarments Forestois, en accueillant notamment des célébrations, des activités catéchétiques et des événements communautaires. Chaque année, elle ouvre ses portes lors des Journées des Églises Ouvertes pour faire découvrir son architecture fonctionnelle et son ambiance recueillie.`,
+      sourceLabel: "Paroisse Saint-Curé d’Ars — 1960, nouvelle paroisse",
+      sourceUrl: "https://sites.google.com/site/paroissesaintcuredarsforest/evenements/1960-nouvelle-paroisse"
     }
   }
   // Tu pourras ajouter les 3 autres ici sur le même modèle

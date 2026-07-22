@@ -135,6 +135,9 @@ export default async function ParoissePage({ params }) {
                   <div className="flex-grow text-center md:text-left">
                     <h2 className="text-2xl font-serif font-bold text-church-800 mb-2">{data.visites.title}</h2>
                     <p className="text-slate-500 mb-4">{data.visites.description}</p>
+                    {data.visites.contact_name && (
+                      <p className="text-sm font-bold text-church-900 mb-3">Contact : {data.visites.contact_name}</p>
+                    )}
                     <div className="flex flex-wrap justify-center md:justify-start gap-4 text-sm font-bold">
                       {data.visites.phone && (
                         <a href={`tel:${data.visites.phone.replace(/[^0-9+]/g, '')}`} className="flex items-center gap-1 text-church-800 hover:text-church-600 transition-colors">
@@ -164,6 +167,20 @@ export default async function ParoissePage({ params }) {
                 <div className="text-slate-600 leading-relaxed text-lg whitespace-pre-line">
                   {data.history.content}
                 </div>
+                {data.history.sourceUrl && (
+                  <p className="mt-6 text-sm text-slate-500 not-prose">
+                    Source :{" "}
+                    <a
+                      href={data.history.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-church-700 font-semibold hover:text-church-900 hover:underline"
+                    >
+                      {data.history.sourceLabel || data.history.sourceUrl}
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  </p>
+                )}
               </section>
             </div>
 
