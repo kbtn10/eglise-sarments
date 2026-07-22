@@ -20,6 +20,7 @@ export default async function ParoissePage({ params }) {
   const { slug } = await params
   const data = PAROISSES_DATA[slug]
   if (!data) return notFound()
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${data.name}, ${data.address}`)}`
 
   return (
     <>
@@ -212,8 +213,10 @@ export default async function ParoissePage({ params }) {
   ))}
 </div>
 
-                  <Button className="w-full bg-church-800 text-white rounded-2xl h-14 font-bold">
-                    Itinéraire Google Maps
+                  <Button asChild className="w-full bg-church-800 text-white rounded-2xl h-14 font-bold">
+                    <a href={mapsUrl} target="_blank" rel="noopener noreferrer">
+                      Itinéraire Google Maps <ExternalLink className="ml-2 h-4 w-4" />
+                    </a>
                   </Button>
                 </div>
 
@@ -221,7 +224,13 @@ export default async function ParoissePage({ params }) {
                 <div className="space-y-3">
                   <p className="text-xs font-bold text-slate-400 uppercase tracking-widest px-4">Ressources</p>
                   {data.presentation_links.map((link, i) => (
-                    <a key={i} href={link.url} target="_blank" className="flex items-center justify-between p-4 bg-white hover:bg-church-50 rounded-2xl border border-slate-100 transition-all group shadow-sm">
+                    <a
+                      key={i}
+                      href={link.url}
+                      target={link.url.startsWith("/") ? undefined : "_blank"}
+                      rel={link.url.startsWith("/") ? undefined : "noopener noreferrer"}
+                      className="flex items-center justify-between p-4 bg-white hover:bg-church-50 rounded-2xl border border-slate-100 transition-all group shadow-sm"
+                    >
                       <span className="font-bold text-slate-600 group-hover:text-church-800">{link.label}</span>
                       <ChevronRight className="h-4 w-4 text-slate-300 group-hover:translate-x-1 transition-transform" />
                     </a>
