@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "sonner"
-import { FileText, User, MapPin, Church, Send } from "lucide-react"
+import { FileText, User, MapPin, Church, Send, Phone, Mail } from "lucide-react"
 
 export default function DemandeCertificatPage() {
   const [loading, setLoading] = useState(false)
@@ -40,6 +40,31 @@ export default function DemandeCertificatPage() {
         </section>
 
         <div className="container mx-auto px-4 -mt-10">
+          <section className="max-w-3xl mx-auto mb-8 bg-blue-50 p-7 md:p-8 rounded-[2.5rem] border border-blue-100 shadow-lg">
+            <div className="flex flex-col md:flex-row md:items-center gap-6">
+              <div className="bg-white p-4 rounded-2xl text-church-700 shadow-sm w-fit">
+                <User className="h-7 w-7" />
+              </div>
+              <div className="flex-grow space-y-3">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-widest text-blue-600">Responsable des certificats</p>
+                  <h2 className="text-2xl font-serif font-bold text-church-900">Nadine Van Robaeys</h2>
+                </div>
+                <p className="text-sm text-slate-600">
+                  Le formulaire ci-dessous permet de transmettre directement votre demande au secrétariat. Pour toute question, Nadine peut être contactée via les coordonnées générales de l’Unité pastorale.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-3 pt-1">
+                  <a href="tel:023444117" className="inline-flex items-center gap-2 text-church-800 font-bold hover:text-blue-700 transition-colors">
+                    <Phone className="h-4 w-4" /> 02 344 41 17
+                  </a>
+                  <a href="mailto:secr.upsf@gmail.com" className="inline-flex items-center gap-2 text-church-800 font-bold hover:text-blue-700 transition-colors break-all">
+                    <Mail className="h-4 w-4" /> secr.upsf@gmail.com
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <form onSubmit={handleSubmit} className="max-w-3xl mx-auto space-y-8">
             
             {/* BLOC 1 : IDENTITÉ */}
