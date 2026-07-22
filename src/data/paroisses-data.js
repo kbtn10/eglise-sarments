@@ -105,7 +105,7 @@ export const PAROISSES_DATA = {
       { day: "Mardi", time: "17h — 18h", info: "Écoute et pardon" },
       { day: "Mardi", time: "18h00", info: "Messe suivie de l'adoration" },
       { day: "Samedi", time: "18h00", info: "Messe dominicale anticipée" },
-      { day: "Dimanche", time: "11h00", info: "Messe dominicale" }
+      { day: "Dimanche", time: "11h00", info: "Messe dominicale — sauf juillet et août" }
     ],
     ouvertures: [
       { day: "Célébrations", time: "Ouverte uniquement durant les offices" }

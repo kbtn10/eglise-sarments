@@ -38,13 +38,13 @@ export default function MessesPage() {
                 <div className="space-y-6">
                   <MesseRow day="Samedi" time="18h00" church="Saint-Pie X" />
                   <MesseRow day="Dimanche" time="10h00" church="Saint-Augustin" />
-                  <MesseRow day="Dimanche" time="11h00" church="Saint-Pie X" />
+                  <MesseRow day="Dimanche" time="11h00" church="Saint-Pie X" note="Sauf juillet et août" />
                   <MesseRow day="Dimanche" time="11h30" church="Saint-Denis" />
                 </div>
 
                 <div className="mt-10 p-4 bg-amber-50 rounded-2xl border border-amber-100 flex gap-3 italic text-sm text-amber-900">
                   <Info className="h-5 w-5 flex-shrink-0" />
-                  <p>L'horaire des messes dominicales reste inchangé toute l'année.</p>
+                  <p>La messe du dimanche à 11h à Saint-Pie X n’a pas lieu en juillet et août.</p>
                 </div>
               </div>
             </div>
@@ -119,12 +119,13 @@ export default function MessesPage() {
 }
 
 // Petits composants internes
-function MesseRow({ day, time, church }) {
+function MesseRow({ day, time, church, note }) {
   return (
     <div className="flex justify-between items-center py-4 border-b border-slate-50 last:border-0 group">
       <div>
         <p className="font-bold text-church-800">{day}</p>
         <p className="text-sm text-slate-400 group-hover:text-church-600 transition-colors">{church}</p>
+        {note && <p className="text-xs font-bold text-amber-700 mt-1">{note}</p>}
       </div>
       <span className="text-xl font-serif font-black text-church-800">{time}</span>
     </div>
