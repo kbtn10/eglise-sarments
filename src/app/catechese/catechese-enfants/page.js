@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
-import { BookOpen, Calendar, Baby, Users, GraduationCap, Clock, Mail, Phone, MapPin, ChevronRight, Sun, Sparkles } from "lucide-react"
+import { BookOpen, Calendar, Baby, Users, GraduationCap, Clock, Mail, Phone, MapPin, Sun, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export const metadata = {
@@ -29,36 +29,13 @@ export default function CatecheseEnfantsPage() {
         <div className="container mx-auto px-4 mt-[-40px] relative z-20">
           <div className="max-w-5xl mx-auto space-y-12">
             
-            {/* BLOC INTRODUCTION (Reprend le visuel de ton affiche) */}
-            <section className="bg-white p-8 md:p-16 rounded-[3rem] shadow-2xl border border-slate-50 overflow-hidden">
-              <div className="grid lg:grid-cols-2 gap-12 items-center">
-                <div>
-                  <h2 className="text-3xl md:text-5xl font-serif font-bold text-church-800 leading-tight mb-8">
-                    C'est déjà la <br /><span className="text-purple-500 italic">catéchèse !</span>
-                  </h2>
-                  <div className="space-y-4 text-lg text-slate-600">
-                    <p className="font-bold text-church-900">J'inscris mon enfant :</p>
-                    <ul className="grid grid-cols-1 gap-3">
-                      <li className="flex items-center gap-3 bg-purple-50 p-3 rounded-xl border border-purple-100">
-                        <ChevronRight className="h-5 w-5 text-purple-500" /> Au Baptême
-                      </li>
-                      <li className="flex items-center gap-3 bg-purple-50 p-3 rounded-xl border border-purple-100">
-                        <ChevronRight className="h-5 w-5 text-purple-500" /> À la Première Communion
-                      </li>
-                      <li className="flex items-center gap-3 bg-purple-50 p-3 rounded-xl border border-purple-100">
-                        <ChevronRight className="h-5 w-5 text-purple-500" /> À la Confirmation
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-<div className="relative w-full mt-8 lg:mt-0">
-   <img 
-      src="/catechese-sarments.png"
-      alt="Affiche de la catéchèse des Sarments Forestois"
-      className="w-full h-auto rounded-[2rem] shadow-lg lg:shadow-none" 
-   />
-</div>
-              </div>
+            {/* AFFICHE DE LA CATÉCHÈSE */}
+            <section className="max-w-2xl mx-auto bg-white p-3 md:p-6 rounded-[3rem] shadow-2xl border border-purple-100 overflow-hidden">
+              <img
+                src="/catechese-sarments.png"
+                alt="Affiche de la catéchèse des Sarments Forestois"
+                className="w-full h-auto rounded-[2.25rem]"
+              />
             </section>
 
             {/* LES PARCOURS PAR ÂGE */}

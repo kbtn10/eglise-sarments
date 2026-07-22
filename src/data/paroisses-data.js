@@ -34,7 +34,7 @@ export const PAROISSES_DATA = {
     pdf: "/ecsa-affiche-visites-2026.pdf"
   },
   presentation_links: [
-    { label: "Équipe relais locale de Saint-Augustin", url: "/divers/equipe-relais-locale" },
+    { label: "Équipe relais locale de Saint-Augustin", url: "/divers/equipe-relais-locale#saint-augustin" },
     { label: "Inventaire du patrimoine (Heritage)", url: "https://heritage.brussels/fr/objects/1000000" },
     { label: "Fiche Wikipedia", url: "https://fr.wikipedia.org/wiki/Église_Saint-Augustin_de_Forest" }
   ],
@@ -83,6 +83,7 @@ export const PAROISSES_DATA = {
       description: "Possibilité de visites pour des groupes sur demande. Saint-Denis participe chaque année aux Journées des Églises Ouvertes."
     },
     presentation_links: [
+      { label: "Équipe relais locale de Saint-Denis", url: "/divers/equipe-relais-locale#saint-denis" },
       { label: "Wikipedia : Église Saint-Denis", url: "https://fr.wikipedia.org/wiki/Église_Saint-Denis_de_Forest" },
       { label: "Visite brève (Feuillet PDF)", url: "#" }
     ],
