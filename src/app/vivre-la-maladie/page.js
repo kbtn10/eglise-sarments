@@ -101,11 +101,11 @@ export default function VivreLaMaladiePage() {
                     name="Abbé Anicet Placide Ngboyo"
                     role="Abbé-aumônier"
                     phone="0488 / 36.66.93"
-                    email="placidanicet.ngboyo@gmail.com"
+                    email="placidanicetngboyo@gmail.com"
                 />
                 <ContactPerson
-                    name="Mireille"
-                    phone="0476 / 38.37.27"
+                    name="Mireille Linglin"
+                    email="mireilleforets2017@gmail.com"
                 />
                 <ContactPerson
                     name="Roseline"
@@ -153,13 +153,15 @@ function ContactPerson({ name, role, phone, email }) {
     return (
         <div className="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm flex flex-col items-center text-center">
             <div className="bg-slate-50 p-4 rounded-2xl mb-4 text-church-600">
-                <Phone className="h-6 w-6" />
+                {phone ? <Phone className="h-6 w-6" /> : <Mail className="h-6 w-6" />}
             </div>
             <h4 className={`font-bold text-church-800 leading-tight ${role ? "mb-1" : "mb-4"}`}>{name}</h4>
             {role && (
                 <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">{role}</p>
             )}
-            <a href={`tel:${phone.replace(/\s/g, '')}`} className="text-lg font-serif font-bold text-church-900 hover:text-teal-600 transition-colors">{phone}</a>
+            {phone && (
+                <a href={`tel:${phone.replace(/[^0-9+]/g, '')}`} className="text-lg font-serif font-bold text-church-900 hover:text-teal-600 transition-colors">{phone}</a>
+            )}
             {email && (
                 <a href={`mailto:${email}`} className="mt-2 text-sm text-slate-400 hover:text-church-800 transition-colors break-all">{email}</a>
             )}

@@ -116,13 +116,13 @@ export default function ConfirmationCommunionPage() {
               <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
                 <div className="bg-white p-8 md:p-10 rounded-[3rem] shadow-xl border border-slate-100 text-center md:text-left space-y-4">
                     <div>
-                        <h3 className="text-2xl font-serif font-bold text-church-900">Virginie</h3>
+                        <h3 className="text-2xl font-serif font-bold text-church-900">Virginie Dusenge</h3>
                         <p className="text-slate-400 font-bold uppercase text-xs tracking-widest">Catéchèse</p>
                     </div>
-                    {/* Coordonnées de Virginie à compléter. */}
-                    <p className="flex items-center justify-center md:justify-start gap-3 text-slate-300 font-bold">
-                        <span className="bg-slate-50 p-2 rounded-lg"><Phone className="h-4 w-4" /></span> …
-                    </p>
+                    <a href="mailto:dusvirg@gmail.com" className="flex items-center justify-center md:justify-start gap-3 text-church-800 font-bold hover:text-church-600 transition-colors">
+                        <span className="bg-church-50 p-2 rounded-lg"><Mail className="h-4 w-4" /></span>
+                        dusvirg@gmail.com
+                    </a>
                 </div>
 
                 <div className="bg-white p-8 md:p-10 rounded-[3rem] shadow-xl border border-slate-100 text-center md:text-left space-y-4">

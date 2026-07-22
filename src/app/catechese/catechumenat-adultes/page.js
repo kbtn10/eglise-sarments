@@ -71,23 +71,31 @@ export default function CatechumenatAdultesPage() {
                 <p className="text-slate-400 mt-2">N'hésitez pas à nous contacter pour en savoir plus</p>
               </div>
               
-              {/* Coordonnées d'André, Odile et Virginie à compléter : elles
-                  s'affichent en « … » en attendant. */}
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <ProfileCard name="André" />
                 <ProfileCard
-                  name="Anicet"
+                  name="André Van De Wall"
+                  email="andrermjvandewalle@gmail.com"
+                />
+                <ProfileCard
+                  name="Anicet Placide Ngboyo"
                   phone="0488 / 36.66.93"
-                  email="placidanicet.ngboyo@gmail.com"
+                  email="placidanicetngboyo@gmail.com"
                   bgColor="bg-church-50"
                 />
                 <ProfileCard
-                  name="Charles"
+                  name="Charles-Claver Ndandu"
                   phone="0492 / 20.81.43"
                   email="claverndandu@yahoo.fr"
                 />
-                <ProfileCard name="Odile" bgColor="bg-church-50" />
-                <ProfileCard name="Virginie" />
+                <ProfileCard
+                  name="Odile François"
+                  email="ofrancoismoreiras@gmail.com"
+                  bgColor="bg-church-50"
+                />
+                <ProfileCard
+                  name="Virginie Dusenge"
+                  email="dusvirg@gmail.com"
+                />
               </div>
             </section>
 
@@ -110,8 +118,6 @@ function QuestionCard({ text }) {
   )
 }
 
-// Les coordonnées manquantes s'affichent en « … » plutôt qu'en lien : un
-// href="tel:…" serait un lien mort sur lequel les visiteurs cliqueraient.
 function ProfileCard({ img, name, role, phone, email, bgColor = "bg-white" }) {
   return (
     <div className={`${bgColor} p-8 rounded-[3rem] shadow-xl border border-slate-100 flex flex-col md:flex-row items-center gap-8 group transition-all hover:shadow-2xl`}>
@@ -120,29 +126,21 @@ function ProfileCard({ img, name, role, phone, email, bgColor = "bg-white" }) {
           <img src={img} alt={name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
         </div>
       )}
-      <div className="text-center md:text-left space-y-4">
+      <div className="text-center md:text-left space-y-4 min-w-0">
         <div>
           <h3 className="text-2xl font-serif font-bold text-church-800">{name}</h3>
           {role && <p className="text-slate-400 font-bold uppercase text-xs tracking-widest">{role}</p>}
         </div>
         <div className="space-y-2">
-          {phone ? (
+          {phone && (
             <a href={`tel:${phone.replace(/[^0-9+]/g, '')}`} className="flex items-center justify-center md:justify-start gap-2 text-church-600 font-bold hover:text-church-900 transition-colors">
               <Phone className="h-4 w-4" /> {phone}
             </a>
-          ) : (
-            <p className="flex items-center justify-center md:justify-start gap-2 text-slate-300 font-bold">
-              <Phone className="h-4 w-4" /> …
-            </p>
           )}
-          {email ? (
+          {email && (
             <a href={`mailto:${email}`} className="flex items-center justify-center md:justify-start gap-2 text-slate-500 hover:text-church-900 transition-colors text-sm truncate">
               <Mail className="h-4 w-4" /> {email}
             </a>
-          ) : (
-            <p className="flex items-center justify-center md:justify-start gap-2 text-slate-300 text-sm">
-              <Mail className="h-4 w-4" /> …
-            </p>
           )}
         </div>
       </div>
