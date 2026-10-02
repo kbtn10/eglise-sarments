@@ -1,6 +1,7 @@
 "use client"
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { supabase } from "@/lib/supabase"
+import { submitCertificate } from "@/lib/certificate-request.mjs"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import { Button } from "@/components/ui/button"
@@ -11,23 +12,39 @@ import { FileText, User, MapPin, Church, Send, Phone, Mail } from "lucide-react"
 
 export default function DemandeCertificatPage() {
   const [loading, setLoading] = useState(false)
+  const [feedback, setFeedback] = useState(null)
+  const submitting = useRef(false)
+  const feedbackRef = useRef(null)
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    if (submitting.current) return
+    const form = e.currentTarget
+    submitting.current = true
     setLoading(true)
-    const formData = new FormData(e.target)
-    
-    const data = Object.fromEntries(formData.entries())
+    setFeedback(null)
 
-    const { error } = await supabase.from('demandes_certificat').insert([data])
-
-    if (error) {
-      toast.error("Erreur lors de l'envoi")
-    } else {
-      toast.success("Demande envoyée avec succès !")
-      e.target.reset()
+    try {
+      await submitCertificate(supabase, new FormData(form))
+      const message = "Votre demande de certificat a bien été enregistrée pour le secrétariat."
+      setFeedback({ success: true, message })
+      toast.success(message)
+      form.reset()
+    } catch (error) {
+      // Do not log the form or the database's error details: they may contain
+      // the applicant's personal information.
+      console.error("Envoi du certificat non confirmé", {
+        code: error?.code || "NETWORK_ERROR",
+        status: error?.status,
+      })
+      const message = "Nous n’avons pas pu confirmer l’enregistrement de votre demande. Vos informations sont conservées ci-dessous. Contactez le secrétariat avant de réessayer si l’envoi a été interrompu."
+      setFeedback({ success: false, message })
+      toast.error("L’envoi de votre demande n’a pas été confirmé.")
+    } finally {
+      submitting.current = false
+      setLoading(false)
+      requestAnimationFrame(() => feedbackRef.current?.focus())
     }
-    setLoading(false)
   }
 
   return (
@@ -65,7 +82,7 @@ export default function DemandeCertificatPage() {
             </div>
           </section>
 
-          <form onSubmit={handleSubmit} className="max-w-3xl mx-auto space-y-8">
+          <form onSubmit={handleSubmit} aria-busy={loading} className="max-w-3xl mx-auto space-y-8">
             
             {/* BLOC 1 : IDENTITÉ */}
             <div className="bg-white p-8 rounded-[2.5rem] shadow-xl border border-slate-100">
@@ -105,8 +122,9 @@ export default function DemandeCertificatPage() {
               <div className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <label className="text-[10px] font-bold text-slate-400 ml-2">DATE DU BAPTÊME (Approximative)</label>
-                    <Input name="date_bapteme" type="date" className="h-12 rounded-xl" />
+                    <label htmlFor="date-bapteme" className="text-[10px] font-bold text-slate-400 ml-2">DATE DU BAPTÊME (facultative, approximative)</label>
+                    <Input id="date-bapteme" name="date_bapteme" type="date" aria-describedby="date-bapteme-help" className="h-12 rounded-xl" />
+                    <p id="date-bapteme-help" className="text-sm text-slate-600">Laissez ce champ vide si vous ne connaissez pas la date.</p>
                   </div>
                   <div className="space-y-1">
                     <label className="text-[10px] font-bold text-slate-400 ml-2">ÉGLISE DU BAPTÊME *</label>
@@ -137,6 +155,23 @@ export default function DemandeCertificatPage() {
                 <Textarea name="remarques" placeholder="Remarques éventuelles" className="rounded-2xl" />
               </div>
             </div>
+
+            {feedback && (
+              <div
+                ref={feedbackRef}
+                tabIndex={-1}
+                role={feedback.success ? "status" : "alert"}
+                className={`rounded-2xl border p-6 focus:outline-2 focus:outline-church-600 ${feedback.success ? "border-green-200 bg-green-50 text-green-900" : "border-red-200 bg-red-50 text-red-900"}`}
+              >
+                <p className="font-semibold">{feedback.message}</p>
+                {!feedback.success && (
+                  <p className="mt-3">
+                    <a href="mailto:secr.upsf@gmail.com" className="underline">secr.upsf@gmail.com</a>
+                    {" — "}<a href="tel:023444117" className="underline">02 344 41 17</a>
+                  </p>
+                )}
+              </div>
+            )}
 
             <Button type="submit" disabled={loading} className="w-full bg-church-800 text-white! h-16 rounded-[2rem] font-bold text-xl shadow-2xl hover:scale-[1.02] transition-all">
                 {loading ? "Envoi en cours..." : "Envoyer ma demande de certificat"}
