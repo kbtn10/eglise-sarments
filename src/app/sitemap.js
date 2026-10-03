@@ -1,7 +1,7 @@
 import { PAROISSES_DATA } from "@/data/paroisses-data"
 import { supabase } from "@/lib/supabase"
 
-export const baseUrl = "https://eglise-sarments.vercel.app"
+export const baseUrl = "https://www.sarmentsforestois.be"
 
 // Pages éditoriales : leur contenu ne bouge qu'à la main.
 const STATIC_ROUTES = [

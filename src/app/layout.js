@@ -17,7 +17,7 @@ const playfair = Playfair_Display({
 export const metadata = {
   // Rend absolues les URLs des images Open Graph. À changer le jour où le site
   // passe sur son domaine propre (voir aussi baseUrl dans sitemap.js).
-  metadataBase: new URL("https://eglise-sarments.vercel.app"),
+  metadataBase: new URL("https://www.sarmentsforestois.be"),
   title: {
     default: "Sarments Forestois - Unité Pastorale",
     template: "%s | Sarments Forestois",
