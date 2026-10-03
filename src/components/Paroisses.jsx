@@ -3,11 +3,11 @@ import Link from 'next/link' // Import indispensable
 import { MapPin, ArrowRight } from "lucide-react"
 
 const PAROISSES_DATA = [
-  { name: "Saint-Augustin", slug: "saint-augustin", address: "Place de l'Altitude Cent, 1190 Forest" },
-  { name: "Saint-Denis", slug: "saint-denis", address: "Chaussée de Bruxelles 10, 1190 Forest" },
-  { name: "Saint-Pie X", slug: "saint-pie-x", address: "Rue de la Prosperité 1, 1190 Forest" },
-  { name: "Ste-Marie Mère de Dieu", slug: "sainte-marie-mere-de-dieu", address: "Chaussée de Neerstalle 331, 1190 Forest" },
-  { name: "Saint-Curé d'Ars", slug: "saint-cure-d-ars", address: "Chaussée de Wavre, 1190 Forest" },
+  { name: "Saint-Augustin", slug: "saint-augustin", address: "Place de l'Altitude Cent – 1190 Forest" },
+  { name: "Saint-Denis", slug: "saint-denis", address: "Chaussée de Bruxelles, 26 – 1190 Forest" },
+  { name: "Saint-Pie X", slug: "saint-pie-x", address: "Rue Roosendael, 121 – 1190 Forest" },
+  { name: "Ste-Marie Mère de Dieu", slug: "sainte-marie-mere-de-dieu", address: "Rue du Melon, 37 – 1190 Forest" },
+  { name: "Saint-Curé d'Ars", slug: "saint-cure-d-ars", address: "Avenue de Haveskercke, 25 – 1190 Forest" },
 ]
 
 const Paroisses = () => {

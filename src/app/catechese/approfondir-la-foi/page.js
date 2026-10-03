@@ -58,10 +58,6 @@ export default function ApprofondirFoiPage() {
                   <p className="text-lg font-serif italic text-amber-200 mb-8">
                     "Si pour vous aussi tout cela n’est pas très clair… ce MOOC gratuit est fait pour vous !"
                   </p>
-
-                  <Button variant="outline" asChild className="border-white text-church-900 hover:bg-white hover:text-church-600 rounded-2xl h-16 px-10 font-bold text-xl transition-all shadow-lg">
-                    <a href="https://www.catho-bruxelles.be/des-le-28-septembre-mooc-de-la-messe-une-formation-gratuite-pour-vous/" target="_blank">S'inscrire au MOOC <ChevronRight className="ml-2 h-6 w-6" /></a>
-                  </Button>
                 </div>
 
                 <div className="bg-white/10 backdrop-blur-md p-10 rounded-[3rem] border border-white/20">

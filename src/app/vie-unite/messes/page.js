@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
-import { Clock, Info, Calendar, AlertCircle, Cross } from "lucide-react"
+import { Clock, Info, Calendar, Cross } from "lucide-react"
 
 export const metadata = {
   title: "Horaires des messes",
@@ -96,18 +96,6 @@ export default function MessesPage() {
                   <p className="mt-2 font-medium">Adoration eucharistique</p>
                 </div>
               </section>
-
-              {/* Suppressions / Alertes */}
-              <div className="bg-red-50 p-8 rounded-[2rem] border border-red-100 flex gap-4">
-                <AlertCircle className="h-6 w-6 text-red-500 flex-shrink-0" />
-                <div>
-                  <h4 className="font-bold text-red-900 mb-2 uppercase text-xs tracking-widest">Suppressions définitives</h4>
-                  <ul className="text-red-800 space-y-1 text-sm">
-                    <li>• Mardi 12h15 à Saint-Augustin</li>
-                    <li>• Samedi 9h00 à Saint-Denis</li>
-                  </ul>
-                </div>
-              </div>
 
             </div>
           </div>

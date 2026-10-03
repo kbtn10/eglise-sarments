@@ -97,6 +97,20 @@ export default function AdorationPage() {
                     />
                   </ul>
                 </div>
+
+                {/* Saint-Pie X */}
+                <div className="md:col-span-2 bg-slate-50 p-8 rounded-[2.5rem] border border-slate-100 shadow-sm">
+                  <div className="flex items-center gap-3 mb-6">
+                    <MapPin className="text-church-600 h-6 w-6" />
+                    <h4 className="text-2xl font-serif font-bold text-church-900">Saint-Pie X</h4>
+                  </div>
+                  <ul className="space-y-6">
+                    <AdorationTime 
+                      day="Tous les Mardis" 
+                      time="Après la messe de 18h" 
+                    />
+                  </ul>
+                </div>
               </div>
             </section>
 

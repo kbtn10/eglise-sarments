@@ -936,6 +936,7 @@ function EventsSection({ events, onCreate, onEdit, onDelete }) {
 
 function IntentionsSection({ intentions, onApprove, onDelete }) {
   const pending = intentions.filter(i => !i.is_approved)
+  const approved = intentions.filter(i => i.is_approved)
   return (
     <>
       <SectionHeader title="Intentions en attente de validation" />
@@ -962,6 +963,30 @@ function IntentionsSection({ intentions, onApprove, onDelete }) {
                   </button>
                   <IconButton onClick={() => onDelete(int)} variant="delete"><Trash2 className="h-4 w-4" /></IconButton>
                 </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div className="mt-12">
+        <SectionHeader title="Intentions publiées sur le site" />
+      </div>
+      {approved.length === 0 ? (
+        <EmptyState icon={Heart} label="Aucune intention publiée." />
+      ) : (
+        <div className="space-y-3">
+          {approved.map(int => (
+            <div
+              key={int.id}
+              className="bg-white border border-[#E2E8F0] rounded-xl p-6 shadow-[0_1px_3px_rgba(0,0,0,0.05)] hover:shadow-md hover:border-[#CBD5E1] transition-all duration-200 animate-in fade-in duration-300"
+            >
+              <p className="text-[#1E293B] leading-relaxed italic mb-4">"{int.texte}"</p>
+              <div className="flex justify-between items-center pt-4 border-t border-[#E2E8F0] gap-3 flex-wrap">
+                <span className="text-xs text-[#94A3B8] uppercase tracking-wide">
+                  Par <span className="font-medium text-[#475569]">{int.prenom}</span> · {new Date(int.created_at).toLocaleDateString('fr-FR')}
+                </span>
+                <IconButton onClick={() => onDelete(int)} variant="delete"><Trash2 className="h-4 w-4" /></IconButton>
               </div>
             </div>
           ))}

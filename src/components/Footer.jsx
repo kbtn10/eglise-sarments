@@ -66,11 +66,11 @@ const Footer = () => {
 
           {/* 4. Contact Urgent / Secrétariat */}
           <div>
-            <h4 className="font-serif text-xl font-bold mb-8 text-church-100 italic">Secrétariat Central</h4>
+            <h4 className="font-serif text-xl font-bold mb-8 text-church-100 italic">Secrétariat de l'Unité Pastorale</h4>
             <div className="space-y-6 text-slate-400">
               <div className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-church-600 shrink-0 mt-1" />
-                <p className="text-sm">Place de l'Altitude Cent 11,<br />1190 Forest</p>
+                <p className="text-sm">Avenue Victor Rousseau 157,<br />1190 Bruxelles</p>
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="h-5 w-5 text-church-600 shrink-0" />

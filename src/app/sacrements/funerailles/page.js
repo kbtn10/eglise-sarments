@@ -83,7 +83,7 @@ export default function FuneraillesInfoPage() {
                         <Phone className="h-6 w-6" />
                     </div>
                     <h4 className="text-xl font-bold text-church-800 mb-2">Un doute ? Un besoin ?</h4>
-                    <p className="text-slate-400 text-sm mb-6">Contactez notre secrétariat central pour toute question urgente.</p>
+                    <p className="text-slate-400 text-sm mb-6">Contactez notre secrétariat pour toute question urgente.</p>
                     <a href="tel:023444117" className="font-serif font-bold text-2xl text-church-900 hover:text-church-600 transition-colors">
                         02 / 344 41 17
                     </a>

@@ -66,7 +66,7 @@ export default function MariagePage() {
                   <div>
                     <h3 className="text-2xl md:text-3xl font-serif font-bold mb-4 text-amber-300">Délai de préparation</h3>
                     <p className="text-xl leading-relaxed">
-                        Dès que votre décision est prise, prévenez l'Église <strong>au moins 6 mois à l'avance</strong> auprès du prêtre ou du diacre.
+                        Dès que votre décision est prise, prévenez l'Église <strong>au moins 6 mois à l'avance</strong> auprès du prêtre.
                     </p>
                     <div className="mt-8 p-6 bg-white/5 rounded-2xl border border-white/10">
                         <p className="text-sm italic opacity-80 leading-relaxed">
@@ -96,8 +96,11 @@ export default function MariagePage() {
                         <a href="tel:0492208143" className="inline-flex items-center gap-2 bg-church-50 text-church-800 px-6 py-3 rounded-xl font-bold hover:bg-church-800 hover:text-white transition-all border border-church-100">
                             <Phone className="h-5 w-5" /> 0492 / 20.81.43
                         </a>
-                        <a href="mailto:claverndandu@yahoo.fr" className="inline-flex items-center gap-2 bg-church-50 text-church-800 px-6 py-3 rounded-xl font-bold hover:bg-church-800 hover:text-white transition-all border border-church-100">
-                            <Mail className="h-5 w-5" /> claverndandu@yahoo.fr
+                        <a href="mailto:rupsf2026@outlook.com" className="inline-flex items-center gap-2 bg-church-50 text-church-800 px-6 py-3 rounded-xl font-bold hover:bg-church-800 hover:text-white transition-all border border-church-100">
+                            <Mail className="h-5 w-5" /> rupsf2026@outlook.com
+                        </a>
+                        <a href="mailto:secr.upsf@gmail.com" className="inline-flex items-center gap-2 bg-church-50 text-church-800 px-6 py-3 rounded-xl font-bold hover:bg-church-800 hover:text-white transition-all border border-church-100">
+                            <Mail className="h-5 w-5" /> Secrétariat : secr.upsf@gmail.com
                         </a>
                     </div>
                 </div>

@@ -74,6 +74,7 @@ const team = [
   "Flora Zoda",
   "William Mulhern",
   "Marie-Claire Michaux",
+  "Noémie Ferreira",
 ]
 
 export default function PoleSolidaritePage() {
