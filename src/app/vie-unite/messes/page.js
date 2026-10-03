@@ -59,7 +59,7 @@ export default function MessesPage() {
                 </h2>
                 
                 <div className="grid gap-6">
-                  <SemaineCard day="Mardi" church="Saint-Pie X" time="18h00" note="À partir du 7 sept." />
+                  <SemaineCard day="Mardi" church="Saint-Pie X" time="18h00" />
                   <SemaineCard day="Mercredi" church="Saint-Augustin" time="18h00" />
                   <SemaineCard day="Vendredi" church="Saint-Denis" time="18h00" />
                 </div>
