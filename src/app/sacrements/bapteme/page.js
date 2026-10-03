@@ -57,7 +57,7 @@ export default function BaptemePage() {
                     <p className="font-bold text-blue-900">Besoin d'un certificat de baptême ?</p>
                 </div>
                 <Button asChild variant="link" className="text-blue-700 font-bold underline decoration-blue-300">
-                    <Link href="/#contact">Cliquez ici pour la demande</Link>
+                    <Link href="/divers/demande-certificat">Cliquez ici pour la demande</Link>
                 </Button>
               </div>
             </section>
