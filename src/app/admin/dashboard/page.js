@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "sonner"
+import CatecheseAdmin, { registrationApi } from "@/components/CatecheseAdmin"
 import {
   LogOut, Plus, Trash2, Edit2, Upload, Mail, MessageSquareOff,
   Cross, Calendar, Newspaper, Heart, Clock, Inbox, FileText,
@@ -22,6 +23,7 @@ const SECTIONS = [
   { id: "intentions", label: "Intentions", icon: Heart },
   { id: "funerailles", label: "Décès", icon: Cross },
   { id: "certs", label: "Certificats", icon: FileText },
+  { id: "catechese", label: "Inscriptions catéchèse", icon: FileText },
 ]
 
 const inputClass =
@@ -41,6 +43,7 @@ export default function AdminDashboard() {
   const [funerailles, setFunerailles] = useState([])
   const [certificats, setCertificats] = useState([])
   const [feuilles, setFeuilles] = useState([])
+  const [catecheseUnread, setCatecheseUnread] = useState(null)
 
   // --- UI STATE ---
   const [activeSection, setActiveSection] = useState("messages")
@@ -73,6 +76,20 @@ export default function AdminDashboard() {
     }
     checkUser()
   }, [])
+
+  useEffect(() => {
+    if (!user) return
+    let cancelled = false
+    const refresh = async () => {
+      try {
+        const result = await (await registrationApi()).json()
+        if (!cancelled) setCatecheseUnread(result.unread)
+      } catch { if (!cancelled) setCatecheseUnread(null) }
+    }
+    refresh()
+    const timer = setInterval(refresh, 60000)
+    return () => { cancelled = true; clearInterval(timer) }
+  }, [user])
 
   const fetchData = async () => {
     const { data: msg } = await supabase.from('messages').select('*').order('created_at', { ascending: false })
@@ -252,6 +269,7 @@ export default function AdminDashboard() {
       >
         <Icon className="h-4 w-4" />
         {section.label}
+        {section.id === "catechese" && catecheseUnread > 0 && <span aria-label={`${catecheseUnread} nouvelle(s) inscription(s)`} className="ml-auto rounded-full bg-blue-600 px-2 py-0.5 text-xs text-white">{catecheseUnread}</span>}
       </button>
     )
   }
@@ -330,6 +348,7 @@ export default function AdminDashboard() {
         </header>
 
         <main key={activeSection} className="p-4 md:p-8 flex-1 animate-in fade-in duration-300">
+          {activeSection === "catechese" && <CatecheseAdmin onUnread={setCatecheseUnread} />}
           {activeSection === "messages" && (
             <MessagesSection messages={messages} onView={viewMessage} />
           )}

@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
+import CatecheseRegistration from "@/components/CatecheseRegistration"
 import { BookOpen, Calendar, Baby, Users, GraduationCap, Clock, Mail, Phone, MapPin, Sun, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
@@ -23,6 +24,7 @@ export default function CatecheseEnfantsPage() {
               Catéchèse des enfants
             </h1>
             <p className="mt-4 text-xl md:text-2xl font-medium opacity-90">S'éveiller, grandir et fêter ensemble</p>
+            <a href="#inscription-catechese" className="mt-6 inline-block rounded-xl bg-white px-6 py-3 font-bold text-purple-900">Inscrire mon enfant</a>
           </div>
         </section>
 
@@ -117,6 +119,8 @@ export default function CatecheseEnfantsPage() {
                  </div>
                </div>
             </section>
+
+            <CatecheseRegistration />
 
             {/* CONTACT FINAL (Reprend l'affiche) */}
             <section className="bg-white p-10 rounded-[3rem] shadow-xl text-center border-4 border-purple-100">
