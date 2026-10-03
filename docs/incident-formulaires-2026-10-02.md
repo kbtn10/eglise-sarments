@@ -8,6 +8,15 @@ sur le formulaire PDF 2026-2027 a été implémenté et testé en local. Voir
 Cela ne constitue ni une reproduction du formulaire non identifié utilisé le
 30 septembre, ni une validation de la réception en production après déploiement.
 
+Complément du 3 octobre, après activation SQL par Daniel : le nouveau parcours KT
+a été testé depuis la compilation locale de production contre **Supabase réel**.
+Le dossier fictif `TEST-KT-20261003-7972BC4C` / `KT-2627-000001` est reçu dans le
+compte secrétariat, lecture et statut persistent, et son PDF de deux pages est
+téléchargeable et contrôlé visuellement. Il reste marqué lu et « Validée » pour
+ce test, à ne pas traiter. L’accès anonyme au PDF est refusé. Cette preuve lève le
+blocage de réception du **nouveau** parcours KT, pas les réserves de déploiement ni
+le diagnostic du formulaire initial non identifié. Aucun dossier réel modifié.
+
 ## Preuves avant modification
 
 - Production : `https://www.sarmentsforestois.be`, déploiement observé `dpl_HCJYocdVDu55TuMoHAycdgRwYP5i`.
