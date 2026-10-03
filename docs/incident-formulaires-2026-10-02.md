@@ -2,6 +2,12 @@
 
 État : correctif certificats testé, non déployé. Diagnostic KT en attente du lien utilisé par la famille. La réception par le secrétariat reste à valider ; l'incident n'est pas considéré comme clos.
 
+Mise à jour du 3 octobre : à la demande de Daniel, un **nouveau parcours KT** basé
+sur le formulaire PDF 2026-2027 a été implémenté et testé en local. Voir
+[livraison et activation des inscriptions catéchèse](inscriptions-catechese-2026-2027.md).
+Cela ne constitue ni une reproduction du formulaire non identifié utilisé le
+30 septembre, ni une validation de la réception en production après déploiement.
+
 ## Preuves avant modification
 
 - Production : `https://www.sarmentsforestois.be`, déploiement observé `dpl_HCJYocdVDu55TuMoHAycdgRwYP5i`.

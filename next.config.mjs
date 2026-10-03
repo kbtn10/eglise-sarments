@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
+  outputFileTracingIncludes: {
+    '/api/catechese/inscriptions/*/pdf': ['./src/assets/catechese/**/*'],
+  },
 };
 
 export default nextConfig;
