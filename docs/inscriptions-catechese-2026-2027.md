@@ -2,13 +2,17 @@
 
 ## État au 3 octobre 2026
 
-Implémentation locale sur `feat/inscriptions-catechese-2026-2027`.
-Pas déployée et pas activée sur le projet Supabase de production. Les clés
-publiques existantes permettent de lire le contenu public et de se connecter,
-mais ne permettent pas de créer les tables ni de configurer le serveur.
-Contrôle en lecture seule le 3 octobre, limité à zéro ligne : l’API Supabase
-renvoie 404 / `PGRST205` pour `inscriptions_catechese` et `catechese_admins`
-(objets absents de son schéma exposé/cache). Aucun dossier réel n’a été lu.
+Implémentation sur `feat/inscriptions-catechese-2026-2027`, branche envoyée sur
+GitHub par Daniel. Pas encore vérifiée sur le site public après déploiement.
+Daniel a exécuté le script SQL dans Supabase et confirmé l’autorisation du compte
+secrétariat. La clé serveur est configurée dans `.env.local`, exclu de Git.
+Le parcours complet fonctionne avec la compilation locale de production et le
+**vrai projet Supabase**, inscription TEST reçue et PDF téléchargé (voir preuves
+ci-dessous). Cela ne prouve pas la configuration des secrets Vercel.
+
+Historique : avant l’exécution du script SQL, le contrôle en lecture seule du
+3 octobre, limité à zéro ligne, renvoyait 404 / `PGRST205` pour les deux nouvelles
+tables. Ce blocage a été levé ; aucun dossier réel n’a été lu.
 
 ## Parcours livré
 
@@ -36,6 +40,10 @@ renvoie 404 / `PGRST205` pour `inscriptions_catechese` et `catechese_admins`
 
 ## Activation par Kevin (avant ouverture des inscriptions)
 
+Les étapes 1 et 2 sont faites. La partie locale de l’étape 3 et une recette réelle
+depuis le site local sont faites. La configuration Vercel, l’intégration et la
+recette depuis le domaine public restent à vérifier avec Kevin.
+
 1. Dans le SQL Editor du **bon projet Supabase**, exécuter une seule fois
    `supabase/inscriptions-catechese.sql`. Le script crée uniquement de nouveaux
    objets, dans une transaction. Il ne modifie ni ne supprime les demandes de
@@ -54,7 +62,9 @@ renvoie 404 / `PGRST205` pour `inscriptions_catechese` et `catechese_admins`
 
 3. Ajouter `SUPABASE_SERVICE_ROLE_KEY` dans les secrets du serveur Vercel
    (Production, et Preview seulement si nécessaire), puis dans `.env.local` pour
-   le test local. Utiliser la clé serveur `service_role` du **même projet** ; les
+   le test local. Utiliser une clé serveur du **même projet** ; une clé moderne
+   `sb_secret_...` fonctionne sous ce nom de variable (configuration locale testée),
+   de même que la clé historique `service_role`. Les
    paramètres `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY` restent
    ceux existants. Ne jamais préfixer cette clé serveur par `NEXT_PUBLIC_`, la
    committer ou l’envoyer dans la conversation. La transmettre/configurer via un
@@ -135,9 +145,37 @@ l’administration renvoie 403. Aucun de ces cas n’affiche une réussite au pa
 - PDF court (2 pages) et long (annexe) rendus et inspectés visuellement ; accents,
   date française et fin des longues remarques vérifiés par extraction de texte.
 
-La recette sur Supabase/Vercel réels reste indispensable après activation. Aucun
-test local ne prouve à lui seul que les secrets et permissions de production sont
-correctement configurés.
+## Recette réelle Supabase du 3 octobre 2026
+
+Application : compilation de production locale, `http://127.0.0.1:3113`.
+Base : vrai projet Supabase partagé par Kevin, pas un adaptateur ni une fixture.
+
+- Un seul dossier KT créé : `TEST-KT-20261003-7972BC4C`, référence
+  **`KT-2627-000001`**, adresse `test@example.invalid`, remarques « TEST TECHNIQUE -
+  NE PAS TRAITER ». Aucun enfant réel.
+- Navigateur parent : parcours « deuxième année », validation et soumission
+  réelle HTTP 201, référence affichée dans une confirmation persistante.
+- Connexion réelle du compte secrétariat : liste filtrée sur ce TEST uniquement,
+  une inscription reçue et un compteur initial de non-lues à 1. Les autres listes
+  de dossiers sont interceptées pour ne pas consulter des données personnelles.
+- Fiche ouverte et marquée lue ; statut changé en « Validée » pour le test.
+  Lecture et statut toujours présents après rechargement depuis Supabase.
+- PDF réel téléchargé via l’endpoint protégé : 2 pages, 219 395 octets. Deux pages
+  rendues et contrôlées visuellement ; cases, accents, date française, référence,
+  coordonnées fictives et remarques complètes vérifiés, sans chevauchement.
+- Téléchargement du PDF sans connexion : HTTP 401. Lecture anonyme directe de la
+  table, limitée à zéro ligne : HTTP 401 / `42501` (permission refusée).
+- `npm test` relancé après cette recette : **21 tests réussis, 0 échec**.
+
+Le dossier TEST reste dans Supabase, marqué lu et « Validée » ; ne pas le traiter
+comme une inscription réelle. Aucune donnée réelle ni aucun TEST n’a été supprimé.
+Pièces dans l’espace de travail parent :
+`output/playwright/catechese-real/` (captures) et
+`output/pdf/catechese-real/inscription-KT-2627-000001-TEST.pdf`.
+
+La recette **depuis le domaine public après déploiement Vercel** reste indispensable.
+Le test local prouve maintenant la réception dans Supabase et l’administration,
+mais pas les secrets, le routage ou les assets du futur déploiement Vercel.
 
 Références techniques :
 [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security),
