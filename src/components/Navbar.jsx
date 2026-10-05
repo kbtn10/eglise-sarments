@@ -17,7 +17,7 @@ import {
   SheetTrigger 
 } from "@/components/ui/sheet"
 import { 
-  Menu, ChevronDown, ChevronRight, Home, Church, Heart, 
+  Menu, Flower2, ChevronDown, ChevronRight, Home, Church, Heart, 
   Calendar, Newspaper, Cross, HandHeart, MessageCircle,
   Sun, Mic2, Compass, Users, Info, Droplets, Sparkles, 
   Activity, Coins, FileText, Handshake, HeartHandshake, Mail
@@ -114,6 +114,7 @@ const Navbar = () => {
               <DropdownMenuItem asChild><Link href="/divers/equipe-pastorale"><Users className="mr-2 h-4 w-4 text-church-600" /> Équipe Pastorale</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link href="/divers/equipe-relais-locale"><Handshake className="mr-2 h-4 w-4 text-[#84931a]" /> Équipes relais locales</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link href="/divers/pole-solidarite"><HeartHandshake className="mr-2 h-4 w-4 text-rose-500" /> Pôle Solidarité</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/divers/legion-de-marie"><Flower2 className="mr-2 h-4 w-4 text-blue-500" /> Légion de Marie</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link href="/divers/combien-ca-coute"><Coins className="mr-2 h-4 w-4 text-amber-600" /> Combien ça coûte ?</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link href="/divers/demande-certificat"><FileText className="mr-2 h-4 w-4 text-church-600" /> Demande Certificat</Link></DropdownMenuItem>
             </DropdownMenuContent>
@@ -204,6 +205,7 @@ const Navbar = () => {
                     <MobileNavLink icon={<Home className="text-slate-500" />} href="/divers/location-salle" onClick={closeMenu}>Location de salle</MobileNavLink>
                     <MobileNavLink icon={<Handshake className="text-[#84931a]" />} href="/divers/equipe-relais-locale" onClick={closeMenu}>Équipes relais locales</MobileNavLink>
                     <MobileNavLink icon={<HeartHandshake className="text-rose-500" />} href="/divers/pole-solidarite" onClick={closeMenu}>Pôle Solidarité</MobileNavLink>
+                    <MobileNavLink icon={<Flower2 className="text-blue-500" />} href="/divers/legion-de-marie" onClick={closeMenu}>Légion de Marie</MobileNavLink>
                     <MobileNavLink icon={<HandHeart className="text-amber-600" />} href="/don" onClick={closeMenu}>Faire un don</MobileNavLink>
                   </div>
                 </div>

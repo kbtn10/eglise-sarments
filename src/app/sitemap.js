@@ -25,6 +25,7 @@ const STATIC_ROUTES = [
   { path: "/divers/equipe-pastorale", priority: 0.7, changeFrequency: "monthly" },
   { path: "/divers/equipe-relais-locale", priority: 0.7, changeFrequency: "monthly" },
   { path: "/divers/pole-solidarite", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/divers/legion-de-marie", priority: 0.6, changeFrequency: "monthly" },
   { path: "/divers/demande-certificat", priority: 0.6, changeFrequency: "yearly" },
   { path: "/divers/location-salle", priority: 0.6, changeFrequency: "yearly" },
   { path: "/divers/combien-ca-coute", priority: 0.5, changeFrequency: "yearly" },
