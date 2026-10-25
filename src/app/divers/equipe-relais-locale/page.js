@@ -16,6 +16,8 @@ const teams = [
     id: "saint-augustin",
     name: "Saint-Augustin",
     image: "/equipe-relais-locale-saint-augustin.png",
+    width: 1024,
+    height: 1536,
     alt: "Affiche de l’équipe relais locale de Saint-Augustin présentant ses membres et ses missions",
     parishUrl: "/paroisses/saint-augustin",
     priority: true,
@@ -23,8 +25,10 @@ const teams = [
   {
     id: "saint-denis",
     name: "Saint-Denis",
-    image: "/equipe-relais-locale-saint-denis.png",
-    alt: "Affiche de l’équipe relais locale de Saint-Denis présentant ses membres et ses missions",
+    image: "/equipe-relais-locale-saint-denis-kevin-noemie.png",
+    width: 1054,
+    height: 1875,
+    alt: "Affiche de l’équipe relais locale de Saint-Denis présentant ses sept membres, dont Kevin et Noémie, et ses missions",
     parishUrl: "/paroisses/saint-denis",
     priority: false,
   },
@@ -46,8 +50,8 @@ function TeamPoster({ team }) {
       <div className="overflow-hidden rounded-[1.9rem] bg-[#fffdf6] border border-[#f1ecdd]">
         <Image
           src={team.image}
-          width={1024}
-          height={1536}
+          width={team.width}
+          height={team.height}
           priority={team.priority}
           sizes="(min-width: 1024px) 46vw, 92vw"
           alt={team.alt}
