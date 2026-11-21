@@ -1,6 +1,7 @@
 "use client"
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { supabase } from "@/lib/supabase"
+import { submitContact } from "@/lib/contact-request.mjs"
 import { toast } from "sonner" // On utilise sonner ici
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -9,10 +10,16 @@ import { MapPin, Clock, Phone, Send } from "lucide-react"
 
 const Contact = () => {
   const [loading, setLoading] = useState(false)
+  const submitting = useRef(false)
+  const [feedback, setFeedback] = useState(null)
 
   async function handleSubmit(e) {
     e.preventDefault()
+    if (submitting.current) return
+    submitting.current = true
+    const form = e.currentTarget
     setLoading(true)
+    setFeedback(null)
 
     const formData = new FormData(e.target)
     const data = {
@@ -21,16 +28,19 @@ const Contact = () => {
       message: formData.get('message'),
     }
 
-    const { error } = await supabase.from('messages').insert([data])
-
-    setLoading(false)
-
-    if (error) {
-      toast.error("Erreur : impossible d'envoyer le message.")
-      console.error(error)
-    } else {
-      toast.success("Message envoyé ! Le secrétariat vous répondra bientôt.")
-      e.target.reset() // Vide le formulaire
+    try {
+      await submitContact(supabase, data)
+      const message = "Votre message a bien été enregistré pour le secrétariat."
+      setFeedback({success:true,message})
+      toast.success(message)
+      form.reset()
+    } catch {
+      const message = "L’enregistrement n’a pas pu être confirmé. Vos réponses sont conservées. En cas d’interruption, vérifiez auprès du secrétariat avant de renvoyer le message."
+      setFeedback({success:false,message})
+      toast.error("L’enregistrement du message n’est pas confirmé.")
+    } finally {
+      submitting.current = false
+      setLoading(false)
     }
   }
 
@@ -65,6 +75,7 @@ const Contact = () => {
                 <label className="text-sm font-bold text-church-800">Votre Message</label>
                 <Textarea name="message" required placeholder="Comment pouvons-nous vous aider ?" className="bg-white rounded-2xl min-h-[150px]" />
               </div>
+              {feedback && <p role={feedback.success ? 'status' : 'alert'} className={`rounded-xl border p-4 ${feedback.success ? 'border-green-200 bg-green-50 text-green-900' : 'border-red-200 bg-red-50 text-red-900'}`}>{feedback.message}</p>}
               <Button 
                 type="submit" 
                 disabled={loading}
