@@ -3,7 +3,9 @@
 ## État au 21 novembre 2026
 
 Branche `feat/notifications-secretariat`. Implémentation locale, pas déployée.
-Aucune migration exécutée dans Supabase réel. Deux e-mails fictifs envoyés
+Migration exécutée par Daniel dans Supabase réel et vérifiée : table de file et
+colonne de lecture accessibles ; lecture anonyme de la file refusée (401/42501).
+Deux e-mails fictifs envoyés
 directement via Resend vers `danymortada@gmail.com` le 21 novembre ; réception
 des deux confirmée par Daniel. Ce test utilise le même générateur de contenu,
 mais ne passe pas par les formulaires ni la file Supabase.
@@ -16,6 +18,29 @@ par précaution. La nouvelle clé Resend est présente localement, sans affichag
 de sa valeur ; le secret de déclenchement reste à configurer.
 Le dépôt distant n'a pas pu être synchronisé : authentification GitHub locale
 inutilisable. Comparer avec `main` actuel avant intégration.
+
+### Recette réelle depuis les formulaires locaux
+
+Le 21 novembre, navigateur sur `http://127.0.0.1:3460` vers Supabase réel :
+
+- Contact fictif `71c4e1dc-fc15-468f-9ccd-17a7cc3d3b42` et certificat fictif
+  `9565e96e-e546-4f2d-8f1f-b38a29cac5e2`, nom exact « TEST TECHNIQUE - NE PAS
+  TRAITER », adresse de Daniel comme demandeur fictif, identifiant de test commun
+  conservé dans `work/notifications-real-state.json` dans le dossier parent.
+- Les deux vrais INSERT renvoient 201, confirmations persistantes affichées.
+  Une seule ligne par formulaire, une notification par ligne via les triggers.
+- Lancement **manuel** du worker en mode test, borné aux deux nouveaux dossiers,
+  via le même module que la route : 2 envois acceptés par Resend et états `sent`
+  réellement sauvegardés. Contact : `01a1ff1f-6118-7512-98e3-9625ba62d44d` ;
+  certificat : `01a1ff1f-62f7-766f-8f29-7df3b6053187`.
+- Aucune lecture de dossier réel, aucune suppression ; les deux TEST restent
+  dans l'administration, à ne pas traiter. Captures :
+  `output/playwright/notifications-real/` dans le dossier parent.
+- Réception Gmail de **cette seconde paire** encore à confirmer par Daniel ; ne
+  pas la confondre avec les deux premiers e-mails directs de configuration.
+- La lecture réelle sous session administrateur et l'automatisation HTTP
+  webhook/cron restent à vérifier. Notifications locales toujours désactivées
+  dans `.env.local` ; aucun basculement vers le secrétariat.
 
 ## Architecture
 
@@ -177,8 +202,8 @@ tables ni de demandes. Si on réactive après 23 h, examiner les états `review`
   verrou, accusé perdu, relance avec même clé/contenu, fin de fenêtre et conservation
   des données. Le fournisseur est simulé : ces tests n'envoient aucun mail réel.
 - Les tests des certificats et de la catéchèse restent dans `npm test`.
-- La migration réelle, le webhook, le cron, le service Resend et la réception
-  Gmail depuis les vrais formulaires restent à activer et vérifier. Ne pas déclarer l'envoi opérationnel sur
+- Le webhook, le cron et la réception Gmail de la recette depuis les formulaires
+  restent à activer ou vérifier. Ne pas déclarer l'envoi opérationnel sur
   le site public sur la seule base des tests locaux.
 
 Références : [Resend API](https://resend.com/docs/api-reference/emails/send-email),
