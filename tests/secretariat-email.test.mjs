@@ -1,0 +1,170 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { randomUUID } from 'node:crypto'
+import { PGlite } from '@electric-sql/pglite'
+import { emailConfig, notificationEmail, deliverNotifications } from '../src/lib/secretariat-email.mjs'
+import { markMessageRead } from '../src/lib/message-read.mjs'
+import { submitContact } from '../src/lib/contact-request.mjs'
+
+const env = { SECRETARIAT_EMAIL_ENABLED:'true',RESEND_API_KEY:'TEST-NOT-A-KEY',SECRETARIAT_EMAIL_TO:'danymortada@gmail.com',SECRETARIAT_EMAIL_FROM:'notifications@example.invalid' }
+const config = emailConfig(env)
+test('contact acknowledges only actual insert; HTTP and network errors never succeed', async () => {
+  const input={nom:'TEST',email:'sender@example.invalid',message:'TEST'}
+  for (const status of [201,200,0,400,403,500]) {
+    const client={from:table=>{
+      assert.equal(table,'messages')
+      return {insert:rows=>{assert.deepEqual(rows,[input]);return {abortSignal:async()=>({status,error:null})}}}
+    }}
+    if(status===201) await submitContact(client,input)
+    else await assert.rejects(submitContact(client,input),/CONTACT_UNCONFIRMED/)
+  }
+  await assert.rejects(submitContact({from:()=>{throw Error('network')}},input),/network/)
+})
+test('notifications disabled until configured; secretariat requires explicit confirmation', () => {
+  assert.equal(emailConfig({}),null)
+  assert.equal(emailConfig({...env,SECRETARIAT_EMAIL_ENABLED:'false'}),null)
+  assert.equal(emailConfig({...env,SECRETARIAT_EMAIL_TO:'secr.upsf@gmail.com'}),null)
+  assert.equal(emailConfig({...env,SECRETARIAT_EMAIL_TO:'secr.upsf@gmail.com',SECRETARIAT_EMAIL_ALLOW_PRODUCTION:'true'}).to,'secr.upsf@gmail.com')
+  assert.equal(emailConfig({...env,SECRETARIAT_EMAIL_FROM:'x@example.com\r\nBcc:a@b.com'}),null)
+})
+test('mail includes all supplied fields, structured text and applicant Reply-To, never From', () => {
+  for (const table of ['messages','demandes_certificat']) {
+    const job={source_table:table,source_id:randomUUID(),created_at:new Date().toISOString(),payload:{nom:'TEST Éléonore',email:'applicant@example.invalid',message:'<script>Test</script>',date_bapteme:null,remarques:'TEST\nDeux lignes',champ_futur:'Préservé'}}
+    const mail=notificationEmail(job,config)
+    assert.equal(mail.reply_to,job.payload.email)
+    assert.equal(mail.from,config.from)
+    assert.deepEqual(mail.to,['danymortada@gmail.com'])
+    for (const text of ['TEST Éléonore','TEST\nDeux lignes','Préservé','Non précisé',job.source_id]) assert.ok(mail.text.includes(text))
+    assert.equal(mail.html,undefined)
+    assert.throws(()=>notificationEmail({...job,payload:{email:'x@a.com\nBcc:evil@b.com'}},config),/INVALID_REPLY_TO/)
+  }
+})
+test('message read is immediately optimistic, confirmed by database; failure rolls back', async () => {
+  const msg={id:randomUUID(),lu_at:null}, changes=[]
+  const client={rpc:()=>({abortSignal:async()=>({data:{id:msg.id,lu_at:'2026-11-21T12:00:00Z'}})})}
+  const pending=markMessageRead(client,msg,x=>changes.push(x),()=>assert.fail('rollback'))
+  assert.ok(changes[0].lu_at)
+  await pending
+  assert.equal(changes[1].lu_at,'2026-11-21T12:00:00Z')
+  const failed={rpc:()=>({abortSignal:async()=>({error:{code:'42501'}})})}
+  let rolled=false
+  await assert.rejects(markMessageRead(failed,msg,()=>{},x=>{rolled=x===msg}))
+  assert.equal(rolled,true)
+  await markMessageRead({rpc:()=>assert.fail('already read')},{...msg,lu_at:'saved'},()=>{},()=>{})
+})
+
+test('provider refusals, invalid acknowledgement and changed recipient stay pending, never marked sent', async () => {
+  for (const mode of ['400','429','500','missing-id','timeout','recipient-changed']) {
+    const job={id:randomUUID(),lease_token:randomUUID(),source_table:'messages',source_id:randomUUID(),created_at:new Date().toISOString(),payload:{email:'sender@example.invalid',message:'TEST'}}
+    if(mode==='recipient-changed')job.delivery={...notificationEmail(job,config),to:['different@example.invalid']}
+    let finish
+    const client={rpc:(name,args)=>({abortSignal:async()=>{
+      if(name==='claim_secretariat_email')return {data:[job]}
+      if(name==='prepare_secretariat_email')return {data:args.p_delivery}
+      finish=args;return {data:true}
+    }})}
+    const result=await deliverNotifications(client,config,async()=>{
+      if(mode==='timeout')throw Error('network timeout')
+      if(mode==='recipient-changed')assert.fail('must not send to old recipient')
+      if(mode==='missing-id')return Response.json({})
+      return Response.json({message:'SECRET PROVIDER BODY MUST NOT BE LOGGED'},{status:Number(mode)})
+    })
+    assert.deepEqual(result,{accepted:0,failed:1})
+    assert.equal(finish.p_provider_id,null)
+    assert.ok(finish.p_error)
+    assert.ok(!finish.p_error.includes('SECRET PROVIDER BODY'))
+  }
+})
+
+test('real PostgreSQL: triggers, private queue, both mail paths, concurrency lease, retries, persistence and authorized reads', async () => {
+  const db=new PGlite(), admin=randomUUID(), outsider=randomUUID()
+  try {
+    await db.exec(`create role anon; create role authenticated; create role service_role bypassrls;
+      create schema auth;
+      create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
+      create table public.catechese_admins(user_id uuid primary key);
+      create table public.messages(id uuid primary key default gen_random_uuid(),nom text,email text,message text,created_at timestamptz default now());
+      create table public.demandes_certificat(id uuid primary key default gen_random_uuid(),nom text,email text,date_bapteme date,remarques text,created_at timestamptz default now());
+      insert into public.messages(nom,email,message) values('OLD','old@example.invalid','do not mail historical data');`)
+    await db.query('insert into catechese_admins values ($1)',[admin])
+    await db.exec(await readFile(new URL('../supabase/notifications-secretariat.sql',import.meta.url),'utf8'))
+    assert.equal((await db.query('select * from secretariat_email_outbox')).rows.length,0)
+    const id=randomUUID(), cert=randomUUID()
+    await db.query('insert into messages(id,nom,email,message) values($1,$2,$3,$4)',[id,'TEST Contact','sender@example.invalid','Message TEST'])
+    await db.query('insert into demandes_certificat(id,nom,email,remarques) values($1,$2,$3,$4)',[cert,'TEST Certificat','sender@example.invalid','Certificat TEST'])
+    assert.equal((await db.query('select * from secretariat_email_outbox')).rows.length,2)
+    assert.equal((await db.query('select * from claim_secretariat_email($1)',[config.to])).rows.length,0,'test mode must not forward unmarked requests to personal inbox')
+    await db.exec('set role anon')
+    await assert.rejects(db.query('select * from secretariat_email_outbox'),/permission denied/)
+    await assert.rejects(db.query('select claim_secretariat_email()'),/permission denied/)
+    await assert.rejects(db.query('select mark_secretariat_message_read($1)',[id]),/permission denied/)
+    await db.exec('reset role;set role authenticated')
+    await db.query("select set_config('request.jwt.claim.sub',$1,false)",[outsider])
+    await assert.rejects(db.query('select mark_secretariat_message_read($1)',[id]),/FORBIDDEN/)
+    await db.query("select set_config('request.jwt.claim.sub',$1,false)",[admin])
+    const first=(await db.query('select mark_secretariat_message_read($1) as result',[id])).rows[0].result
+    assert.ok(first.lu_at)
+    assert.deepEqual((await db.query('select mark_secretariat_message_read($1) as result',[id])).rows[0].result,first)
+    await db.exec('reset role')
+    assert.ok((await db.query('select lu_at from messages where id=$1',[id])).rows[0].lu_at)
+    assert.equal((await db.query('select * from secretariat_email_outbox')).rows.length,2,'read does not send another email')
+    await db.exec('set role service_role')
+    const signatures={claim_secretariat_email:['p_test_recipient'],prepare_secretariat_email:['p_id','p_token','p_delivery'],finish_secretariat_email:['p_id','p_token','p_provider_id','p_error']}
+    const client={rpc:(name,args={})=>({abortSignal:async()=>{
+      try {
+        const params=signatures[name].map(k=>args[k]), slots=params.map((_,i)=>`$${i+1}`).join(',')
+        const result=await db.query(name==='claim_secretariat_email' ? `select * from public.${name}(${slots})` : `select public.${name}(${slots}) as result`,params)
+        return {data:name==='claim_secretariat_email'?result.rows:result.rows[0].result}
+      } catch(e){return {error:{code:e.code}}}
+    }})}
+    const provider=new Map(), calls=[]
+    const send=async(url,options)=>{
+      assert.equal(url,'https://api.resend.com/emails')
+      calls.push(options)
+      const key=options.headers['Idempotency-Key']
+      if(!provider.has(key)) provider.set(key,{id:randomUUID()})
+      return Response.json(provider.get(key))
+    }
+    const operationalConfig={...config,testOnly:false}
+    assert.deepEqual(await deliverNotifications(client,config,send),{accepted:0,failed:0},'personal test mode skips unmarked rows')
+    assert.deepEqual(await deliverNotifications(client,operationalConfig,send),{accepted:1,failed:0})
+    assert.deepEqual(await deliverNotifications(client,operationalConfig,send),{accepted:1,failed:0})
+    assert.deepEqual(await deliverNotifications(client,config,send),{accepted:0,failed:0})
+    assert.equal(provider.size,2)
+    for (const c of calls) assert.equal(JSON.parse(c.body).reply_to,'sender@example.invalid')
+    assert.ok(calls.some(c=>JSON.parse(c.body).subject.includes('Message de contact')))
+    assert.ok(calls.some(c=>JSON.parse(c.body).subject.includes('Demande de certificat')))
+    await db.exec('reset role')
+    const retryId=randomUUID()
+    await db.query('insert into messages(id,nom,email,message) values($1,$2,$3,$4)',[retryId,'TEST Retry','sender@example.invalid','Network TEST'])
+    await db.exec('set role service_role')
+    // Provider accepts, but response is lost. Retry must use the same key/body.
+    let lostBody
+    assert.deepEqual(await deliverNotifications(client,operationalConfig,async(u,o)=>{lostBody=o.body;await send(u,o);throw Error('lost response')}),{accepted:0,failed:1})
+    assert.equal(provider.size,3)
+    assert.deepEqual(await deliverNotifications(client,config,send),{accepted:0,failed:0},'backoff')
+    await db.query("update secretariat_email_outbox set next_attempt_at=now()-interval '1 minute' where source_id=$1",[retryId])
+    assert.deepEqual(await deliverNotifications(client,operationalConfig,send),{accepted:1,failed:0})
+    assert.equal(calls.at(-1).body,lostBody)
+    assert.equal(provider.size,3,'one effective email despite lost response')
+    // A crashed worker retains an exclusive lease; stale completion is refused.
+    await db.exec('reset role')
+    const crashId=randomUUID()
+    await db.query('insert into messages(id,nom,email,message) values($1,$2,$3,$4)',[crashId,'TEST Crash','sender@example.invalid','TEST'])
+    await db.exec('set role service_role')
+    const lease=(await db.query('select * from claim_secretariat_email()')).rows[0]
+    assert.equal((await db.query('select * from claim_secretariat_email()')).rows.length,0)
+    assert.equal((await db.query('select finish_secretariat_email($1,$2,null,$3) as ok',[lease.id,randomUUID(),'STALE'])).rows[0].ok,false)
+    await db.query("update secretariat_email_outbox set first_attempt_at=now()-interval '24 hours',lease_until=now()-interval '1 minute' where id=$1",[lease.id])
+    assert.deepEqual(await deliverNotifications(client,config,send),{accepted:0,failed:0})
+    assert.equal((await db.query('select status from secretariat_email_outbox where id=$1',[lease.id])).rows[0].status,'review')
+    assert.equal(provider.size,3)
+    await db.exec('reset role')
+    assert.equal((await db.query('select count(*)::int as n from messages')).rows[0].n,4,'source data preserved')
+    assert.equal((await db.query('select count(*)::int as n from demandes_certificat')).rows[0].n,1)
+    await db.query('insert into messages(nom,email,message) values($1,$2,$3)',['TEST TECHNIQUE - NE PAS TRAITER',config.to,'Only this fixture can reach the personal test inbox'])
+    await db.exec('set role service_role')
+    assert.deepEqual(await deliverNotifications(client,config,send),{accepted:1,failed:0})
+  } finally {await db.close()}
+})

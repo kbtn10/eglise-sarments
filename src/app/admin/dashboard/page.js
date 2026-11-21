@@ -1,11 +1,12 @@
 "use client"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { supabaseBrowser as supabase } from "@/lib/supabase-browser"
 import { useRouter } from "next/navigation"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "sonner"
 import CatecheseAdmin, { registrationApi } from "@/components/CatecheseAdmin"
+import { markMessageRead } from "@/lib/message-read.mjs"
 import {
   LogOut, Plus, Trash2, Edit2, Upload, Mail, MessageSquareOff,
   Cross, Calendar, Newspaper, Heart, Clock, Inbox, FileText,
@@ -37,6 +38,7 @@ export default function AdminDashboard() {
   // --- AUTH & DATA ---
   const [user, setUser] = useState(null)
   const [messages, setMessages] = useState([])
+  const pendingReads = useRef(new Set())
   const [news, setNews] = useState([])
   const [events, setEvents] = useState([])
   const [intentions, setIntentions] = useState([])
@@ -227,9 +229,22 @@ export default function AdminDashboard() {
     setIsModalOpen(true)
   }
 
-  const viewMessage = (msg) => {
+  const viewMessage = async (msg) => {
     setSelectedMessage(msg)
     setIsMessageOpen(true)
+    if (msg.lu_at || pendingReads.current.has(msg.id)) return
+    pendingReads.current.add(msg.id)
+    const update = (message) => {
+      setMessages(current => current.map(m => m.id === message.id ? {...m, lu_at:message.lu_at} : m))
+      setSelectedMessage(current => current?.id === message.id ? {...current,lu_at:message.lu_at} : current)
+    }
+    try {
+      await markMessageRead(supabase, msg, update, update)
+    } catch {
+      toast.error("Le statut lu n’a pas pu être enregistré. Rouvrez le message pour réessayer.")
+    } finally {
+      pendingReads.current.delete(msg.id)
+    }
   }
 
   const handleSignOut = async () => {
@@ -817,7 +832,7 @@ function MessagesSection({ messages, onView }) {
             onClick={() => onView(msg)}
             className="w-full text-left bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.05)] hover:shadow-md hover:border-[#CBD5E1] transition-all duration-200 flex items-center gap-4 animate-in fade-in duration-300"
           >
-            <span className="h-2 w-2 rounded-full bg-[#3B82F6] shrink-0" />
+            {!msg.lu_at && <span aria-label="Message non lu" className="h-2 w-2 rounded-full bg-[#3B82F6] shrink-0" />}
             <div className="h-10 w-10 rounded-full bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center font-semibold shrink-0">
               {msg.nom?.[0]?.toUpperCase() || "?"}
             </div>
