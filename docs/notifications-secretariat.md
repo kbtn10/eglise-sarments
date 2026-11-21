@@ -3,9 +3,17 @@
 ## État au 21 novembre 2026
 
 Branche `feat/notifications-secretariat`. Implémentation locale, pas déployée.
-Aucune migration exécutée dans Supabase réel, aucun e-mail réel envoyé.
+Aucune migration exécutée dans Supabase réel. Deux e-mails fictifs envoyés
+directement via Resend vers `danymortada@gmail.com` le 21 novembre ; réception
+des deux confirmée par Daniel. Ce test utilise le même générateur de contenu,
+mais ne passe pas par les formulaires ni la file Supabase.
+Identifiants fournisseur : contact `01a1ff14-3b8b-7d14-98c4-e8da6c9f59ef`,
+certificat `01a1ff14-3d2e-78bc-9481-98ea076c2ca3`.
+Le Reply-To envoyé était l'adresse personnelle de Daniel, utilisée comme
+demandeur fictif ; le bouton Répondre dans Gmail reste à confirmer séparément.
 Le destinataire local est configuré sur `danymortada@gmail.com`, envois désactivés
-tant que la clé Resend et le secret de déclenchement ne sont pas configurés.
+par précaution. La nouvelle clé Resend est présente localement, sans affichage
+de sa valeur ; le secret de déclenchement reste à configurer.
 Le dépôt distant n'a pas pu être synchronisé : authentification GitHub locale
 inutilisable. Comparer avec `main` actuel avant intégration.
 
@@ -85,7 +93,11 @@ Ordre d'activation avec Kevin :
    enregistrés mais aucun e-mail n'est automatiquement envoyé.
 5. Faire **un contact TEST et un certificat TEST**, avec des demandeurs fictifs
    identifiés NE PAS TRAITER et une adresse de réponse de test contrôlée.
-   Vérifier leur présence en admin, puis deux mails à `danymortada@gmail.com`,
+   Pour ces essais, saisir exactement `TEST TECHNIQUE - NE PAS TRAITER` comme
+   nom et `danymortada@gmail.com` comme e-mail du demandeur. Tant que
+   `SECRETARIAT_EMAIL_ALLOW_PRODUCTION=false`, seules ces demandes marquées sont
+   traitées : les demandes réelles restent en attente et ne sont pas envoyées à la
+   boîte personnelle. Vérifier leur présence en admin, puis deux mails à `danymortada@gmail.com`,
    contenu complet, accents et dates, et destination du bouton Répondre. Ne pas
    envoyer de renseignements de vrais paroissiens à l'adresse personnelle.
 6. Ouvrir le contact non lu, vérifier disparition immédiate du point bleu, puis
@@ -108,8 +120,8 @@ Ordre d'activation avec Kevin :
   de promettre un exactement-une-fois illimité entre deux services indépendants.
 - `sent` signifie **accepté par Resend**, pas arrivé en boîte Gmail. Vérifier la
   livraison dans Resend et la boîte de Daniel (y compris indésirables). Les rebonds
-  ne sont pas renvoyés automatiquement. Aucune confirmation de réception Gmail
-  n'a encore été obtenue.
+  ne sont pas renvoyés automatiquement. La réception Gmail via la file reste à
+  vérifier ; les deux e-mails directs de configuration ont été reçus par Daniel.
 - Si le destinataire configuré change alors qu'un ancien mail figé est en attente,
   cet ancien mail est bloqué (`RECIPIENT_CHANGED`) : examiner la file plutôt que
   modifier silencieusement le destinataire d'une relance.
@@ -166,7 +178,7 @@ tables ni de demandes. Si on réactive après 23 h, examiner les états `review`
   des données. Le fournisseur est simulé : ces tests n'envoient aucun mail réel.
 - Les tests des certificats et de la catéchèse restent dans `npm test`.
 - La migration réelle, le webhook, le cron, le service Resend et la réception
-  Gmail restent à activer et vérifier. Ne pas déclarer l'envoi opérationnel sur
+  Gmail depuis les vrais formulaires restent à activer et vérifier. Ne pas déclarer l'envoi opérationnel sur
   le site public sur la seule base des tests locaux.
 
 Références : [Resend API](https://resend.com/docs/api-reference/emails/send-email),

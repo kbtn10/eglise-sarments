@@ -13,7 +13,7 @@ export function emailConfig(env) {
   if (env.SECRETARIAT_EMAIL_ENABLED !== 'true' || !env.RESEND_API_KEY || !EMAIL.test(to || '') || !EMAIL.test(from || '')) return null
   // The production recipient requires a second, explicit operator confirmation.
   if (to.toLowerCase() === 'secr.upsf@gmail.com' && env.SECRETARIAT_EMAIL_ALLOW_PRODUCTION !== 'true') return null
-  return { to, from, apiKey: env.RESEND_API_KEY }
+  return { to, from, apiKey: env.RESEND_API_KEY, testOnly: env.SECRETARIAT_EMAIL_ALLOW_PRODUCTION !== 'true' }
 }
 export function notificationEmail(job, config) {
   if (!['messages','demandes_certificat'].includes(job.source_table)) throw new Error('INVALID_SOURCE')
@@ -38,7 +38,7 @@ export async function deliverNotifications(client, config, fetcher = fetch) {
     return data
   }
   for (let i=0;i<1;i++) {
-    const jobs = await rpc('claim_secretariat_email')
+    const jobs = await rpc('claim_secretariat_email', {p_test_recipient:config.testOnly ? config.to : null})
     const job = jobs?.[0]
     if (!job) break
     let providerId = null, failure = null

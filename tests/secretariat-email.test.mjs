@@ -94,6 +94,7 @@ test('real PostgreSQL: triggers, private queue, both mail paths, concurrency lea
     await db.query('insert into messages(id,nom,email,message) values($1,$2,$3,$4)',[id,'TEST Contact','sender@example.invalid','Message TEST'])
     await db.query('insert into demandes_certificat(id,nom,email,remarques) values($1,$2,$3,$4)',[cert,'TEST Certificat','sender@example.invalid','Certificat TEST'])
     assert.equal((await db.query('select * from secretariat_email_outbox')).rows.length,2)
+    assert.equal((await db.query('select * from claim_secretariat_email($1)',[config.to])).rows.length,0,'test mode must not forward unmarked requests to personal inbox')
     await db.exec('set role anon')
     await assert.rejects(db.query('select * from secretariat_email_outbox'),/permission denied/)
     await assert.rejects(db.query('select claim_secretariat_email()'),/permission denied/)
@@ -109,11 +110,11 @@ test('real PostgreSQL: triggers, private queue, both mail paths, concurrency lea
     assert.ok((await db.query('select lu_at from messages where id=$1',[id])).rows[0].lu_at)
     assert.equal((await db.query('select * from secretariat_email_outbox')).rows.length,2,'read does not send another email')
     await db.exec('set role service_role')
-    const signatures={claim_secretariat_email:[],prepare_secretariat_email:['p_id','p_token','p_delivery'],finish_secretariat_email:['p_id','p_token','p_provider_id','p_error']}
+    const signatures={claim_secretariat_email:['p_test_recipient'],prepare_secretariat_email:['p_id','p_token','p_delivery'],finish_secretariat_email:['p_id','p_token','p_provider_id','p_error']}
     const client={rpc:(name,args={})=>({abortSignal:async()=>{
       try {
         const params=signatures[name].map(k=>args[k]), slots=params.map((_,i)=>`$${i+1}`).join(',')
-        const result=await db.query(name==='claim_secretariat_email' ? `select * from public.${name}()` : `select public.${name}(${slots}) as result`,params)
+        const result=await db.query(name==='claim_secretariat_email' ? `select * from public.${name}(${slots})` : `select public.${name}(${slots}) as result`,params)
         return {data:name==='claim_secretariat_email'?result.rows:result.rows[0].result}
       } catch(e){return {error:{code:e.code}}}
     }})}
@@ -125,8 +126,10 @@ test('real PostgreSQL: triggers, private queue, both mail paths, concurrency lea
       if(!provider.has(key)) provider.set(key,{id:randomUUID()})
       return Response.json(provider.get(key))
     }
-    assert.deepEqual(await deliverNotifications(client,config,send),{accepted:1,failed:0})
-    assert.deepEqual(await deliverNotifications(client,config,send),{accepted:1,failed:0})
+    const operationalConfig={...config,testOnly:false}
+    assert.deepEqual(await deliverNotifications(client,config,send),{accepted:0,failed:0},'personal test mode skips unmarked rows')
+    assert.deepEqual(await deliverNotifications(client,operationalConfig,send),{accepted:1,failed:0})
+    assert.deepEqual(await deliverNotifications(client,operationalConfig,send),{accepted:1,failed:0})
     assert.deepEqual(await deliverNotifications(client,config,send),{accepted:0,failed:0})
     assert.equal(provider.size,2)
     for (const c of calls) assert.equal(JSON.parse(c.body).reply_to,'sender@example.invalid')
@@ -138,11 +141,11 @@ test('real PostgreSQL: triggers, private queue, both mail paths, concurrency lea
     await db.exec('set role service_role')
     // Provider accepts, but response is lost. Retry must use the same key/body.
     let lostBody
-    assert.deepEqual(await deliverNotifications(client,config,async(u,o)=>{lostBody=o.body;await send(u,o);throw Error('lost response')}),{accepted:0,failed:1})
+    assert.deepEqual(await deliverNotifications(client,operationalConfig,async(u,o)=>{lostBody=o.body;await send(u,o);throw Error('lost response')}),{accepted:0,failed:1})
     assert.equal(provider.size,3)
     assert.deepEqual(await deliverNotifications(client,config,send),{accepted:0,failed:0},'backoff')
     await db.query("update secretariat_email_outbox set next_attempt_at=now()-interval '1 minute' where source_id=$1",[retryId])
-    assert.deepEqual(await deliverNotifications(client,config,send),{accepted:1,failed:0})
+    assert.deepEqual(await deliverNotifications(client,operationalConfig,send),{accepted:1,failed:0})
     assert.equal(calls.at(-1).body,lostBody)
     assert.equal(provider.size,3,'one effective email despite lost response')
     // A crashed worker retains an exclusive lease; stale completion is refused.
@@ -160,5 +163,8 @@ test('real PostgreSQL: triggers, private queue, both mail paths, concurrency lea
     await db.exec('reset role')
     assert.equal((await db.query('select count(*)::int as n from messages')).rows[0].n,4,'source data preserved')
     assert.equal((await db.query('select count(*)::int as n from demandes_certificat')).rows[0].n,1)
+    await db.query('insert into messages(nom,email,message) values($1,$2,$3)',['TEST TECHNIQUE - NE PAS TRAITER',config.to,'Only this fixture can reach the personal test inbox'])
+    await db.exec('set role service_role')
+    assert.deepEqual(await deliverNotifications(client,config,send),{accepted:1,failed:0})
   } finally {await db.close()}
 })

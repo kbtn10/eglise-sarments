@@ -40,7 +40,7 @@ create trigger secretariat_certificate_email after insert on public.demandes_cer
 for each row execute function public.enqueue_secretariat_email();
 
 -- Atomic lease: concurrent webhook/cron calls cannot send a job simultaneously.
-create function public.claim_secretariat_email() returns setof public.secretariat_email_outbox
+create function public.claim_secretariat_email(p_test_recipient text default null) returns setof public.secretariat_email_outbox
 language plpgsql security definer set search_path = '' as $$
 begin
   -- Resend only remembers idempotency keys for 24h. Never blindly resend later.
@@ -52,8 +52,11 @@ begin
     set status='sending', attempts=o.attempts+1,lease_token=gen_random_uuid(),
         lease_until=now()+interval '2 minutes',first_attempt_at=coalesce(o.first_attempt_at,now())
   where o.id=(select j.id from public.secretariat_email_outbox j
-    where (j.status='pending' and j.next_attempt_at<=now())
-       or (j.status='sending' and j.lease_until<now())
+    where ((j.status='pending' and j.next_attempt_at<=now())
+       or (j.status='sending' and j.lease_until<now()))
+      and (p_test_recipient is null or (
+        j.payload->>'nom'='TEST TECHNIQUE - NE PAS TRAITER'
+        and j.payload->>'email'=p_test_recipient))
     order by j.created_at for update skip locked limit 1)
   returning o.*;
 end $$;
@@ -79,10 +82,10 @@ begin
   return found;
 end $$;
 
-revoke all on function public.claim_secretariat_email() from public,anon,authenticated;
+revoke all on function public.claim_secretariat_email(text) from public,anon,authenticated;
 revoke all on function public.prepare_secretariat_email(uuid,uuid,jsonb) from public,anon,authenticated;
 revoke all on function public.finish_secretariat_email(uuid,uuid,text,text) from public,anon,authenticated;
-grant execute on function public.claim_secretariat_email() to service_role;
+grant execute on function public.claim_secretariat_email(text) to service_role;
 grant execute on function public.prepare_secretariat_email(uuid,uuid,jsonb) to service_role;
 grant execute on function public.finish_secretariat_email(uuid,uuid,text,text) to service_role;
 
