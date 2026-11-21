@@ -12,7 +12,8 @@ mais ne passe pas par les formulaires ni la file Supabase.
 Identifiants fournisseur : contact `01a1ff14-3b8b-7d14-98c4-e8da6c9f59ef`,
 certificat `01a1ff14-3d2e-78bc-9481-98ea076c2ca3`.
 Le Reply-To envoyé était l'adresse personnelle de Daniel, utilisée comme
-demandeur fictif ; le bouton Répondre dans Gmail reste à confirmer séparément.
+demandeur fictif. Daniel a ensuite confirmé aussi la réception et le bouton
+Répondre pour la recette complète décrite ci-dessous.
 Le destinataire local est configuré sur `danymortada@gmail.com`, envois désactivés
 par précaution. La nouvelle clé Resend est présente localement, sans affichage
 de sa valeur ; le secret de déclenchement reste à configurer.
@@ -36,8 +37,10 @@ Le 21 novembre, navigateur sur `http://127.0.0.1:3460` vers Supabase réel :
 - Aucune lecture de dossier réel, aucune suppression ; les deux TEST restent
   dans l'administration, à ne pas traiter. Captures :
   `output/playwright/notifications-real/` dans le dossier parent.
-- Réception Gmail de **cette seconde paire** encore à confirmer par Daniel ; ne
-  pas la confondre avec les deux premiers e-mails directs de configuration.
+- Réception Gmail de **cette seconde paire** et destination du bouton Répondre
+  confirmées par Daniel. Ne pas confondre avec les deux premiers e-mails directs
+  de configuration. Une nouvelle exécution n'a envoyé aucun mail supplémentaire
+  (0 accepté, 0 échec) : les deux notifications déjà envoyées restent `sent`.
 - La lecture réelle sous session administrateur et l'automatisation HTTP
   webhook/cron restent à vérifier. Notifications locales toujours désactivées
   dans `.env.local` ; aucun basculement vers le secrétariat.
@@ -202,8 +205,8 @@ tables ni de demandes. Si on réactive après 23 h, examiner les états `review`
   verrou, accusé perdu, relance avec même clé/contenu, fin de fenêtre et conservation
   des données. Le fournisseur est simulé : ces tests n'envoient aucun mail réel.
 - Les tests des certificats et de la catéchèse restent dans `npm test`.
-- Le webhook, le cron et la réception Gmail de la recette depuis les formulaires
-  restent à activer ou vérifier. Ne pas déclarer l'envoi opérationnel sur
+- Le webhook, le cron et la recette depuis le domaine public restent à activer
+  ou vérifier. Ne pas déclarer l'envoi opérationnel sur
   le site public sur la seule base des tests locaux.
 
 Références : [Resend API](https://resend.com/docs/api-reference/emails/send-email),
