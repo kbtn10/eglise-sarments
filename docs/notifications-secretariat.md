@@ -15,13 +15,13 @@ sans appel manuel au worker ni RPC de traitement :
   `01a2093d-570f-7c1f-92de-6d4e98edf51f`, certificat
   `01a2093d-5a33-72ad-bc2f-2360e5f05014`.
 - Destinataire et Reply-To réellement enregistrés : `danymortada@gmail.com`.
-  Réception Gmail de cette paire automatique encore à confirmer par Daniel.
+  Réception Gmail de cette paire automatique confirmée par Daniel.
 - Aucun dossier réel consulté ou supprimé. Les deux TEST restent en administration,
   à ne pas traiter. Preuves locales dans le dossier parent :
   `work/notifications-public-state.json`, `output/playwright/notifications-public/`.
   Le script `work/notifications-public-test.cjs` ne déclenche jamais le worker.
 - Restent : reprise planifiée Cron, test sous une vraie session admin du statut lu,
-  confirmation Gmail, puis expéditeur vérifié et destinataire définitif uniquement
+  puis expéditeur vérifié et destinataire définitif uniquement
   après accord explicite de Daniel. Le site reste configuré pour les essais.
 
 ## Historique : état au 21 novembre 2026
