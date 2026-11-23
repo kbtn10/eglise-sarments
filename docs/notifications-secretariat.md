@@ -1,6 +1,30 @@
 # Notifications secrétariat et lecture des messages
 
-## État au 21 novembre 2026
+## Mise à jour du 23 novembre 2026 : webhook public testé
+
+Daniel a confirmé la fusion et le redéploiement par Kevin, puis a créé le
+webhook. Deux soumissions réalisées depuis `https://www.sarmentsforestois.be`,
+sans appel manuel au worker ni RPC de traitement :
+
+- Contact `89757c9a-6dcc-4fa7-b20f-67642a12f6b7` et certificat
+  `22a294ee-4b8d-48b6-a17f-984e7d4d416a`, nom « TEST TECHNIQUE - NE PAS TRAITER »,
+  identifiant commun `4fa2f210-aaa0-43a0-9f87-a2e90859f35c`. Aucun demandeur réel.
+- Deux INSERT HTTP 201 et confirmations persistantes sur le domaine public.
+- Deux notifications automatiquement passées à `sent`, chacune en une tentative,
+  sans erreur. Identifiants Resend : contact
+  `01a2093d-570f-7c1f-92de-6d4e98edf51f`, certificat
+  `01a2093d-5a33-72ad-bc2f-2360e5f05014`.
+- Destinataire et Reply-To réellement enregistrés : `danymortada@gmail.com`.
+  Réception Gmail de cette paire automatique encore à confirmer par Daniel.
+- Aucun dossier réel consulté ou supprimé. Les deux TEST restent en administration,
+  à ne pas traiter. Preuves locales dans le dossier parent :
+  `work/notifications-public-state.json`, `output/playwright/notifications-public/`.
+  Le script `work/notifications-public-test.cjs` ne déclenche jamais le worker.
+- Restent : reprise planifiée Cron, test sous une vraie session admin du statut lu,
+  confirmation Gmail, puis expéditeur vérifié et destinataire définitif uniquement
+  après accord explicite de Daniel. Le site reste configuré pour les essais.
+
+## Historique : état au 21 novembre 2026
 
 Branche `feat/notifications-secretariat`. Implémentation locale, pas déployée.
 Migration exécutée par Daniel dans Supabase réel et vérifiée : table de file et
@@ -205,9 +229,8 @@ tables ni de demandes. Si on réactive après 23 h, examiner les états `review`
   verrou, accusé perdu, relance avec même clé/contenu, fin de fenêtre et conservation
   des données. Le fournisseur est simulé : ces tests n'envoient aucun mail réel.
 - Les tests des certificats et de la catéchèse restent dans `npm test`.
-- Le webhook, le cron et la recette depuis le domaine public restent à activer
-  ou vérifier. Ne pas déclarer l'envoi opérationnel sur
-  le site public sur la seule base des tests locaux.
+- Webhook et recette publique : voir la mise à jour du 23 novembre ci-dessus.
+  Le cron et la lecture sous session admin réelle restent à vérifier.
 
 Références : [Resend API](https://resend.com/docs/api-reference/emails/send-email),
 [idempotence 24 h](https://resend.com/docs/dashboard/emails/idempotency-keys),
