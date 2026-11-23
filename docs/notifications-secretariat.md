@@ -20,9 +20,18 @@ sans appel manuel au worker ni RPC de traitement :
   à ne pas traiter. Preuves locales dans le dossier parent :
   `work/notifications-public-state.json`, `output/playwright/notifications-public/`.
   Le script `work/notifications-public-test.cjs` ne déclenche jamais le worker.
-- Restent : reprise planifiée Cron, test sous une vraie session admin du statut lu,
-  puis expéditeur vérifié et destinataire définitif uniquement
-  après accord explicite de Daniel. Le site reste configuré pour les essais.
+- Cron créé par Daniel, job ID 1. Ses captures confirment trois exécutions
+  `succeeded` à une minute d'intervalle, puis trois réponses HTTP 200 sans timeout,
+  `{"ok":true,"accepted":0,"failed":0}` (23 novembre, 21:10 à 21:12 UTC).
+  Le serveur est appelé et accepte les requêtes ; aucune notification n'attendait
+  d'envoi. Cela ne prouve pas une reprise réelle après panne fournisseur : seule
+  la simulation locale de cette panne a été effectuée.
+- Statut lu en production : Daniel confirme avoir ouvert un message TEST avec
+  point bleu, constaté sa disparition et vérifié qu'il reste absent au rechargement.
+- Restent : expéditeur vérifié, accord explicite de Daniel avant changement de
+  destinataire, examen des notifications réelles éventuellement en attente et
+  confirmation finale de réception par Nadine. Ne pas modifier les destinations
+  déjà figées sans contrôle (voir procédure ci-dessous). Le site reste en mode TEST.
 
 ## Historique : état au 21 novembre 2026
 
