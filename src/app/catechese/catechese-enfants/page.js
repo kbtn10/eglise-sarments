@@ -120,17 +120,16 @@ export default function CatecheseEnfantsPage() {
                </div>
             </section>
 
-            <CatecheseRegistration />
-
-            {/* CONTACT FINAL (Reprend l'affiche) */}
-            <section className="bg-white p-10 rounded-[3rem] shadow-xl text-center border-4 border-purple-100">
+            <section className="bg-white p-6 sm:p-10 rounded-[3rem] shadow-xl text-center border-4 border-purple-100">
                <h3 className="text-3xl font-serif font-bold text-church-800 mb-8">Nous contacter pour l'inscription</h3>
                <div className="flex flex-col md:flex-row justify-center gap-12 items-center">
                   <div className="flex items-center gap-4">
                     <div className="bg-purple-50 p-4 rounded-2xl"><Mail className="text-purple-600" /></div>
                     <div className="text-left">
-                      <p className="text-xs font-bold text-slate-400 uppercase">Email</p>
-                      <a href="mailto:kt.upsf@gmail.com" className="font-bold text-church-800">kt.upsf@gmail.com</a>
+                      <p className="text-xs font-bold text-slate-500 uppercase">Équipe catéchèse</p>
+                      <a href="mailto:kt.upsf@gmail.com" className="block font-bold text-church-800 underline underline-offset-4">kt.upsf@gmail.com</a>
+                      <p className="mt-4 text-xs font-bold text-slate-500 uppercase">Virginie Dusenge</p>
+                      <a href="mailto:dusvirg@gmail.com" className="block font-bold text-church-800 underline underline-offset-4">dusvirg@gmail.com</a>
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
@@ -143,6 +142,8 @@ export default function CatecheseEnfantsPage() {
                </div>
                <p className="mt-12 text-slate-400 font-medium">Site web : www.sarmentsforestois.be</p>
             </section>
+
+            <CatecheseRegistration />
 
           </div>
         </div>
