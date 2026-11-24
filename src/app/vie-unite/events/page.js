@@ -1,5 +1,6 @@
 import { supabase } from "@/lib/supabase";
 import Navbar from "@/components/Navbar";
+import { eventDateParts } from "@/lib/event-date.mjs";
 
 export const dynamic = 'force-dynamic';
 
@@ -34,8 +35,8 @@ export default async function EventsPage() {
               <div key={event.id} className="flex flex-col md:flex-row gap-8 p-8 rounded-[2rem] border border-slate-100 hover:bg-slate-50 transition-colors">
                 {/* Bloc Date */}
                 <div className="flex-shrink-0 w-24 h-24 bg-church-900 rounded-2xl flex flex-col items-center justify-center text-white shadow-lg">
-                  <span className="text-3xl font-bold">{event.day}</span>
-                  <span className="text-xs font-bold tracking-tighter opacity-70 uppercase">{event.month}</span>
+                  <span className="text-3xl font-bold">{eventDateParts(event).day}</span>
+                  <span className="text-xs font-bold tracking-tighter opacity-70 uppercase">{eventDateParts(event).month}</span>
                 </div>
 
                 <div className="flex-grow">

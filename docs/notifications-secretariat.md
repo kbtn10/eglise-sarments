@@ -1,6 +1,39 @@
 # Notifications secrétariat et lecture des messages
 
-## État au 21 novembre 2026
+## Mise à jour du 23 novembre 2026 : webhook public testé
+
+Daniel a confirmé la fusion et le redéploiement par Kevin, puis a créé le
+webhook. Deux soumissions réalisées depuis `https://www.sarmentsforestois.be`,
+sans appel manuel au worker ni RPC de traitement :
+
+- Contact `89757c9a-6dcc-4fa7-b20f-67642a12f6b7` et certificat
+  `22a294ee-4b8d-48b6-a17f-984e7d4d416a`, nom « TEST TECHNIQUE - NE PAS TRAITER »,
+  identifiant commun `4fa2f210-aaa0-43a0-9f87-a2e90859f35c`. Aucun demandeur réel.
+- Deux INSERT HTTP 201 et confirmations persistantes sur le domaine public.
+- Deux notifications automatiquement passées à `sent`, chacune en une tentative,
+  sans erreur. Identifiants Resend : contact
+  `01a2093d-570f-7c1f-92de-6d4e98edf51f`, certificat
+  `01a2093d-5a33-72ad-bc2f-2360e5f05014`.
+- Destinataire et Reply-To réellement enregistrés : `danymortada@gmail.com`.
+  Réception Gmail de cette paire automatique confirmée par Daniel.
+- Aucun dossier réel consulté ou supprimé. Les deux TEST restent en administration,
+  à ne pas traiter. Preuves locales dans le dossier parent :
+  `work/notifications-public-state.json`, `output/playwright/notifications-public/`.
+  Le script `work/notifications-public-test.cjs` ne déclenche jamais le worker.
+- Cron créé par Daniel, job ID 1. Ses captures confirment trois exécutions
+  `succeeded` à une minute d'intervalle, puis trois réponses HTTP 200 sans timeout,
+  `{"ok":true,"accepted":0,"failed":0}` (23 novembre, 21:10 à 21:12 UTC).
+  Le serveur est appelé et accepte les requêtes ; aucune notification n'attendait
+  d'envoi. Cela ne prouve pas une reprise réelle après panne fournisseur : seule
+  la simulation locale de cette panne a été effectuée.
+- Statut lu en production : Daniel confirme avoir ouvert un message TEST avec
+  point bleu, constaté sa disparition et vérifié qu'il reste absent au rechargement.
+- Restent : expéditeur vérifié, accord explicite de Daniel avant changement de
+  destinataire, examen des notifications réelles éventuellement en attente et
+  confirmation finale de réception par Nadine. Ne pas modifier les destinations
+  déjà figées sans contrôle (voir procédure ci-dessous). Le site reste en mode TEST.
+
+## Historique : état au 21 novembre 2026
 
 Branche `feat/notifications-secretariat`. Implémentation locale, pas déployée.
 Migration exécutée par Daniel dans Supabase réel et vérifiée : table de file et
@@ -205,9 +238,8 @@ tables ni de demandes. Si on réactive après 23 h, examiner les états `review`
   verrou, accusé perdu, relance avec même clé/contenu, fin de fenêtre et conservation
   des données. Le fournisseur est simulé : ces tests n'envoient aucun mail réel.
 - Les tests des certificats et de la catéchèse restent dans `npm test`.
-- Le webhook, le cron et la recette depuis le domaine public restent à activer
-  ou vérifier. Ne pas déclarer l'envoi opérationnel sur
-  le site public sur la seule base des tests locaux.
+- Webhook et recette publique : voir la mise à jour du 23 novembre ci-dessus.
+  Le cron et la lecture sous session admin réelle restent à vérifier.
 
 Références : [Resend API](https://resend.com/docs/api-reference/emails/send-email),
 [idempotence 24 h](https://resend.com/docs/dashboard/emails/idempotency-keys),

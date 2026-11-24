@@ -3,6 +3,7 @@ import React from 'react'
 import { Bell, MapPin, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from 'next/link'
+import { eventDateParts } from '@/lib/event-date.mjs'
 
 const Events = ({ data }) => {
   // Sécurité : si pas de données, on n'affiche rien
@@ -40,8 +41,8 @@ const Events = ({ data }) => {
                 
                 {/* BLOC DATE */}
                 <div className="flex-shrink-0 w-24 h-24 bg-church-800 rounded-2xl flex flex-col items-center justify-center text-white shadow-lg transition-transform duration-300 group-hover:scale-105">
-                  <span className="text-3xl font-bold leading-none">{event.day}</span>
-                  <span className="text-xs font-black tracking-widest mt-1 opacity-80 uppercase">{event.month}</span>
+                  <span className="text-3xl font-bold leading-none">{eventDateParts(event).day}</span>
+                  <span className="text-xs font-black tracking-widest mt-1 opacity-80 uppercase">{eventDateParts(event).month}</span>
                 </div>
 
                 {/* CONTENU */}
