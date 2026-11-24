@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { toast } from "sonner"
 import CatecheseAdmin, { registrationApi } from "@/components/CatecheseAdmin"
 import { markMessageRead } from "@/lib/message-read.mjs"
+import { eventDateParts, eventPayload, saveEvent } from "@/lib/event-date.mjs"
 import {
   LogOut, Plus, Trash2, Edit2, Upload, Mail, MessageSquareOff,
   Cross, Calendar, Newspaper, Heart, Clock, Inbox, FileText,
@@ -168,15 +169,7 @@ export default function AdminDashboard() {
         }
       } else if (modalType === "event") {
         table = "events"
-        payload = {
-          title: formData.get('title'),
-          description: formData.get('description'),
-          category: formData.get('category'),
-          location: formData.get('location'),
-          day: formData.get('day'),
-          month: formData.get('month'),
-          event_date: formData.get('event_date')
-        }
+        payload = eventPayload(formData)
       } else if (modalType === "funerailles") {
         table = "funerailles"
         payload = {
@@ -206,7 +199,10 @@ export default function AdminDashboard() {
         }
       }
 
-      if (editingItem) {
+      if (modalType === "event") {
+        await saveEvent(supabase, payload, editingItem?.id)
+        toast.success(editingItem ? "Modifié avec succès" : "Ajouté avec succès")
+      } else if (editingItem) {
         await supabase.from(table).update(payload).eq('id', editingItem.id)
         toast.success("Modifié avec succès")
       } else {
@@ -539,16 +535,9 @@ export default function AdminDashboard() {
                   <FormField label="Lieu et heure">
                     <Input name="location" defaultValue={editingItem?.location} required className={inputClass} />
                   </FormField>
-                  <div className="grid grid-cols-2 gap-4">
-                    <FormField label="Jour">
-                      <Input name="day" defaultValue={editingItem?.day} placeholder="26" required className={inputClass} />
-                    </FormField>
-                    <FormField label="Mois">
-                      <Input name="month" defaultValue={editingItem?.month} placeholder="JANV" required className={inputClass} />
-                    </FormField>
-                  </div>
-                  <FormField label="Date">
-                    <Input name="event_date" type="date" defaultValue={editingItem?.event_date} required className={inputClass} />
+                  <FormField label="Date de l’événement">
+                    <Input name="event_date" type="date" aria-label="Date de l’événement" aria-describedby="event-date-help" defaultValue={editingItem?.event_date || ''} required className={inputClass} />
+                    <p id="event-date-help" className="mt-2 text-sm text-slate-500">Le jour et le mois affichés sont calculés automatiquement à partir de cette date.</p>
                   </FormField>
                   <FormField label="Description">
                     <Textarea name="description" defaultValue={editingItem?.description} className={`min-h-[100px] ${textareaClass}`} />
@@ -923,8 +912,8 @@ function EventsSection({ events, onCreate, onEdit, onDelete }) {
               className="bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.05)] hover:shadow-md hover:border-[#CBD5E1] transition-all duration-200 flex items-center gap-4 animate-in fade-in duration-300"
             >
               <div className="bg-[#EFF6FF] text-[#3B82F6] h-[60px] w-[60px] rounded-lg flex flex-col items-center justify-center font-bold leading-none shrink-0">
-                <span className="text-lg">{ev.day}</span>
-                <span className="text-[10px] uppercase mt-0.5">{ev.month}</span>
+                <span className="text-lg">{eventDateParts(ev).day}</span>
+                <span className="text-[10px] uppercase mt-0.5">{eventDateParts(ev).month}</span>
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-semibold text-[#1E293B] truncate mb-1">{ev.title}</p>
