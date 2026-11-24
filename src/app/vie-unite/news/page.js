@@ -6,6 +6,7 @@ export const dynamic = 'force-dynamic';
 import Footer from "@/components/Footer";
 import { ArrowRight, Calendar, Tag } from "lucide-react";
 import Link from "next/link";
+import { withStaticNews } from "@/data/static-news";
 
 export const metadata = {
   title: "Actualités",
@@ -31,7 +32,7 @@ export default async function NewsPage() {
 
         <div className="container mx-auto px-4 py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {news?.map((post) => (
+            {withStaticNews(news).map((post) => (
               <Link href={`/vie-unite/news/${post.id}`} key={post.id} className="group">
                 <div className="bg-white rounded-[2rem] overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300">
                   <div className="h-64 overflow-hidden">

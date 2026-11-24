@@ -9,6 +9,7 @@ import News from "@/components/News";
 import Events from "@/components/Events";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import { withStaticNews } from "@/data/static-news";
 
 export default async function Home() {
   // Récupération des news (la plus récente en premier)
@@ -30,7 +31,7 @@ export default async function Home() {
         <Hero />
         <Paroisses />
         {/* On passe les données aux composants via des props */}
-        <News data={newsData || []} />
+        <News data={withStaticNews(newsData)} />
         <Events data={eventsData || []} />
         <Contact />
       </main>
