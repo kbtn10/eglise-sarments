@@ -1,17 +1,19 @@
 "use client"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { supabase } from "@/lib/supabase"
+import { submitIntention } from "@/lib/intention-request.mjs"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { Input } from "@/components/ui/input"
-import { toast } from "sonner"
 import { Heart, MessageSquareQuote } from "lucide-react"
 
 export default function IntentionsPage() {
   const [intentions, setIntentions] = useState([])
   const [loading, setLoading] = useState(false)
+  const [feedback, setFeedback] = useState(null)
+  const submitting = useRef(false)
 
   useEffect(() => { fetchIntentions() }, [])
 
@@ -26,20 +28,26 @@ export default function IntentionsPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    if (submitting.current) return
+    const form = e.currentTarget
+    submitting.current = true
     setLoading(true)
-    const formData = new FormData(e.target)
-    
-    const { error } = await supabase.from('intentions').insert([{
-      prenom: formData.get('prenom') || "Anonyme",
-      texte: formData.get('texte')
-    }])
-
-    if (error) toast.error("Erreur")
-    else {
-      toast.success("Votre intention a été envoyée. Elle sera visible après validation.")
-      e.target.reset()
+    setFeedback(null)
+    try {
+      await submitIntention(supabase, new FormData(form))
+      form.reset()
+      setFeedback({ success: true, message: "Votre intention a été reçue. Elle sera visible après validation." })
+    } catch (error) {
+      setFeedback({
+        success: false,
+        message: error?.message === 'INTENTION_EMPTY'
+          ? "Écrivez une intention avant de l’envoyer."
+          : "L’envoi de votre intention n’a pas pu être confirmé. Votre texte est toujours dans le formulaire.",
+      })
+    } finally {
+      submitting.current = false
+      setLoading(false)
     }
-    setLoading(false)
   }
 
   return (
@@ -59,9 +67,14 @@ export default function IntentionsPage() {
               <div className="bg-white p-8 rounded-[2.5rem] shadow-sm sticky top-28 border border-slate-100">
                 <h2 className="text-xl font-bold text-church-800 mb-6">Déposer une intention</h2>
                 <form onSubmit={handleSubmit} className="space-y-4">
-                  <Input name="prenom" placeholder="Votre prénom (optionnel)" className="rounded-xl" />
-                  <Textarea name="texte" placeholder="Votre intention..." required className="rounded-2xl min-h-[120px]" />
-                  <Button disabled={loading} className="w-full bg-church-800 text-white rounded-xl h-12">
+                  <Input name="prenom" placeholder="Votre prénom (optionnel)" aria-label="Votre prénom (optionnel)" className="rounded-xl" />
+                  <Textarea name="texte" placeholder="Votre intention..." aria-label="Votre intention" required className="rounded-2xl min-h-[120px]" />
+                  {feedback && (
+                    <p role={feedback.success ? "status" : "alert"} className={feedback.success ? "text-sm text-green-800" : "text-sm text-red-800"}>
+                      {feedback.message}
+                    </p>
+                  )}
+                  <Button type="submit" disabled={loading} className="w-full bg-church-800 text-white rounded-xl h-12">
                     {loading ? "Envoi..." : "Confier mon intention"}
                   </Button>
                 </form>
