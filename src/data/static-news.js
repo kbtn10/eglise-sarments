@@ -3,6 +3,15 @@
 // vers la page statique du même nom.
 export const STATIC_NEWS = [
   {
+    id: "du-bitume-a-la-plume",
+    title: "« Du bitume à la plume » — poésie de rue à Saint-Curé d'Ars",
+    category: "Événement",
+    excerpt:
+      "Dimanche 20 décembre à 14h30 : Jonathan Carrier, poète de rue, revient à Saint-Curé d'Ars avec ses amis musiciens. Entrée libre.",
+    image_url: "/actualites/du-bitume-a-la-plume-affiche.jpg",
+    created_at: "2026-11-30T12:00:00Z",
+  },
+  {
     id: "action-vivre-ensemble",
     title: "Action Vivre Ensemble — Noël sans toit",
     category: "Solidarité",

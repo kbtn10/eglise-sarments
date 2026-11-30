@@ -9,6 +9,7 @@ const STATIC_ROUTES = [
   { path: "/vie-unite/messes", priority: 0.9, changeFrequency: "monthly" },
   { path: "/vie-unite/news", priority: 0.8, changeFrequency: "weekly" },
   { path: "/vie-unite/news/action-vivre-ensemble", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/vie-unite/news/du-bitume-a-la-plume", priority: 0.6, changeFrequency: "monthly" },
   { path: "/vie-unite/feuilles", priority: 0.8, changeFrequency: "weekly" },
   { path: "/vie-unite/events", priority: 0.8, changeFrequency: "weekly" },
   { path: "/vie-unite/funerailles", priority: 0.6, changeFrequency: "weekly" },
