@@ -8,12 +8,32 @@ const labels = {
   remarques: 'Remarques', type_certificat: 'Type de certificat', sacrement: 'Sacrement',
 }
 const technical = new Set(['id','created_at','lu_at','est_traite','is_read','updated_at'])
-export function emailConfig(env) {
+function readEmailConfig(env) {
   const to = env.SECRETARIAT_EMAIL_TO?.trim(), from = env.SECRETARIAT_EMAIL_FROM?.trim()
-  if (env.SECRETARIAT_EMAIL_ENABLED !== 'true' || !env.RESEND_API_KEY || !EMAIL.test(to || '') || !EMAIL.test(from || '')) return null
+  const invalidVariables = []
+  if (env.SECRETARIAT_EMAIL_ENABLED !== 'true') invalidVariables.push('SECRETARIAT_EMAIL_ENABLED')
+  if (!env.RESEND_API_KEY) invalidVariables.push('RESEND_API_KEY')
+  if (!EMAIL.test(to || '')) invalidVariables.push('SECRETARIAT_EMAIL_TO')
+  if (!EMAIL.test(from || '')) invalidVariables.push('SECRETARIAT_EMAIL_FROM')
   // The production recipient requires a second, explicit operator confirmation.
-  if (to.toLowerCase() === 'secr.upsf@gmail.com' && env.SECRETARIAT_EMAIL_ALLOW_PRODUCTION !== 'true') return null
-  return { to, from, apiKey: env.RESEND_API_KEY, testOnly: env.SECRETARIAT_EMAIL_ALLOW_PRODUCTION !== 'true' }
+  const testOnly = env.SECRETARIAT_EMAIL_ALLOW_PRODUCTION !== 'true'
+  if (to?.toLowerCase() === 'secr.upsf@gmail.com' && testOnly)
+    invalidVariables.push('SECRETARIAT_EMAIL_TO (incompatible with test mode)')
+  const config = invalidVariables.length ? null : { to, from, apiKey: env.RESEND_API_KEY, testOnly }
+  return { config, invalidVariables }
+}
+
+export function emailConfig(env) {
+  return readEmailConfig(env).config
+}
+
+export function notificationServerConfig(env) {
+  const { config, invalidVariables } = readEmailConfig(env)
+  const url = env.SUPABASE_URL || env.NEXT_PUBLIC_SUPABASE_URL
+  const key = env.SUPABASE_SERVICE_ROLE_KEY
+  if (!url) invalidVariables.push('SUPABASE_URL or NEXT_PUBLIC_SUPABASE_URL')
+  if (!key) invalidVariables.push('SUPABASE_SERVICE_ROLE_KEY')
+  return { config, url, key, invalidVariables }
 }
 export function notificationEmail(job, config) {
   if (!['messages','demandes_certificat'].includes(job.source_table)) throw new Error('INVALID_SOURCE')

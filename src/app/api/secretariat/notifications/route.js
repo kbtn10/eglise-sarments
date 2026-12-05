@@ -1,6 +1,6 @@
 import { timingSafeEqual } from 'node:crypto'
 import { createClient } from '@supabase/supabase-js'
-import { emailConfig, deliverNotifications } from '@/lib/secretariat-email.mjs'
+import { notificationServerConfig, deliverNotifications } from '@/lib/secretariat-email.mjs'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -12,10 +12,12 @@ export async function POST(request) {
   const actual = Buffer.from(request.headers.get('authorization') || '')
   if (!secret || secret.length < 32 || actual.length !== expected.length || !timingSafeEqual(actual,expected))
     return Response.json({ok:false},{status:401})
-  const config = emailConfig(process.env)
-  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY
-  if (!config || !url || !key) return Response.json({ok:false,error:'NOTIFICATIONS_NOT_CONFIGURED'},{status:503})
+  const { config, url, key, invalidVariables } = notificationServerConfig(process.env)
+  if (invalidVariables.length) {
+    // Whitelisted labels only. Never log the config, headers or request data.
+    console.warn(`[secretariat-notifications] NOTIFICATIONS_NOT_CONFIGURED: ${invalidVariables.join(', ')}`)
+    return Response.json({ok:false,error:'NOTIFICATIONS_NOT_CONFIGURED'},{status:503})
+  }
   try {
     const client = createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}})
     const result = await deliverNotifications(client,config)

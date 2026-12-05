@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { randomUUID } from 'node:crypto'
 import { PGlite } from '@electric-sql/pglite'
-import { emailConfig, notificationEmail, deliverNotifications } from '../src/lib/secretariat-email.mjs'
+import { emailConfig, notificationServerConfig, notificationEmail, deliverNotifications } from '../src/lib/secretariat-email.mjs'
 import { markMessageRead } from '../src/lib/message-read.mjs'
 import { submitContact } from '../src/lib/contact-request.mjs'
 
@@ -27,6 +27,28 @@ test('notifications disabled until configured; secretariat requires explicit con
   assert.equal(emailConfig({...env,SECRETARIAT_EMAIL_TO:'secr.upsf@gmail.com'}),null)
   assert.equal(emailConfig({...env,SECRETARIAT_EMAIL_TO:'secr.upsf@gmail.com',SECRETARIAT_EMAIL_ALLOW_PRODUCTION:'true'}).to,'secr.upsf@gmail.com')
   assert.equal(emailConfig({...env,SECRETARIAT_EMAIL_FROM:'x@example.com\r\nBcc:a@b.com'}),null)
+})
+test('notification config diagnostics expose only fixed labels for failed checks', () => {
+  const serverEnv={
+    ...env,NEXT_PUBLIC_SUPABASE_URL:'https://test.example.invalid',
+    SUPABASE_SERVICE_ROLE_KEY:'TEST-SERVICE-ROLE-KEY',
+  }
+  const cases=[
+    [{SECRETARIAT_EMAIL_ENABLED:'true '}, ['SECRETARIAT_EMAIL_ENABLED']],
+    [{SECRETARIAT_EMAIL_FROM:'TEST private name <sender@example.invalid>'}, ['SECRETARIAT_EMAIL_FROM']],
+    [{SECRETARIAT_EMAIL_TO:'invalid-private-recipient'}, ['SECRETARIAT_EMAIL_TO']],
+    [{SECRETARIAT_EMAIL_TO:'secr.upsf@gmail.com'}, ['SECRETARIAT_EMAIL_TO (incompatible with test mode)']],
+    [{RESEND_API_KEY:'',SUPABASE_SERVICE_ROLE_KEY:''}, ['RESEND_API_KEY','SUPABASE_SERVICE_ROLE_KEY']],
+    [{NEXT_PUBLIC_SUPABASE_URL:''}, ['SUPABASE_URL or NEXT_PUBLIC_SUPABASE_URL']],
+  ]
+  for (const [overrides, expected] of cases)
+    assert.deepEqual(notificationServerConfig({...serverEnv,...overrides}).invalidVariables,expected)
+  const valid=notificationServerConfig(serverEnv)
+  assert.deepEqual(valid.invalidVariables,[])
+  assert.deepEqual(valid.config,config)
+  assert.equal(valid.config.testOnly,true)
+  assert.equal(valid.url,serverEnv.NEXT_PUBLIC_SUPABASE_URL)
+  assert.equal(notificationServerConfig({...serverEnv,SUPABASE_URL:'https://private.example.invalid'}).url,'https://private.example.invalid')
 })
 test('mail includes all supplied fields, structured text and applicant Reply-To, never From', () => {
   for (const table of ['messages','demandes_certificat']) {
