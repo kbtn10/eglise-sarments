@@ -1,13 +1,36 @@
 const EMAIL = /^[^\s<>@,;\r\n]+@[^\s<>@,;\r\n]+\.[^\s<>@,;\r\n]+$/
 const labels = {
-  nom: 'Nom', prenom: 'Prénom', email: 'E-mail du demandeur', telephone: 'Téléphone',
-  message: 'Message', date_naissance: 'Date de naissance', lieu_naissance: 'Lieu de naissance',
+  telephone: 'Téléphone', date_naissance: 'Date de naissance', lieu_naissance: 'Lieu de naissance',
   nom_pere: 'Nom du père', nom_mere: 'Nom de la mère', adresse_envoi: 'Adresse d’envoi',
   date_bapteme: 'Date du baptême', eglise_bapteme: 'Église du baptême',
   adresse_moment_bapteme: 'Adresse au moment du baptême', motif: 'Motif de la demande',
-  remarques: 'Remarques', type_certificat: 'Type de certificat', sacrement: 'Sacrement',
+  type_certificat: 'Type de certificat', sacrement: 'Sacrement',
 }
-const technical = new Set(['id','created_at','lu_at','est_traite','is_read','updated_at'])
+const technical = new Set(['id','created_at','updated_at','lu','lu_at','est_lu','is_read','est_traite'])
+const brusselsDateTime = new Intl.DateTimeFormat('fr-BE',{dateStyle:'long',timeStyle:'short',timeZone:'Europe/Brussels'})
+const calendarDate = new Intl.DateTimeFormat('fr-BE',{dateStyle:'long',timeZone:'UTC'})
+const certificateSections = [
+  ['Demande', ['motif','type_certificat','sacrement']],
+  ['Renseignements personnels', ['telephone','date_naissance','lieu_naissance','nom_pere','nom_mere','adresse_envoi']],
+  ['Baptême', ['eglise_bapteme','date_bapteme','adresse_moment_bapteme']],
+]
+
+function fieldText(value) {
+  if (value == null || (typeof value === 'string' && !value.trim())) return null
+  return typeof value === 'object' ? JSON.stringify(value) : String(value)
+}
+
+function fieldLine(data, key) {
+  let value = fieldText(data[key])
+  if (value && ['date_naissance','date_bapteme'].includes(key) && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    const date = new Date(`${value}T00:00:00Z`)
+    if (Number.isFinite(date.getTime()) && date.toISOString().slice(0,10) === value) value = calendarDate.format(date)
+  }
+  if (!value) return null
+  const label = Object.hasOwn(labels,key) ? labels[key] : key.replaceAll('_',' ')
+  return `${label} : ${value}`
+}
+
 function readEmailConfig(env) {
   const to = env.SECRETARIAT_EMAIL_TO?.trim(), from = env.SECRETARIAT_EMAIL_FROM?.trim()
   const invalidVariables = []
@@ -39,15 +62,39 @@ export function notificationEmail(job, config) {
   if (!['messages','demandes_certificat'].includes(job.source_table)) throw new Error('INVALID_SOURCE')
   const d = job.payload
   if (!d || !EMAIL.test(d.email || '')) throw new Error('INVALID_REPLY_TO')
-  const kind = job.source_table === 'messages' ? 'Message de contact' : 'Demande de certificat'
-  const text = [kind, `Référence : ${job.source_id}`, `Reçu le : ${job.created_at}`, '',
-    ...Object.entries(d).filter(([k]) => !technical.has(k)).map(([k,v]) =>
-      `${labels[k] || k.replaceAll('_',' ')} :\n${v == null || v === '' ? 'Non précisé' : typeof v === 'object' ? JSON.stringify(v) : v}\n`),
-    'Pour répondre au demandeur, utilisez Répondre. La demande reste disponible dans l’espace secrétariat.',
-  ].join('\n')
+  const contact = job.source_table === 'messages'
+  const subject = contact ? '[Sarments] Message de contact' : '[Sarments] Demande de certificat'
+  const sender = [d.prenom,d.nom].filter(v=>typeof v === 'string').join(' ').replace(/\s+/g,' ').trim()
+  const received = job.created_at ? new Date(job.created_at) : null
+  const header = [`De : ${sender ? `${sender} <${d.email}>` : d.email}`]
+  if (received && Number.isFinite(received.getTime())) header.push(`Reçu le : ${brusselsDateTime.format(received)}`)
+
+  const sections = [
+    contact ? 'Message transmis depuis le formulaire de contact des Sarments Forestois.'
+      : 'Demande transmise depuis le formulaire de certificat des Sarments Forestois.',
+    header.join('\n'),
+  ]
+  const displayed = new Set(['nom','prenom','email'])
+  if (contact) {
+    displayed.add('message')
+    const message = fieldText(d.message)
+    if (message) sections.push(message)
+  } else {
+    for (const [title, keys] of certificateSections) {
+      keys.forEach(key=>displayed.add(key))
+      const lines = keys.map(key=>fieldLine(d,key)).filter(Boolean)
+      if (lines.length) sections.push([title,...lines].join('\n'))
+    }
+    displayed.add('remarques')
+    const remarks = fieldText(d.remarques)
+    if (remarks) sections.push(`Remarques\n${remarks}`)
+  }
+  const extra = Object.keys(d).filter(key=>!technical.has(key) && !displayed.has(key)).map(key=>fieldLine(d,key)).filter(Boolean)
+  if (extra.length) sections.push(['Autres renseignements',...extra].join('\n'))
+  sections.push('Pour répondre à la personne, cliquez sur « Répondre ».')
+  const text = sections.join('\n\n')
   // Plain text intentionally: no user-supplied HTML or mail headers.
-  return { from: config.from, to: [config.to], reply_to: d.email,
-    subject: `[Sarments] ${kind} — réf. ${job.source_id}`, text }
+  return { from: config.from, to: [config.to], reply_to: d.email, subject, text }
 }
 
 export async function deliverNotifications(client, config, fetcher = fetch) {
