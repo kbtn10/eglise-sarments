@@ -8,6 +8,7 @@ export const metadata = {
   description: "Offrandes et participations aux frais pour les sacrements et célébrations à Forest : la transparence sur les montants.",
 }
 
+
 export default function CombienCaCoutePage() {
   return (
     <>
