@@ -52,14 +52,14 @@ test('notification config diagnostics expose only fixed labels for failed checks
 })
 test('contact email reads like a forward, with the original message and no database fields', () => {
   const id=randomUUID()
-  const job={source_table:'messages',source_id:id,created_at:'2026-12-05T19:19:02Z',payload:{
+  const job={numero:42,source_table:'messages',source_id:id,created_at:'2026-12-05T19:19:02Z',payload:{
     id,nom:'Éléonore Exemple',email:'applicant@example.invalid',message:'Bonjour,\n\n<em>Texte original</em>.',
     created_at:'2026-12-05T19:19:02Z',lu:false,lu_at:null,is_read:false,
   }}
   const mail=notificationEmail(job,config)
   assert.deepEqual(mail,{
     from:config.from,to:['danymortada@gmail.com'],reply_to:'applicant@example.invalid',
-    subject:'[Sarments] Message de contact',
+    subject:'[Sarments] Message de contact — n° 42',
     text:[
       'Message transmis depuis le formulaire de contact des Sarments Forestois.',
       'De : Éléonore Exemple <applicant@example.invalid>\nReçu le : 5 décembre 2026 à 20:19',
@@ -71,7 +71,7 @@ test('contact email reads like a forward, with the original message and no datab
 })
 test('certificate email groups completed fields, formats dates, and retains future submitted details', () => {
   const id=randomUUID()
-  const job={source_table:'demandes_certificat',source_id:id,created_at:'2026-07-10T18:25:00Z',payload:{
+  const job={numero:43,source_table:'demandes_certificat',source_id:id,created_at:'2026-07-10T18:25:00Z',payload:{
     id,prenom:'Alex',nom:'Exemple',email:'applicant@example.invalid',
     motif:'La confirmation',telephone:'0000000000',date_naissance:'2001-02-03',
     nom_pere:'Parent A',nom_mere:'Parent B',adresse_envoi:'Première ligne\nDeuxième ligne',
@@ -79,7 +79,7 @@ test('certificate email groups completed fields, formats dates, and retains futu
     remarques:'TEST\nDeux lignes',champ_futur:'Préservé',est_traite:false,lu:false,
   }}
   const mail=notificationEmail(job,config)
-  assert.equal(mail.subject,'[Sarments] Demande de certificat')
+  assert.equal(mail.subject,'[Sarments] Demande de certificat — n° 43')
   assert.equal(mail.reply_to,job.payload.email)
   assert.equal(mail.from,config.from)
   assert.deepEqual(mail.to,[config.to])
@@ -94,6 +94,16 @@ test('certificate email groups completed fields, formats dates, and retains futu
   for (const text of [id,'est traite','lu :','T18:25:00Z']) assert.ok(!mail.text.includes(text),text)
   const withoutOptional=notificationEmail({...job,payload:{...job.payload,date_bapteme:null,remarques:'  '}},config)
   assert.doesNotMatch(withoutOptional.text,/Date du baptême|Remarques|Non précisé/)
+})
+test('identical requests have distinct subjects, stable on retries, even before the migration', () => {
+  for (const source_table of ['messages','demandes_certificat']) {
+    const first={id:randomUUID(),source_table,payload:{email:'test@example.invalid'},created_at:'2026-12-05T12:00:00Z'}
+    const second={...first,id:randomUUID()}
+    for (const [a,b] of [[first,second],[{...first,numero:7},{...second,numero:8}]]) {
+      assert.notEqual(notificationEmail(a,config).subject,notificationEmail(b,config).subject)
+      assert.equal(notificationEmail(a,config).subject,notificationEmail({...a},config).subject)
+    }
+  }
 })
 test('message read is immediately optimistic, confirmed by database; failure rolls back', async () => {
   const msg={id:randomUUID(),lu_at:null}, changes=[]
@@ -149,6 +159,12 @@ test('real PostgreSQL: triggers, private queue, both mail paths, concurrency lea
     await db.query('insert into messages(id,nom,email,message) values($1,$2,$3,$4)',[id,'TEST Contact','sender@example.invalid','Message TEST'])
     await db.query('insert into demandes_certificat(id,nom,email,remarques) values($1,$2,$3,$4)',[cert,'TEST Certificat','sender@example.invalid','Certificat TEST'])
     assert.equal((await db.query('select * from secretariat_email_outbox')).rows.length,2)
+    const migration=await readFile(new URL('../supabase/notifications-reference.sql',import.meta.url),'utf8')
+    await db.exec(migration)
+    await db.exec(migration)
+    const numbers=(await db.query('select numero from secretariat_email_outbox')).rows.map(r=>r.numero)
+    assert.equal(new Set(numbers).size,2)
+    assert.ok(numbers.every(n=>Number.isInteger(n) && n>0))
     assert.equal((await db.query('select * from claim_secretariat_email($1)',[config.to])).rows.length,0,'test mode must not forward unmarked requests to personal inbox')
     await db.exec('set role anon')
     await assert.rejects(db.query('select * from secretariat_email_outbox'),/permission denied/)
