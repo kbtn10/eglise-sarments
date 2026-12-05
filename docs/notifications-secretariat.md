@@ -92,10 +92,12 @@ le reliquat. Pas besoin de cron Vercel à haute fréquence ni de nouvelle dépen
 npm. Le corps du webhook n'est pas utilisé : seules les lignes déjà enregistrées
 dans la file sont envoyées.
 
-Le contenu texte comprend les informations fournies (y compris de futurs champs),
-le type de demande et sa référence. Expéditeur fixe autorisé par Resend,
-`reply_to` = e-mail du demandeur, jamais utilisé comme expéditeur. Les valeurs ne
-sont pas interprétées comme HTML ni comme en-têtes de mail.
+Le mail, en texte simple, indique qui écrit et quand (heure de Bruxelles). Pour
+Contact, le message suit tel qu'il a été rédigé. Pour un certificat, les champs
+renseignés sont regroupés par thème. Les indicateurs et identifiants internes
+ne sont pas affichés. L'expéditeur Resend reste fixe ; « Répondre » utilise
+l'adresse du demandeur (`reply_to`). Le reste du formulaire est affiché en texte
+brut, sans interprétation HTML ni reprise dans l'objet ou les en-têtes.
 
 La lecture utilise la nouvelle colonne `messages.lu_at`. La pastille disparaît
 immédiatement à l'ouverture, puis une RPC confirme la sauvegarde. Si celle-ci
