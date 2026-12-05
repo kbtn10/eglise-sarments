@@ -92,6 +92,12 @@ le reliquat. Pas besoin de cron Vercel à haute fréquence ni de nouvelle dépen
 npm. Le corps du webhook n'est pas utilisé : seules les lignes déjà enregistrées
 dans la file sont envoyées.
 
+Appliquer aussi `supabase/notifications-reference.sql` après la migration initiale.
+Chaque demande reçoit un numéro unique dans la file : par exemple
+« [Sarments] Message de contact — n° 42 ». Une relance conserve l’objet
+déjà préparé ; la migration ne renvoie pas les anciens mails. Si le code arrive
+avant la migration, il utilise temporairement la référence complète de la notification.
+
 Le mail, en texte simple, indique qui écrit et quand (heure de Bruxelles). Pour
 Contact, le message suit tel qu'il a été rédigé. Pour un certificat, les champs
 renseignés sont regroupés par thème. Les indicateurs et identifiants internes

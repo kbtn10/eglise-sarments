@@ -63,7 +63,13 @@ export function notificationEmail(job, config) {
   const d = job.payload
   if (!d || !EMAIL.test(d.email || '')) throw new Error('INVALID_REPLY_TO')
   const contact = job.source_table === 'messages'
-  const subject = contact ? '[Sarments] Message de contact' : '[Sarments] Demande de certificat'
+  // During a rolling deployment an older database may not yet supply numero.
+  // Its queue UUID is still unique; never use the applicant's name or message.
+  let reference
+  if (Number.isSafeInteger(job.numero) && job.numero > 0) reference = `n° ${job.numero}`
+  else if (/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(job.id || '')) reference = `réf. ${job.id}`
+  else throw new Error('INVALID_NOTIFICATION_REFERENCE')
+  const subject = `[Sarments] ${contact ? 'Message de contact' : 'Demande de certificat'} — ${reference}`
   const sender = [d.prenom,d.nom].filter(v=>typeof v === 'string').join(' ').replace(/\s+/g,' ').trim()
   const received = job.created_at ? new Date(job.created_at) : null
   const header = [`De : ${sender ? `${sender} <${d.email}>` : d.email}`]
