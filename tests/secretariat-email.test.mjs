@@ -50,17 +50,50 @@ test('notification config diagnostics expose only fixed labels for failed checks
   assert.equal(valid.url,serverEnv.NEXT_PUBLIC_SUPABASE_URL)
   assert.equal(notificationServerConfig({...serverEnv,SUPABASE_URL:'https://private.example.invalid'}).url,'https://private.example.invalid')
 })
-test('mail includes all supplied fields, structured text and applicant Reply-To, never From', () => {
-  for (const table of ['messages','demandes_certificat']) {
-    const job={source_table:table,source_id:randomUUID(),created_at:new Date().toISOString(),payload:{nom:'TEST Éléonore',email:'applicant@example.invalid',message:'<script>Test</script>',date_bapteme:null,remarques:'TEST\nDeux lignes',champ_futur:'Préservé'}}
-    const mail=notificationEmail(job,config)
-    assert.equal(mail.reply_to,job.payload.email)
-    assert.equal(mail.from,config.from)
-    assert.deepEqual(mail.to,['danymortada@gmail.com'])
-    for (const text of ['TEST Éléonore','TEST\nDeux lignes','Préservé','Non précisé',job.source_id]) assert.ok(mail.text.includes(text))
-    assert.equal(mail.html,undefined)
-    assert.throws(()=>notificationEmail({...job,payload:{email:'x@a.com\nBcc:evil@b.com'}},config),/INVALID_REPLY_TO/)
-  }
+test('contact email reads like a forward, with the original message and no database fields', () => {
+  const id=randomUUID()
+  const job={source_table:'messages',source_id:id,created_at:'2026-12-05T19:19:02Z',payload:{
+    id,nom:'Éléonore Exemple',email:'applicant@example.invalid',message:'Bonjour,\n\n<em>Texte original</em>.',
+    created_at:'2026-12-05T19:19:02Z',lu:false,lu_at:null,is_read:false,
+  }}
+  const mail=notificationEmail(job,config)
+  assert.deepEqual(mail,{
+    from:config.from,to:['danymortada@gmail.com'],reply_to:'applicant@example.invalid',
+    subject:'[Sarments] Message de contact',
+    text:[
+      'Message transmis depuis le formulaire de contact des Sarments Forestois.',
+      'De : Éléonore Exemple <applicant@example.invalid>\nReçu le : 5 décembre 2026 à 20:19',
+      job.payload.message,
+      'Pour répondre à la personne, cliquez sur « Répondre ».',
+    ].join('\n\n'),
+  })
+  assert.throws(()=>notificationEmail({...job,payload:{email:'x@a.com\nBcc:evil@b.com'}},config),/INVALID_REPLY_TO/)
+})
+test('certificate email groups completed fields, formats dates, and retains future submitted details', () => {
+  const id=randomUUID()
+  const job={source_table:'demandes_certificat',source_id:id,created_at:'2026-07-10T18:25:00Z',payload:{
+    id,prenom:'Alex',nom:'Exemple',email:'applicant@example.invalid',
+    motif:'La confirmation',telephone:'0000000000',date_naissance:'2001-02-03',
+    nom_pere:'Parent A',nom_mere:'Parent B',adresse_envoi:'Première ligne\nDeuxième ligne',
+    eglise_bapteme:'Saint-Denis',date_bapteme:'2002-03-04',adresse_moment_bapteme:'Adresse fictive',
+    remarques:'TEST\nDeux lignes',champ_futur:'Préservé',est_traite:false,lu:false,
+  }}
+  const mail=notificationEmail(job,config)
+  assert.equal(mail.subject,'[Sarments] Demande de certificat')
+  assert.equal(mail.reply_to,job.payload.email)
+  assert.equal(mail.from,config.from)
+  assert.deepEqual(mail.to,[config.to])
+  assert.equal(mail.html,undefined)
+  assert.match(mail.text,/De : Alex Exemple <applicant@example.invalid>\nReçu le : 10 juillet 2026 à 20:25/)
+  for (const text of ['Demande\nMotif de la demande : La confirmation','Téléphone : 0000000000',
+    'Date de naissance : 3 février 2001','Nom du père : Parent A','Nom de la mère : Parent B',
+    'Adresse d’envoi : Première ligne\nDeuxième ligne','Baptême\nÉglise du baptême : Saint-Denis',
+    'Date du baptême : 4 mars 2002','Adresse au moment du baptême : Adresse fictive',
+    'Remarques\nTEST\nDeux lignes','Autres renseignements\nchamp futur : Préservé'])
+    assert.ok(mail.text.includes(text),text)
+  for (const text of [id,'est traite','lu :','T18:25:00Z']) assert.ok(!mail.text.includes(text),text)
+  const withoutOptional=notificationEmail({...job,payload:{...job.payload,date_bapteme:null,remarques:'  '}},config)
+  assert.doesNotMatch(withoutOptional.text,/Date du baptême|Remarques|Non précisé/)
 })
 test('message read is immediately optimistic, confirmed by database; failure rolls back', async () => {
   const msg={id:randomUUID(),lu_at:null}, changes=[]
