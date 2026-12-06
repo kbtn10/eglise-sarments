@@ -3,6 +3,15 @@
 // vers la page statique du même nom.
 export const STATIC_NEWS = [
   {
+    id: "lettre-avent-archeveque",
+    title: "Lettre de l'Avent de l'archevêque : « La paix, une mission enracinée dans la grâce »",
+    category: "Diocèse",
+    excerpt:
+      "« La paix est le premier pas vers l'hospitalité et la rencontre. Mais elle exige aussi un engagement concret. » La lettre de l'Avent de Mgr Luc Terlinden.",
+    image_url: "/actualites/lettre-avent-2026-archeveque.jpg",
+    created_at: "2026-12-06T12:00:00Z",
+  },
+  {
     id: "du-bitume-a-la-plume",
     title: "« Du bitume à la plume » — poésie de rue à Saint-Curé d'Ars",
     category: "Événement",
