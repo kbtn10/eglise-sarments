@@ -8,6 +8,11 @@ import Footer from "@/components/Footer"
 import { Calendar, Tag, ChevronLeft } from "lucide-react"
 import Link from "next/link"
 
+const chantArticleId = "ce89b000-df52-4229-9b48-495f98a2c90a"
+const chantVideoId = "oLIkK451JCk"
+const chantVideoUrl = `https://youtu.be/${chantVideoId}`
+const chantVideoThumbnail = `https://i.ytimg.com/vi/${chantVideoId}/hqdefault.jpg`
+
 export async function generateMetadata({ params }) {
   const { id } = await params
   const { data: post } = await supabase
@@ -39,6 +44,10 @@ export default async function ArticleDetailPage({ params }) {
   const paragraphs = (post.content || post.excerpt || "")
     .split(/\n\s*\n/)
     .filter(p => p.trim() !== "");
+  const chantVideoIndex = id === chantArticleId
+    ? paragraphs.findIndex(para => para.trim() === chantVideoUrl)
+    : -1;
+  const showCover = chantVideoIndex === -1 || post.image_url !== chantVideoThumbnail;
 
   return (
     <>
@@ -61,23 +70,41 @@ export default async function ArticleDetailPage({ params }) {
             </div>
           </header>
 
-<div className="container mx-auto px-4 mb-16 text-center">
-  <div className="inline-block max-w-4xl w-full rounded-3xl overflow-hidden shadow-sm bg-slate-50">
-    <img 
-      src={(post.image_url && post.image_url !== "") 
-        ? post.image_url 
-        : "https://images.unsplash.com/photo-1544591918-af9c1e4c752c?q=80&w=1200"
-      } 
-      alt={post.title} 
-      className="w-full h-auto object-cover max-h-[500px]" 
-    />
-  </div>
-</div>
+          {showCover && (
+            <div className="container mx-auto px-4 mb-16 text-center">
+              <div className="inline-block max-w-4xl w-full rounded-3xl overflow-hidden shadow-sm bg-slate-50">
+                <img
+                  src={post.image_url || "https://images.unsplash.com/photo-1544591918-af9c1e4c752c?q=80&w=1200"}
+                  alt={post.title}
+                  className="w-full h-auto object-cover max-h-[500px]"
+                />
+              </div>
+            </div>
+          )}
 
           <div className="container mx-auto px-4 max-w-2xl">
             {/* TEXTE PRINCIPAL : PROPRE ET LISIBLE */}
             <div className="space-y-8">
-              {paragraphs.map((para, index) => (
+              {paragraphs.map((para, index) => index === chantVideoIndex ? (
+                <figure key={index} className="space-y-3">
+                  <div className="aspect-video overflow-hidden rounded-2xl bg-slate-900">
+                    <iframe
+                      src={`https://www.youtube-nocookie.com/embed/${chantVideoId}`}
+                      title="Je vous salue Marie — chant marial"
+                      className="h-full w-full"
+                      allow="encrypted-media; picture-in-picture"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      loading="lazy"
+                      allowFullScreen
+                    />
+                  </div>
+                  <figcaption className="text-right">
+                    <a href={chantVideoUrl} className="text-sm font-semibold text-church-700 underline underline-offset-4">
+                      Écouter sur YouTube
+                    </a>
+                  </figcaption>
+                </figure>
+              ) : (
                 <p 
                   key={index} 
                   className="text-slate-700 text-lg md:text-xl leading-[1.8] font-sans text-justify"
