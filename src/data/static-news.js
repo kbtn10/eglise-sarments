@@ -3,6 +3,15 @@
 // vers la page statique du même nom.
 export const STATIC_NEWS = [
   {
+    id: "lettre-pastorale-vous-serez-mes-temoins",
+    title: "Lettre pastorale de Mgr Terlinden : « Vous serez mes témoins »",
+    category: "Diocèse",
+    excerpt:
+      "Balises pour une Église diocésaine missionnaire : la lettre pastorale de l'archevêque de Malines-Bruxelles, à lire en ligne.",
+    image_url: "/actualites/lettre-pastorale-2026-vous-serez-mes-temoins.jpg",
+    created_at: "2026-12-15T12:00:00Z",
+  },
+  {
     id: "lettre-avent-archeveque",
     title: "Lettre de l'Avent de l'archevêque : « La paix, une mission enracinée dans la grâce »",
     category: "Diocèse",

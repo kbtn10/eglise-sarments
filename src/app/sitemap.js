@@ -11,6 +11,7 @@ const STATIC_ROUTES = [
   { path: "/vie-unite/news/action-vivre-ensemble", priority: 0.6, changeFrequency: "monthly" },
   { path: "/vie-unite/news/du-bitume-a-la-plume", priority: 0.6, changeFrequency: "monthly" },
   { path: "/vie-unite/news/lettre-avent-archeveque", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/vie-unite/news/lettre-pastorale-vous-serez-mes-temoins", priority: 0.6, changeFrequency: "monthly" },
   { path: "/vie-unite/feuilles", priority: 0.8, changeFrequency: "weekly" },
   { path: "/vie-unite/events", priority: 0.8, changeFrequency: "weekly" },
   { path: "/vie-unite/funerailles", priority: 0.6, changeFrequency: "weekly" },
