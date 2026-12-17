@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar"
+import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
 import { Clock, Quote, Sun, MapPin, Heart, ChevronRight } from "lucide-react"
 
@@ -13,21 +14,12 @@ export default function AdorationPage() {
       <Navbar />
       <main className="min-h-screen bg-white pb-20">
         
-        {/* HERO - Ambiance lumineuse et calme */}
-        <section className="relative h-[45vh] bg-church-900 flex items-center justify-center overflow-hidden">
-          <img 
-            src="https://images.unsplash.com/photo-1548625361-195feee10f8c?q=80&w=2000" 
-            alt="Adoration" 
-            className="absolute inset-0 w-full h-full object-cover opacity-30"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-white/10"></div>
-          <div className="container relative z-10 px-4 text-center text-white">
-            <Sun className="h-12 w-12 text-amber-300 mx-auto mb-6 animate-pulse" />
-            <h1 className="text-4xl md:text-7xl font-serif font-bold tracking-tight">
-              Adoration Eucharistique
-            </h1>
-          </div>
-        </section>
+        <EditorialBanner
+          image="/bannieres/adoration.webp"
+          title="Adoration Eucharistique"
+          icon={Sun}
+          focus="66% 48%"
+        />
 
 <div className="container mx-auto px-4 mt-[-30px] md:-mt-12 relative z-20">
           <div className="max-w-4xl mx-auto">

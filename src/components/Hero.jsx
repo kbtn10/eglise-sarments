@@ -2,20 +2,12 @@ import React from 'react'
 import { Button } from "@/components/ui/button"
 import { Clock, MapPin } from "lucide-react"
 import Link from 'next/link'
+import { EditorialBannerBackdrop } from "@/components/EditorialBanner"
 
 const Hero = () => {
   return (
-    <section className="relative h-[85vh] w-full flex items-center justify-center overflow-hidden bg-church-900">
-      {/* Image de fond */}
-      <div 
-        className="absolute inset-0 z-0 bg-cover bg-center"
-        style={{ 
-          backgroundImage: "url('https://images.unsplash.com/photo-1438032005730-c779502df39b?q=80&w=2000')", 
-        }}
-      >
-        {/* Overlay plus sombre pour faire ressortir le texte blanc (Crucial pour les seniors) */}
-        <div className="absolute inset-0 bg-black/50 backdrop-blur-[1px]"></div>
-      </div>
+    <section className="relative isolate flex min-h-[85vh] w-full items-center justify-center overflow-hidden bg-church-900 py-16">
+      <EditorialBannerBackdrop image="/bannieres/accueil.webp" focus="59% 50%" />
 
       {/* Contenu */}
       <div className="container relative z-10 mx-auto px-4 text-center">

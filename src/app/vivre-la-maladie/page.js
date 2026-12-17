@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar"
+import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
 import { Heart, HandHelping, Phone, Mail, Home, Church, ChevronRight, UserPlus, Info } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -14,16 +15,13 @@ export default function VivreLaMaladiePage() {
       <Navbar />
       <main className="min-h-screen bg-[#fafafa] pb-24">
         
-        {/* HERO SECTION - Tons apaisants */}
-        <section className="relative h-[40vh] bg-teal-900 flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 opacity-30 bg-[url('https://images.unsplash.com/photo-1505022610485-0249ba5b3675?q=80&w=2000')] bg-cover bg-center"></div>
-          <div className="container relative z-10 px-4 text-center text-white">
-            <h1 className="text-4xl md:text-7xl font-serif font-bold tracking-tight">
-              Vivre la maladie
-            </h1>
-            <p className="mt-4 text-xl opacity-90 font-medium italic text-teal-100">« Accompagner sur le chemin de la foi et du soutien »</p>
-          </div>
-        </section>
+        <EditorialBanner
+          image="/bannieres/vivre-la-maladie.webp"
+          title="Vivre la maladie"
+          description="« Accompagner sur le chemin de la foi et du soutien »"
+          icon={HandHelping}
+          focus="64% 54%"
+        />
 
         <div className="container mx-auto px-4 mt-[-40px] relative z-20">
           <div className="max-w-5xl mx-auto space-y-12">

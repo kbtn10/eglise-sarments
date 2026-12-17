@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
+import EditorialBanner from "@/components/EditorialBanner"
 import { Heart, Landmark } from "lucide-react"
 
 export const metadata = {
@@ -11,12 +12,15 @@ export default function DonPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen py-20 bg-slate-50">
-        <div className="container mx-auto px-4 max-w-4xl text-center">
-          <Heart className="h-16 w-16 text-red-500 mx-auto mb-6" />
-          <h1 className="text-5xl font-serif font-bold text-church-800 mb-6">Soutenir notre Unité</h1>
-          <p className="text-xl text-slate-600 mb-12">Votre générosité permet à nos 5 paroisses de vivre, d'entretenir nos églises et de soutenir les personnes qui en ont besoin.</p>
-
+      <main className="min-h-screen bg-slate-50">
+        <EditorialBanner
+          image="/bannieres/don.webp"
+          title="Soutenir notre Unité"
+          description="Votre générosité permet à nos 5 paroisses de vivre, d'entretenir nos églises et de soutenir les personnes qui en ont besoin."
+          icon={Heart}
+          focus="65% 54%"
+        />
+        <div className="container mx-auto max-w-4xl px-4 py-16 text-center">
           <div className="max-w-2xl mx-auto text-left">
             {/* Virement */}
             <div className="bg-white p-10 rounded-[2.5rem] shadow-sm border border-slate-100">

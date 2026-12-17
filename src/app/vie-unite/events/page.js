@@ -1,11 +1,12 @@
 import { supabase } from "@/lib/supabase";
 import Navbar from "@/components/Navbar";
+import EditorialBanner from "@/components/EditorialBanner";
 import { eventDateParts } from "@/lib/event-date.mjs";
 
 export const dynamic = 'force-dynamic';
 
 import Footer from "@/components/Footer";
-import { Bell, MapPin, ChevronRight } from "lucide-react";
+import { CalendarDays, Bell, MapPin, ChevronRight } from "lucide-react";
 
 export const metadata = {
   title: "Agenda",
@@ -22,12 +23,13 @@ export default async function EventsPage() {
     <>
       <Navbar />
       <main className="min-h-screen bg-white">
-        <section className="bg-church-800 py-20 text-center text-white">
-          <h1 className="text-5xl font-serif font-bold mb-4">Agenda de la Communauté</h1>
-          <p className="text-church-100 text-lg max-w-2xl mx-auto px-4">
-            Ne manquez aucun rendez-vous, célébration ou moment de rencontre.
-          </p>
-        </section>
+        <EditorialBanner
+          image="/bannieres/agenda.webp"
+          title="Agenda de la Communauté"
+          description="Ne manquez aucun rendez-vous, célébration ou moment de rencontre."
+          icon={CalendarDays}
+          focus="65% 56%"
+        />
 
         <div className="container mx-auto px-4 py-16 max-w-4xl">
           <div className="space-y-8">

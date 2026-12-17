@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar"
+import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
 import { HelpCircle, Landmark, HeartHandshake, CircleDollarSign, Lightbulb, Info, ChevronRight, Coins } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -16,16 +17,12 @@ export default function CombienCaCoutePage() {
       <Navbar />
       <main className="min-h-screen bg-[#fafafa] pb-24">
         
-        {/* HERO SECTION */}
-        <section className="relative h-[40vh] bg-church-800 flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/pinstriped-suit.png')]"></div>
-          <div className="container relative z-10 px-4 text-center text-white">
-            <HelpCircle className="h-12 w-12 text-amber-300 mx-auto mb-6" />
-            <h1 className="text-4xl md:text-7xl font-serif font-bold tracking-tight">
-              Alors l'Église, <br /> c'est pas gratuit ?
-            </h1>
-          </div>
-        </section>
+        <EditorialBanner
+          image="/bannieres/combien-ca-coute.webp"
+          title="Alors l'Église, c'est pas gratuit ?"
+          icon={HelpCircle}
+          focus="66% 55%"
+        />
 
         <div className="container mx-auto px-4 mt-[-40px] relative z-20">
           <div className="max-w-4xl mx-auto space-y-12">

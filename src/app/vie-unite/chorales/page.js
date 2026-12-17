@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar"
+import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
 import { Music, Phone, Mail, Mic2, Users, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -14,16 +15,12 @@ export default function ChoralesPage() {
       <Navbar />
       <main className="min-h-screen bg-white pb-20">
         
-        {/* HERO SECTION */}
-        <section className="relative h-[40vh] bg-church-800 flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 opacity-30 bg-[url('https://images.unsplash.com/photo-1514320298574-255c503bd0a6?q=80&w=2000')] bg-cover bg-center"></div>
-          <div className="container relative z-10 px-4 text-center text-white">
-            <Music className="h-12 w-12 text-blue-200 mx-auto mb-6" />
-            <h1 className="text-5xl md:text-7xl font-serif font-bold tracking-tight">
-              Les Chorales
-            </h1>
-          </div>
-        </section>
+        <EditorialBanner
+          image="/bannieres/chorales.webp"
+          title="Les Chorales"
+          icon={Music}
+          focus="60% 56%"
+        />
 
         <div className="container mx-auto px-4 mt-[-30px] md:-mt-12 relative z-20">
 
