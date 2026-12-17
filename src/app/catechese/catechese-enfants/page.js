@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar"
+import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
 import CatecheseRegistration from "@/components/CatecheseRegistration"
 import { BookOpen, Calendar, Baby, Users, GraduationCap, Clock, Mail, Phone, MapPin, Sun, Sparkles } from "lucide-react"
@@ -15,18 +16,15 @@ export default function CatecheseEnfantsPage() {
       <Navbar />
       <main className="min-h-screen bg-[#fafafa] pb-24">
         
-        {/* HERO SECTION - Style Illustration */}
-        <section className="relative h-[45vh] bg-[#9370DB] flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
-          <div className="container relative z-10 px-4 text-center text-white">
-            <Baby className="h-12 w-12 mx-auto mb-6 opacity-80" />
-            <h1 className="text-4xl md:text-7xl font-serif font-bold tracking-tight">
-              Catéchèse des enfants
-            </h1>
-            <p className="mt-4 text-xl md:text-2xl font-medium opacity-90">S'éveiller, grandir et fêter ensemble</p>
-            <a href="#inscription-catechese" className="mt-6 inline-block rounded-xl bg-white px-6 py-3 font-bold text-purple-900">Inscrire mon enfant</a>
-          </div>
-        </section>
+        <EditorialBanner
+          image="/bannieres/catechese-enfants.webp"
+          title="Catéchèse des enfants"
+          description="S'éveiller, grandir et fêter ensemble"
+          icon={Baby}
+          focus="63% 55%"
+        >
+          <a href="#inscription-catechese" className="mt-6 inline-block rounded-xl bg-white px-6 py-3 font-bold text-purple-900">Inscrire mon enfant</a>
+        </EditorialBanner>
 
         <div className="container mx-auto px-4 mt-[-40px] relative z-20">
           <div className="max-w-5xl mx-auto space-y-12">

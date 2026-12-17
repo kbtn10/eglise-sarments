@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar"
+import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
 import { Droplets, Baby, Users, Sparkles, Info, Phone, Mail, ChevronRight, FileText, Quote } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -15,18 +16,13 @@ export default function BaptemePage() {
       <Navbar />
       <main className="min-h-screen bg-white pb-24 text-slate-900">
         
-        {/* HERO SECTION - Thème de l'eau et de la lumière */}
-        <section className="relative h-[45vh] bg-blue-50 flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 opacity-40 bg-[url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2000')] bg-cover bg-center"></div>
-          <div className="absolute inset-0 bg-gradient-to-b from-blue-900/20 to-white"></div>
-          <div className="container relative z-10 px-4 text-center">
-            <Droplets className="h-12 w-12 text-blue-500 mx-auto mb-6 animate-bounce" />
-            <h1 className="text-5xl md:text-7xl font-serif font-bold tracking-tight text-church-900">
-              Le Baptême
-            </h1>
-            <p className="mt-4 text-xl md:text-2xl font-medium text-blue-800 opacity-90 italic">« Renaître à une vie nouvelle »</p>
-          </div>
-        </section>
+        <EditorialBanner
+          image="/bannieres/bapteme.webp"
+          title="Le Baptême"
+          description="« Renaître à une vie nouvelle »"
+          icon={Droplets}
+          focus="65% 58%"
+        />
 
         <div className="container mx-auto px-4 mt-[-40px] relative z-20">
           <div className="max-w-4xl mx-auto space-y-16">

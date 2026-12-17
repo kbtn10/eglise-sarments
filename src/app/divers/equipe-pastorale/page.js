@@ -1,5 +1,6 @@
 "use client"
 import Navbar from "@/components/Navbar"
+import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
 import { Users, Phone, Mail, Download, Printer } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -10,18 +11,13 @@ export default function EquipePage() {
       <Navbar />
       <main className="min-h-screen bg-slate-50 pb-24">
         
-        {/* HERO SECTION */}
-        <section className="bg-church-900 py-20 text-center text-white">
-          <div className="container mx-auto px-4">
-            <Users className="h-12 w-12 text-blue-200 mx-auto mb-6" />
-            <h1 className="text-4xl md:text-6xl font-serif font-bold mb-4">
-              Contacts & Équipe Pastorale
-            </h1>
-            <p className="text-church-100 text-lg max-w-2xl mx-auto italic">
-              "À votre service dans l'Unité Pastorale des Sarments Forestois"
-            </p>
-          </div>
-        </section>
+        <EditorialBanner
+          image="/bannieres/equipe-pastorale.webp"
+          title="Contacts & Équipe Pastorale"
+          description={"\"À votre service dans l'Unité Pastorale des Sarments Forestois\""}
+          icon={Users}
+          focus="62% 55%"
+        />
 
         <div className="container mx-auto px-4 -mt-10">
           <div className="max-w-5xl mx-auto">

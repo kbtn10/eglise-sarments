@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar"
+import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
 import { Sparkles, BookOpen, Users, Info, Phone, Mail, ChevronRight, GraduationCap, Flame } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -15,19 +16,13 @@ export default function ConfirmationCommunionPage() {
       <Navbar />
       <main className="min-h-screen bg-[#fafafa] pb-24 text-slate-900">
         
-        {/* HERO SECTION */}
-        <section className="relative h-[45vh] bg-church-900 flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 opacity-40 bg-[url('https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea?q=80&w=2000')] bg-cover bg-center"></div>
-          <div className="container relative z-10 px-4 text-center text-white">
-            <Flame className="h-12 w-12 text-amber-300 mx-auto mb-6 opacity-90" />
-            <h1 className="text-4xl md:text-7xl font-serif font-bold tracking-tight">
-              Confirmation & <br className="md:hidden" /> Première Communion
-            </h1>
-            <p className="mt-4 text-xl opacity-90 font-medium">
-              La préparation aux sacrements de l'initiation chrétienne : baptême, confirmation, communion
-            </p>
-          </div>
-        </section>
+        <EditorialBanner
+          image="/bannieres/confirmation-communion.webp"
+          title="Confirmation & Première Communion"
+          description="La préparation aux sacrements de l'initiation chrétienne : baptême, confirmation, communion"
+          icon={Flame}
+          focus="65% 57%"
+        />
 
         <div className="container mx-auto px-4 mt-[-40px] relative z-20">
           <div className="max-w-5xl mx-auto space-y-16">

@@ -1,5 +1,6 @@
 "use client"
 import Navbar from "@/components/Navbar"
+import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
 import { Sparkles, Clock, MapPin, Quote, Phone, Heart, ChevronRight, PlayCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -10,17 +11,13 @@ export default function ReconciliationPage() {
       <Navbar />
       <main className="min-h-screen bg-[#fafafa] pb-24 text-slate-900">
         
-        {/* HERO SECTION - Une ambiance de renouveau */}
-        <section className="relative h-[45vh] bg-church-900 flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 opacity-40 bg-[url('https://images.unsplash.com/photo-1515162305285-0293e4767cc2?q=80&w=2000')] bg-cover bg-center"></div>
-          <div className="container relative z-10 px-4 text-center text-white">
-            <Sparkles className="h-12 w-12 text-amber-300 mx-auto mb-6" />
-            <h1 className="text-4xl md:text-7xl font-serif font-bold tracking-tight">
-              Sacrement de Réconciliation
-            </h1>
-            <p className="mt-4 text-xl md:text-2xl font-medium opacity-90">Recevoir le pardon et la paix</p>
-          </div>
-        </section>
+        <EditorialBanner
+          image="/bannieres/reconciliation.webp"
+          title="Sacrement de Réconciliation"
+          description="Recevoir le pardon et la paix"
+          icon={Sparkles}
+          focus="60% 54%"
+        />
 
         <div className="container mx-auto px-4 mt-[-40px] relative z-20">
           <div className="max-w-4xl mx-auto space-y-16">

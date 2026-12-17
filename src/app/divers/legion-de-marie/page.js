@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar"
+import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
 import { Flower2, Clock, MapPin, Phone, Globe, HeartHandshake, Users } from "lucide-react"
 
@@ -25,18 +26,13 @@ export default function LegionDeMariePage() {
       <Navbar />
       <main className="min-h-screen bg-slate-50 pb-24">
 
-        {/* HERO */}
-        <section className="bg-church-900 py-20 text-center text-white">
-          <div className="container mx-auto px-4">
-            <Flower2 className="h-12 w-12 text-blue-200 mx-auto mb-6" />
-            <h1 className="text-4xl md:text-6xl font-serif font-bold mb-4">
-              La Légion de Marie
-            </h1>
-            <p className="text-church-100 text-lg max-w-2xl mx-auto italic">
-              Des laïcs au service de l'Église, sous la conduite de Marie
-            </p>
-          </div>
-        </section>
+        <EditorialBanner
+          image="/bannieres/legion-de-marie.webp"
+          title="La Légion de Marie"
+          description="Des laïcs au service de l'Église, sous la conduite de Marie"
+          icon={Flower2}
+          focus="66% 48%"
+        />
 
         <div className="container mx-auto px-4 -mt-10">
           <div className="max-w-5xl mx-auto space-y-10">

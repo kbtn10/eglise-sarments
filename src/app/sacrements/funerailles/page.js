@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar"
+import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
 import { Cross, Phone, Heart, Users, ChevronRight, Info } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -14,15 +15,12 @@ export default function FuneraillesInfoPage() {
       <Navbar />
       <main className="min-h-screen bg-[#fafafa] pb-24">
         
-        {/* HERO SECTION - Très sobre et apaisante */}
-        <section className="relative h-[40vh] bg-slate-900 flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 opacity-40 bg-[url('https://images.unsplash.com/photo-1544591918-af9c1e4c752c?q=80&w=2000')] bg-cover bg-center"></div>
-          <div className="container relative z-10 px-4 text-center text-white">
-            <h1 className="text-4xl md:text-7xl font-serif font-bold tracking-tight">
-              Accompagnement <br className="md:hidden" /> dans le deuil
-            </h1>
-          </div>
-        </section>
+        <EditorialBanner
+          image="/bannieres/accompagnement-deuil.webp"
+          title="Accompagnement dans le deuil"
+          icon={Cross}
+          focus="62% 53%"
+        />
 
         <div className="container mx-auto px-4 mt-[-40px] relative z-20">
           <div className="max-w-4xl mx-auto space-y-12">

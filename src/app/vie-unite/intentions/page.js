@@ -4,6 +4,7 @@ import { supabase } from "@/lib/supabase"
 import { submitIntention } from "@/lib/intention-request.mjs"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
+import EditorialBanner from "@/components/EditorialBanner"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { Input } from "@/components/ui/input"
@@ -53,14 +54,15 @@ export default function IntentionsPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-slate-50 py-16">
-        <div className="container mx-auto px-4 max-w-5xl">
-          <div className="text-center mb-16">
-            <Heart className="h-12 w-12 text-red-400 mx-auto mb-4" />
-            <h1 className="text-5xl font-serif font-bold text-church-800">Mur des Intentions</h1>
-            <p className="text-slate-500 mt-4 text-lg">Confiez vos intentions de prière à la communauté.</p>
-          </div>
-
+      <main className="min-h-screen bg-slate-50">
+        <EditorialBanner
+          image="/bannieres/intentions.webp"
+          title="Mur des Intentions"
+          description="Confiez vos intentions de prière à la communauté."
+          icon={Heart}
+          focus="62% 54%"
+        />
+        <div className="container mx-auto max-w-5xl px-4 py-16">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             {/* Formulaire de soumission */}
             <div className="lg:col-span-1">
