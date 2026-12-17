@@ -5,6 +5,8 @@ export const dynamic = 'force-dynamic'
 
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
+import ChristmasSchedule from "@/components/ChristmasSchedule"
+import { CHRISTMAS_SCHEDULE_ID, parseChristmasSchedule } from "@/lib/christmas-schedule.mjs"
 import { Calendar, Tag, ChevronLeft } from "lucide-react"
 import Link from "next/link"
 
@@ -48,6 +50,7 @@ export default async function ArticleDetailPage({ params }) {
     ? paragraphs.findIndex(para => para.trim() === chantVideoUrl)
     : -1;
   const showCover = chantVideoIndex === -1 || post.image_url !== chantVideoThumbnail;
+  const schedule = id === CHRISTMAS_SCHEDULE_ID ? parseChristmasSchedule(paragraphs) : null;
 
   return (
     <>
@@ -84,7 +87,7 @@ export default async function ArticleDetailPage({ params }) {
 
           <div className="container mx-auto px-4 max-w-2xl">
             {/* TEXTE PRINCIPAL : PROPRE ET LISIBLE */}
-            <div className="space-y-8">
+            {schedule ? <ChristmasSchedule schedule={schedule} /> : <div className="space-y-8">
               {paragraphs.map((para, index) => index === chantVideoIndex ? (
                 <figure key={index} className="space-y-3">
                   <div className="aspect-video overflow-hidden rounded-2xl bg-slate-900">
@@ -112,7 +115,7 @@ export default async function ArticleDetailPage({ params }) {
                   {para}
                 </p>
               ))}
-            </div>
+            </div>}
 
             <div className="mt-20 py-10 border-t border-slate-100 italic text-slate-400 text-center font-serif">
               L'équipe de l'Unité Pastorale des Sarments Forestois

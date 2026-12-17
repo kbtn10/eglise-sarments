@@ -1,6 +1,10 @@
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
+import ChristmasScheduleLink from "@/components/ChristmasScheduleLink"
 import { Clock, Info, Calendar, Cross } from "lucide-react"
+
+// Refresh the seasonal shortcut without changing the regular schedule.
+export const revalidate = 3600
 
 export const metadata = {
   title: "Horaires des messes",
@@ -23,6 +27,7 @@ export default function MessesPage() {
         </section>
 
         <div className="container mx-auto px-4 -mt-10">
+          <ChristmasScheduleLink className="relative mb-8" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             
             {/* COLONNE GAUCHE : Messes Dominicales (Le plus important) */}
