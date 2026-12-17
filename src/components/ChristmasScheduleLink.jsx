@@ -1,7 +1,8 @@
 import { ArrowRight, CalendarDays } from "lucide-react"
 import Link from "next/link"
+import { CHRISTMAS_SCHEDULE_ID } from "@/lib/christmas-schedule.mjs"
 
-const scheduleHref = "/vie-unite/news/29c467ab-fbd5-4db4-bf05-4d043e2b51e8"
+const scheduleHref = `/vie-unite/news/${CHRISTMAS_SCHEDULE_ID}`
 const visibleUntil = Date.parse("2027-01-02T00:00:00+01:00")
 
 export default function ChristmasScheduleLink({ className }) {
