@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
+import EditorialBanner from "@/components/EditorialBanner"
 import { BookOpen, ExternalLink, Compass, HelpCircle, GraduationCap, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
@@ -14,16 +15,12 @@ export default function ApprofondirFoiPage() {
       <Navbar />
       <main className="min-h-screen bg-[#fafafa] pb-24">
         
-        {/* HERO SECTION */}
-        <section className="relative h-[45vh] bg-church-900 flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 opacity-40 bg-[url('https://images.unsplash.com/photo-1507434965515-61970f2bd7c6?q=80&w=2000')] bg-cover bg-center"></div>
-          <div className="container relative z-10 px-4 text-center text-white">
-            <Compass className="h-12 w-12 text-amber-200 mx-auto mb-6 animate-spin-slow" />
-            <h1 className="text-4xl md:text-7xl font-serif font-bold tracking-tight">
-              Approfondir la foi
-            </h1>
-          </div>
-        </section>
+        <EditorialBanner
+          image="/bannieres/approfondir-la-foi.webp"
+          title="Approfondir la foi"
+          icon={Compass}
+          focus="68% 80%"
+        />
 
         <div className="container mx-auto px-4 mt-[-30px] md:-mt-12 relative z-20">
           <div className="max-w-5xl mx-auto space-y-16">
