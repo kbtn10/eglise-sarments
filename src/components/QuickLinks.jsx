@@ -1,9 +1,9 @@
 import Link from "next/link"
-import { ArrowUpRight, BookOpen, Clock, Cross, Droplets, FileText, Heart, Mail, HandHeart } from "lucide-react"
+import { ArrowUpRight, BookOpen, Cross, Droplets, FileText, Heart, Mail, HandHeart, MessagesSquare } from "lucide-react"
 
 const shortcuts = [
-  [Clock, "Trouver une messe", "/vie-unite/messes"],
   [FileText, "Demander un certificat", "/divers/demande-certificat"],
+  [MessagesSquare, "Rencontrer un prêtre", "/vie-unite/equipe-pastorale#coordonnees"],
   [Droplets, "Préparer un baptême", "/sacrements/bapteme"],
   [Heart, "Préparer mon mariage", "/sacrements/mariage"],
   [BookOpen, "Inscrire mon enfant à la catéchèse", "/catechese/catechese-enfants"],

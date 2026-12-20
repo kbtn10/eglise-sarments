@@ -33,10 +33,9 @@ export default async function Home() {
         <Hero />
         <ChristmasScheduleLink className="container mx-auto px-4 pt-8" />
         <QuickLinks />
-        <Paroisses />
-        {/* On passe les données aux composants via des props */}
         <News data={withStaticNews(newsData)} />
         <Events data={eventsData || []} />
+        <Paroisses />
         <Contact />
       </main>
       <Footer />
