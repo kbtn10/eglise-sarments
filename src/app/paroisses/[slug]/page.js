@@ -1,6 +1,7 @@
 import Image from "next/image"
 import CelebrationTime from "@/components/CelebrationTime"
 import { PAROISSES_DATA } from "@/data/paroisses-data"
+import { parishDirections } from "@/lib/parish-directions.mjs"
 import { notFound } from "next/navigation"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
@@ -22,7 +23,7 @@ export default async function ParoissePage({ params }) {
   const { slug } = await params
   const data = PAROISSES_DATA[slug]
   if (!data) return notFound()
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${data.name}, ${data.address}`)}`
+  const mapsUrl = parishDirections(data.coordinates)
 
   return (
     <>
@@ -226,7 +227,7 @@ export default async function ParoissePage({ params }) {
                 </div>
 
                 {/* LIENS */}
-                <div className="space-y-3">
+                {data.presentation_links.length > 0 && <div className="space-y-3">
                   <p className="text-xs font-bold text-slate-400 uppercase tracking-widest px-4">Ressources</p>
                   {data.presentation_links.map((link, i) => (
                     <a
@@ -240,7 +241,7 @@ export default async function ParoissePage({ params }) {
                       <ChevronRight className="h-4 w-4 text-slate-300 group-hover:translate-x-1 transition-transform" />
                     </a>
                   ))}
-                </div>
+                </div>}
               </div>
             </div>
 

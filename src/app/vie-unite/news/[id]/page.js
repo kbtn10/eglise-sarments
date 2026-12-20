@@ -1,5 +1,6 @@
 import { supabase } from "@/lib/supabase"
 import { notFound } from "next/navigation"
+import { newsCover } from "@/lib/news-cover.mjs"
 
 export const dynamic = 'force-dynamic'
 
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title: post.title,
       description: post.excerpt || undefined,
-      images: post.image_url ? [post.image_url] : undefined,
+      images: [newsCover(post.image_url)],
     },
   }
 }
@@ -77,7 +78,7 @@ export default async function ArticleDetailPage({ params }) {
             <div className="container mx-auto px-4 mb-16 text-center">
               <div className="inline-block max-w-4xl w-full rounded-3xl overflow-hidden shadow-sm bg-slate-50">
                 <img
-                  src={post.image_url || "https://images.unsplash.com/photo-1544591918-af9c1e4c752c?q=80&w=1200"}
+                  src={newsCover(post.image_url)}
                   alt={post.title}
                   className="w-full h-auto object-cover max-h-[500px]"
                 />

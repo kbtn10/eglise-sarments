@@ -149,8 +149,7 @@ export const PAROISSES_DATA = {
       description: "Philippe de Coster est le responsable des locations. Disponible par téléphone de 14h à 17h, du lundi au jeudi."
     },
     presentation_links: [
-      { label: "Reportage BX1 (Patrimoine 2009)", url: "https://bx1.be" },
-      { label: "Plan d'accès détaillé", url: "https://google.com/maps" }
+      { label: "Reportage BX1 (Patrimoine 2009)", url: "https://bx1.be" }
     ],
     history: {
       title: "Vie de la paroisse",
@@ -228,9 +227,7 @@ export const PAROISSES_DATA = {
       linkUrl: "https://www.eglisesaintcuredars.be", // Lien à vérifier
       icon: "external"
     },
-    presentation_links: [
-      { label: "Plan d'accès détaillé", url: "https://google.com/maps" }
-    ],
+    presentation_links: [],
     history: {
       title: "Présentation de l'église",
       content: `L’église Saint-Curé d’Ars est un témoin précieux de l’histoire plus récente de Forest. Édifiée en 1960 dans le quartier en expansion de l’avenue de Haveskercke, elle fait partie d’un complexe paroissial original intégrant église, école et salle communautaire. Conçue comme une église à l’étage supérieur d’un bâtiment fonctionnel, elle a été bâtie pour répondre aux besoins spirituels d’un quartier en pleine croissance après la Seconde Guerre mondiale. Dédiée à saint Jean-Marie Vianney, le saint Curé d’Ars, patron des prêtres, elle incarne l’architecture religieuse sobre et moderne des années 1960. Aujourd’hui, elle participe activement à la vie culturelle et spirituelle de la commune au sein de l’Unité pastorale des Sarments Forestois, en accueillant notamment des célébrations, des activités catéchétiques et des événements communautaires. Chaque année, elle ouvre ses portes lors des Journées des Églises Ouvertes pour faire découvrir son architecture fonctionnelle et son ambiance recueillie.`,

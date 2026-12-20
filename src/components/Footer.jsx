@@ -1,7 +1,7 @@
 import React from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Mail, Phone, MapPin, Facebook, Heart, ChevronRight } from "lucide-react"
+import { Mail, Phone, MapPin, Heart, ChevronRight } from "lucide-react"
 
 const Footer = () => {
   const currentYear = new Date().getFullYear()
@@ -28,14 +28,6 @@ const Footer = () => {
               L'Unité Pastorale de Forest regroupe cinq clochers unis par la foi. 
               Une communauté vivante, accueillante et tournée vers les autres.
             </p>
-            <div className="flex gap-4 pt-2">
-              <a href="#" className="bg-white/5 p-3 rounded-full hover:bg-church-600 transition-colors text-white">
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a href="mailto:contact@sarments.be" className="bg-white/5 p-3 rounded-full hover:bg-church-600 transition-colors text-white">
-                <Mail className="h-5 w-5" />
-              </a>
-            </div>
           </div>
 
           {/* 2. Liens Rapides */}
@@ -45,9 +37,9 @@ const Footer = () => {
               <FooterLink href="/vie-unite/messes">Horaires des Messes</FooterLink>
               <FooterLink href="/vie-unite/news">Actualités</FooterLink>
               <FooterLink href="/vie-unite/events">Agenda</FooterLink>
-              <FooterLink href="/vie-unite/intentions">Mur des Intentions</FooterLink>
+              <FooterLink href="/vie-unite/intentions">Intentions de prière</FooterLink>
               <FooterLink href="/don" className="text-amber-400 font-bold">
-                <Heart className="h-4 w-4 inline mr-2 fill-amber-400" /> Soutenir l'Unité
+                <Heart className="h-4 w-4 inline mr-2 fill-amber-400" /> Faire un don
               </FooterLink>
             </ul>
           </div>
@@ -70,13 +62,17 @@ const Footer = () => {
             <div className="space-y-6 text-slate-400">
               <div className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-church-600 shrink-0 mt-1" />
-                <p className="text-sm">Avenue Victor Rousseau 157,<br />1190 Bruxelles</p>
+                <p className="text-sm">Avenue Victor Rousseau 157,<br />1190 Forest</p>
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="h-5 w-5 text-church-600 shrink-0" />
                 <a href="tel:023444117" className="text-sm hover:text-white transition-colors">02 344 41 17</a>
               </div>
-              <Link href="/#contact" className="inline-block pt-4">
+              <a href="mailto:secr.upsf@gmail.com" className="flex items-center gap-3 text-sm hover:text-white">
+                <Mail aria-hidden="true" className="h-5 w-5 shrink-0 text-church-100" />
+                <span className="break-all">secr.upsf@gmail.com</span>
+              </a>
+              <Link href="/#contact" className="inline-block">
                 <span className="text-xs font-bold uppercase tracking-widest text-white border-b-2 border-church-600 pb-1 hover:border-white transition-all">
                   Formulaire de contact
                 </span>
@@ -91,11 +87,7 @@ const Footer = () => {
           <p className="text-xs text-slate-500 font-medium">
             © {currentYear} Unité Pastorale des Sarments Forestois. Tous droits réservés.
           </p>
-          <div className="flex flex-wrap justify-center gap-x-5 gap-y-3 text-xs font-bold text-slate-400 uppercase tracking-tighter sm:gap-8">
-            <Link href="#" className="hover:text-white transition-colors">Mentions Légales</Link>
-            <Link href="#" className="hover:text-white transition-colors">Confidentialité</Link>
-            <Link href="/admin/login" className="text-slate-600 hover:text-church-600 italic">Espace Secrétariat</Link>
-          </div>
+          <Link href="/admin/login" className="text-xs font-bold uppercase text-slate-400 hover:text-white">Espace Secrétariat</Link>
         </div>
 
       </div>

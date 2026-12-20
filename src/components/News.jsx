@@ -1,6 +1,7 @@
 "use client"
 import React from 'react'
 import { displayDate } from "@/lib/display-date.mjs"
+import { newsCover } from "@/lib/news-cover.mjs"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Tag } from "lucide-react"
 import Link from 'next/link'
@@ -17,7 +18,6 @@ const News = ({ data }) => {
 
   const featuredPost = data.find(n => n.is_featured) || data[0];
   const secondaryPosts = data.filter(n => n.id !== featuredPost.id).slice(0, 2);
-  const placeholder = "https://images.unsplash.com/photo-1438032005730-c779502df39b?q=80&w=800";
 
   return (
     <section id="news" className="py-24 bg-white">
@@ -39,7 +39,7 @@ const News = ({ data }) => {
           <Link href={`/vie-unite/news/${featuredPost.id}`} className="lg:col-span-7 group">
             <div className="relative h-[450px] overflow-hidden rounded-[2.5rem] mb-6 shadow-lg bg-slate-100">
               <img 
-                src={(featuredPost.image_url && featuredPost.image_url !== "") ? featuredPost.image_url : placeholder} 
+                src={newsCover(featuredPost.image_url)}
                 alt={featuredPost.title}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
@@ -72,7 +72,7 @@ const News = ({ data }) => {
               <Link href={`/vie-unite/news/${post.id}`} key={post.id} className="flex gap-4 sm:gap-6 group">
                 <div className="size-24 sm:size-32 md:size-40 flex-shrink-0 overflow-hidden rounded-[2rem] shadow-md bg-slate-100">
                   <img 
-                    src={(post.image_url && post.image_url !== "") ? post.image_url : placeholder} 
+                    src={newsCover(post.image_url)}
                     alt={post.title}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
