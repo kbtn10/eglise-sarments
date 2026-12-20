@@ -1,5 +1,6 @@
 import { supabase } from "@/lib/supabase"
 import Navbar from "@/components/Navbar"
+import EditorialBanner from "@/components/EditorialBanner"
 
 export const dynamic = 'force-dynamic'
 
@@ -20,12 +21,14 @@ export default async function FuneraillesPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-white py-20">
-        <div className="container mx-auto px-4 max-w-3xl text-center">
-          <h1 className="text-4xl font-serif font-bold text-church-800 mb-12 italic tracking-tight">
-            Carnet de Deuil
-          </h1>
-          
+      <main className="min-h-screen bg-white">
+        <EditorialBanner
+          image="/bannieres/carnet-deuil.webp"
+          title="Carnet de Deuil"
+          icon={Cross}
+          focus="65% 55%"
+        />
+        <div className="container mx-auto max-w-3xl px-4 py-16 text-center">
           <div className="space-y-12">
             {funs?.map(f => (
               <div key={f.id} className="border-b border-slate-100 pb-12 last:border-0">

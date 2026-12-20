@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
+import { EditorialBannerBackdrop } from "@/components/EditorialBanner"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Church, ExternalLink, Handshake } from "lucide-react"
 
@@ -81,9 +82,8 @@ export default function EquipeRelaisLocalePage() {
     <>
       <Navbar />
       <main className="min-h-screen bg-[#fbfaf4] text-slate-900 overflow-hidden">
-        <section className="relative bg-[#40205f] text-white py-20 md:py-28">
-          <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_20%_20%,#b5c73a_0,transparent_34%),radial-gradient(circle_at_80%_70%,#8f5db7_0,transparent_32%)]" />
-          <div className="absolute -top-28 -right-20 h-72 w-72 rounded-full border-[45px] border-white/5" />
+        <section className="relative isolate overflow-hidden bg-church-900 py-20 text-white md:py-28">
+          <EditorialBannerBackdrop image="/bannieres/equipe-relais-locale.webp" focus="69% 50%" align="left" />
           <div className="container mx-auto px-4 relative z-10">
             <div className="max-w-4xl">
               <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-bold text-[#d9e47a] mb-7">

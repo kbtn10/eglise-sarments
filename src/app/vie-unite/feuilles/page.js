@@ -1,6 +1,7 @@
 import { supabase } from "@/lib/supabase";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import EditorialBanner from "@/components/EditorialBanner";
 import { Calendar, Download, FileText, Image as ImageIcon } from "lucide-react";
 
 export const dynamic = 'force-dynamic';
@@ -38,12 +39,13 @@ export default async function FeuillesPage() {
     <>
       <Navbar />
       <main className="min-h-screen bg-slate-50">
-        <section className="bg-church-900 py-20 text-center text-white">
-          <h1 className="text-5xl font-serif font-bold mb-4">Feuilles de semaine</h1>
-          <p className="text-church-100 text-lg max-w-2xl mx-auto px-4">
-            Retrouvez chaque semaine la feuille de notre Unité Pastorale, à consulter en ligne ou à télécharger.
-          </p>
-        </section>
+        <EditorialBanner
+          image="/bannieres/feuilles-de-semaine.webp"
+          title="Feuilles de semaine"
+          description="Retrouvez chaque semaine la feuille de notre Unité Pastorale, à consulter en ligne ou à télécharger."
+          icon={FileText}
+          focus="28% 44%"
+        />
 
         <div className="container mx-auto px-4 py-16">
 

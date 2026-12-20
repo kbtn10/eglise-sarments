@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar"
+import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
-import { MapPin, Mail, Phone, Clock, AlertTriangle, Users, Info, ChevronRight } from "lucide-react"
+import { DoorOpen, MapPin, Mail, Phone, Clock, AlertTriangle, Users, Info, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export const metadata = {
@@ -14,16 +15,13 @@ export default function LocationSallePage() {
       <Navbar />
       <main className="min-h-screen bg-[#fafafa] pb-24">
         
-        {/* HERO SECTION */}
-        <section className="relative h-[40vh] bg-church-900 flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 opacity-40 bg-[url('https://images.unsplash.com/photo-1517457373958-b7bdd458ad20?q=80&w=2000')] bg-cover bg-center"></div>
-          <div className="container relative z-10 px-4 text-center text-white">
-            <h1 className="text-4xl md:text-7xl font-serif font-bold tracking-tight">
-              Location de salle
-            </h1>
-            <p className="mt-4 text-xl opacity-90 font-medium">Paroisse Saint-Pie X</p>
-          </div>
-        </section>
+        <EditorialBanner
+          image="/bannieres/location-salle.webp"
+          title="Location de salle"
+          description="Paroisse Saint-Pie X"
+          icon={DoorOpen}
+          focus="56% 55%"
+        />
 
         <div className="container mx-auto px-4 mt-[-40px] relative z-20">
           <div className="max-w-5xl mx-auto space-y-12">

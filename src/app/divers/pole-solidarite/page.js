@@ -1,6 +1,7 @@
 import Link from "next/link"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
+import { EditorialBannerBackdrop } from "@/components/EditorialBanner"
 import { Button } from "@/components/ui/button"
 import {
   ArrowRight,
@@ -82,9 +83,8 @@ export default function PoleSolidaritePage() {
     <>
       <Navbar />
       <main className="min-h-screen overflow-hidden bg-[#fbfaf4] text-slate-900">
-        <section className="relative bg-[#40205f] py-20 text-white md:py-28">
-          <div className="absolute inset-0 opacity-25 bg-[radial-gradient(circle_at_15%_25%,#b5c73a_0,transparent_30%),radial-gradient(circle_at_85%_75%,#8f5db7_0,transparent_34%)]" />
-          <div className="absolute -right-20 -top-28 h-72 w-72 rounded-full border-[45px] border-white/5" />
+        <section className="relative isolate overflow-hidden bg-church-900 py-20 text-white md:py-28">
+          <EditorialBannerBackdrop image="/bannieres/pole-solidarite.webp" focus="70% 50%" align="left" />
           <div className="container relative z-10 mx-auto px-4">
             <div className="max-w-4xl">
               <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-bold text-[#d9e47a]">

@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
+import EditorialBanner from "@/components/EditorialBanner"
 import { MessageCircle, Phone, Mail, BookOpen, Sparkles, Heart, ChevronRight, UserCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
@@ -14,17 +15,13 @@ export default function CatechumenatAdultesPage() {
       <Navbar />
       <main className="min-h-screen bg-[#fafafa] pb-24">
         
-        {/* HERO SECTION - Ambiance de sérénité */}
-        <section className="relative h-[45vh] bg-church-800 flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1490730141103-6cac27aaab94?q=80&w=2000')] bg-cover bg-center"></div>
-          <div className="container relative z-10 px-4 text-center text-white">
-            <Sparkles className="h-12 w-12 text-amber-300 mx-auto mb-6 opacity-80" />
-            <h1 className="text-4xl md:text-7xl font-serif font-bold tracking-tight">
-              Devenir Chrétien
-            </h1>
-            <p className="mt-4 text-xl md:text-2xl font-medium opacity-90 italic">« Le catéchuménat des adultes »</p>
-          </div>
-        </section>
+        <EditorialBanner
+          image="/bannieres/devenir-chretien.webp"
+          title="Devenir Chrétien"
+          description="« Le catéchuménat des adultes »"
+          icon={Sparkles}
+          focus="67% 54%"
+        />
 
         <div className="container mx-auto px-4 mt-[-40px] relative z-20">
           <div className="max-w-5xl mx-auto space-y-16">

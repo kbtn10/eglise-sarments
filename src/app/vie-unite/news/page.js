@@ -1,10 +1,11 @@
 import { supabase } from "@/lib/supabase";
 import Navbar from "@/components/Navbar";
+import EditorialBanner from "@/components/EditorialBanner";
 
 export const dynamic = 'force-dynamic';
 
 import Footer from "@/components/Footer";
-import { ArrowRight, Calendar, Tag } from "lucide-react";
+import { Newspaper, ArrowRight, Calendar, Tag } from "lucide-react";
 import Link from "next/link";
 import { withStaticNews } from "@/data/static-news";
 
@@ -23,12 +24,13 @@ export default async function NewsPage() {
     <>
       <Navbar />
       <main className="min-h-screen bg-slate-50">
-        <section className="bg-church-900 py-20 text-center text-white">
-          <h1 className="text-5xl font-serif font-bold mb-4">Actualités</h1>
-          <p className="text-church-100 text-lg max-w-2xl mx-auto">
-            Retrouvez les dernières nouvelles et messages de notre Unité Pastorale.
-          </p>
-        </section>
+        <EditorialBanner
+          image="/bannieres/actualites.webp"
+          title="Actualités"
+          description="Retrouvez les dernières nouvelles et messages de notre Unité Pastorale."
+          icon={Newspaper}
+          focus="57% 51%"
+        />
 
         <div className="container mx-auto px-4 py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

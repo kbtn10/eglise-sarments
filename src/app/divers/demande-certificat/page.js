@@ -3,6 +3,7 @@ import { useRef, useState } from "react"
 import { supabase } from "@/lib/supabase"
 import { submitCertificate } from "@/lib/certificate-request.mjs"
 import Navbar from "@/components/Navbar"
+import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -51,12 +52,14 @@ export default function DemandeCertificatPage() {
     <>
       <Navbar />
       <main className="min-h-screen bg-slate-50 pb-20">
-        <section className="bg-church-900 py-20 text-center text-white">
-          <FileText className="h-12 w-12 mx-auto mb-4 text-blue-200" />
-          <h1 className="text-4xl md:text-5xl font-serif font-bold">Demande de certificat de baptême</h1>
-        </section>
+        <EditorialBanner
+          image="/bannieres/demande-certificat.webp"
+          title="Demande de certificat de baptême"
+          icon={FileText}
+          focus="66% 55%"
+        />
 
-        <div className="container mx-auto px-4 -mt-10">
+        <div className="container relative mx-auto -mt-10 px-4">
           <section className="max-w-3xl mx-auto mb-8 bg-blue-50 p-7 md:p-8 rounded-[2.5rem] border border-blue-100 shadow-lg">
             <div className="flex flex-col md:flex-row md:items-center gap-6">
               <div className="bg-white p-4 rounded-2xl text-church-700 shadow-sm w-fit">

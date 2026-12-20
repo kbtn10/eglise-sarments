@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar"
+import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
 import { Heart, Calendar, Users, Info, Phone, Mail, ChevronRight, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -14,18 +15,13 @@ export default function MariagePage() {
       <Navbar />
       <main className="min-h-screen bg-[#fafafa] pb-24 text-slate-900">
         
-        {/* HERO SECTION - Élégante et lumineuse */}
-        <section className="relative h-[50vh] bg-church-900 flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 opacity-40 bg-[url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2000')] bg-cover bg-center"></div>
-          <div className="absolute inset-0 bg-gradient-to-b from-church-900/20 to-[#fafafa]"></div>
-          <div className="container relative z-10 px-4 text-center text-white">
-            <Heart className="h-12 w-12 text-rose-300 mx-auto mb-6 opacity-90" />
-            <h1 className="text-5xl md:text-7xl font-serif font-bold tracking-tight">
-              Se marier à l'Église
-            </h1>
-            <p className="mt-4 text-xl md:text-2xl font-medium text-rose-100 opacity-90">« Un projet d'aimer pour toute la vie »</p>
-          </div>
-        </section>
+        <EditorialBanner
+          image="/bannieres/mariage.webp"
+          title="Se marier à l'Église"
+          description="« Un projet d'aimer pour toute la vie »"
+          icon={Heart}
+          focus="64% 57%"
+        />
 
         <div className="container mx-auto px-4 mt-[-60px] relative z-20">
           <div className="max-w-4xl mx-auto space-y-16">

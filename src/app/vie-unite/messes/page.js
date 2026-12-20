@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar"
+import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
 import ChristmasScheduleLink from "@/components/ChristmasScheduleLink"
 import { Clock, Info, Calendar, Cross } from "lucide-react"
@@ -16,17 +17,15 @@ export default function MessesPage() {
     <>
       <Navbar />
       <main className="min-h-screen bg-slate-50 pb-20">
-        {/* Header simple et solennel */}
-        <section className="bg-church-900 py-20 text-center text-white">
-          <h1 className="text-4xl md:text-6xl font-serif font-bold mb-4 px-4">
-            Horaires des célébrations
-          </h1>
-          <p className="text-church-100 text-lg max-w-2xl mx-auto px-6">
-            Retrouvez les temps de prière et d'ouverture de nos églises.
-          </p>
-        </section>
+        <EditorialBanner
+          image="/bannieres/horaires-messes.webp"
+          title="Horaires des célébrations"
+          description="Retrouvez les temps de prière et d'ouverture de nos églises."
+          icon={Clock}
+          focus="60% 53%"
+        />
 
-        <div className="container mx-auto px-4 -mt-10">
+        <div className="container relative mx-auto -mt-10 px-4">
           <ChristmasScheduleLink className="relative mb-8" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             
