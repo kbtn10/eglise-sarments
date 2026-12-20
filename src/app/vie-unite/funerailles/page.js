@@ -1,3 +1,4 @@
+import SectionNav from "@/components/SectionNav"
 import { supabase } from "@/lib/supabase"
 import Navbar from "@/components/Navbar"
 import EditorialBanner from "@/components/EditorialBanner"
@@ -22,6 +23,7 @@ export default async function FuneraillesPage() {
     <>
       <Navbar />
       <main className="min-h-screen bg-white">
+        <SectionNav section="bereavement" current="notices" />
         <EditorialBanner
           image="/bannieres/carnet-deuil.webp"
           title="Carnet de Deuil"

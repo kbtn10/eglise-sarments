@@ -1,3 +1,4 @@
+import SectionNav from "@/components/SectionNav"
 import { supabase } from "@/lib/supabase";
 import Navbar from "@/components/Navbar";
 import EditorialBanner from "@/components/EditorialBanner";
@@ -25,6 +26,7 @@ export default async function NewsPage() {
     <>
       <Navbar />
       <main className="min-h-screen bg-slate-50">
+        <SectionNav section="community" current="news" />
         <EditorialBanner
           image="/bannieres/actualites.webp"
           title="Actualités"

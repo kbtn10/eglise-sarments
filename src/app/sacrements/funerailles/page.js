@@ -1,3 +1,5 @@
+import { secretariat, phoneHref } from "@/data/contacts.mjs"
+import SectionNav from "@/components/SectionNav"
 import Navbar from "@/components/Navbar"
 import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
@@ -14,10 +16,11 @@ export default function FuneraillesInfoPage() {
     <>
       <Navbar />
       <main className="min-h-screen bg-[#fafafa] pb-24">
+        <SectionNav section="bereavement" current="organize" />
         
         <EditorialBanner
           image="/bannieres/accompagnement-deuil.webp"
-          title="Accompagnement dans le deuil"
+          title="Organiser des funérailles"
           icon={Cross}
           focus="62% 53%"
         />
@@ -82,8 +85,8 @@ export default function FuneraillesInfoPage() {
                     </div>
                     <h4 className="text-xl font-bold text-church-800 mb-2">Un doute ? Un besoin ?</h4>
                     <p className="text-slate-400 text-sm mb-6">Contactez notre secrétariat pour toute question urgente.</p>
-                    <a href="tel:023444117" className="font-serif font-bold text-2xl text-church-900 hover:text-church-600 transition-colors">
-                        02 / 344 41 17
+                    <a href={phoneHref(secretariat.phone)} className="font-serif font-bold text-2xl text-church-900 hover:text-church-600 transition-colors">
+                        {secretariat.phone}
                     </a>
                 </div>
 

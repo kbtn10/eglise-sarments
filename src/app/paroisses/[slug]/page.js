@@ -1,3 +1,4 @@
+import Link from "next/link"
 import Image from "next/image"
 import CelebrationTime from "@/components/CelebrationTime"
 import { PAROISSES_DATA } from "@/data/paroisses-data"
@@ -112,14 +113,12 @@ export default async function ParoissePage({ params }) {
       {data.panorama?.description || data.feature_card?.description}
     </p>
     
-    {/* <Button asChild className="bg-white text-church-800 hover:bg-church-50 rounded-full h-12 px-8 font-bold shadow-lg">
-      <a 
-        href={data.panorama?.email ? `mailto:${data.panorama.email}` : data.feature_card.linkUrl}
-        target="_blank"
-      >
-        {data.panorama ? `Contacter le Panorama` : data.feature_card.linkText}
-      </a>
-    </Button> */}
+    {data.feature_card?.linkUrl?.startsWith("/") && (
+      <Link href={data.feature_card.linkUrl}
+        className="relative inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-bold text-church-800 hover:bg-church-50">
+        {data.feature_card.linkText} <ChevronRight aria-hidden="true" size={18} />
+      </Link>
+    )}
   </section>
 )}
 

@@ -1,4 +1,5 @@
 "use client"
+import { secretariat, phoneHref } from "@/data/contacts.mjs"
 import { useRef, useState } from "react"
 import { supabase } from "@/lib/supabase"
 import { submitCertificate } from "@/lib/certificate-request.mjs"
@@ -74,11 +75,11 @@ export default function DemandeCertificatPage() {
                   Le formulaire ci-dessous permet de transmettre directement votre demande au secrétariat. Pour toute question, Nadine peut être contactée via les coordonnées générales de l’Unité pastorale.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 pt-1">
-                  <a href="tel:023444117" className="inline-flex items-center gap-2 text-church-800 font-bold hover:text-blue-700 transition-colors">
-                    <Phone className="h-4 w-4" /> 02 344 41 17
+                  <a href={phoneHref(secretariat.phone)} className="inline-flex items-center gap-2 text-church-800 font-bold hover:text-blue-700 transition-colors">
+                    <Phone className="h-4 w-4" /> {secretariat.phone}
                   </a>
-                  <a href="mailto:secr.upsf@gmail.com" className="inline-flex items-center gap-2 text-church-800 font-bold hover:text-blue-700 transition-colors break-all">
-                    <Mail className="h-4 w-4" /> secr.upsf@gmail.com
+                  <a href={"mailto:" + secretariat.email} className="inline-flex items-center gap-2 text-church-800 font-bold hover:text-blue-700 transition-colors break-all">
+                    <Mail className="h-4 w-4" /> {secretariat.email}
                   </a>
                 </div>
               </div>
@@ -169,8 +170,8 @@ export default function DemandeCertificatPage() {
                 <p className="font-semibold">{feedback.message}</p>
                 {!feedback.success && (
                   <p className="mt-3">
-                    <a href="mailto:secr.upsf@gmail.com" className="underline">secr.upsf@gmail.com</a>
-                    {" — "}<a href="tel:023444117" className="underline">02 344 41 17</a>
+                    <a href={"mailto:" + secretariat.email} className="underline">{secretariat.email}</a>
+                    {" — "}<a href={phoneHref(secretariat.phone)} className="underline">{secretariat.phone}</a>
                   </p>
                 )}
               </div>

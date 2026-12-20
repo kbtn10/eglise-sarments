@@ -1,3 +1,4 @@
+import { pastoralTeam, phoneHref } from "@/data/contacts.mjs"
 import Navbar from "@/components/Navbar"
 import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
@@ -95,18 +96,18 @@ export default function BaptemePage() {
                <div className="relative z-10 flex flex-col md:flex-row items-center gap-10">
                   <div className="flex-grow space-y-4 text-center md:text-left">
                     <div>
-                        <h4 className="text-2xl font-serif font-bold">Père Charles Claver</h4>
+                        <h4 className="text-2xl font-serif font-bold">{pastoralTeam.charles.name}</h4>
                         <p className="text-blue-300 font-bold uppercase text-xs tracking-widest mt-1">Prêtre responsable</p>
                     </div>
                     <p className="text-slate-300 leading-relaxed italic">
                         « Je prendrai rendez-vous pour accueillir votre demande et vous indiquer les modalités pratiques pour le lieu et la date. »
                     </p>
                     <div className="flex flex-wrap justify-center md:justify-start gap-4 pt-2">
-                        <a href="tel:0492208143" className="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-5 py-2 rounded-xl transition-all font-bold">
-                            <Phone className="h-4 w-4" /> 0492 / 20.81.43
+                        <a href={phoneHref(pastoralTeam.charles.phone)} className="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-5 py-2 rounded-xl transition-all font-bold">
+                            <Phone className="h-4 w-4" /> {pastoralTeam.charles.phone}
                         </a>
-                        <a href="mailto:claverndandu@yahoo.fr" className="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-5 py-2 rounded-xl transition-all font-bold">
-                            <Mail className="h-4 w-4" /> claverndandu@yahoo.fr
+                        <a href={"mailto:" + pastoralTeam.charles.email} className="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-5 py-2 rounded-xl transition-all font-bold">
+                            <Mail className="h-4 w-4" /> {pastoralTeam.charles.email}
                         </a>
                     </div>
                   </div>

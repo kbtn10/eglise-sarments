@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 
 export const metadata = {
   title: "Location de salle",
-  description: "Louer une salle paroissiale à Forest : capacité, tarifs, disponibilités et contacts.",
+  description: "Louer une salle paroissiale à Forest : activités autorisées, accès et réservations.",
 }
 
 export default function LocationSallePage() {
@@ -71,7 +71,7 @@ export default function LocationSallePage() {
                 <div className="sticky top-28 space-y-6">
                   
                   {/* CARTE CONTACT PHILIPPE */}
-                  <div className="bg-church-800 text-white p-10 rounded-[3rem] shadow-2xl relative overflow-hidden">
+                  <div className="bg-church-800 text-white p-5 sm:p-10 rounded-[3rem] shadow-2xl relative overflow-hidden">
                     <Users className="absolute -right-6 -top-6 h-32 w-32 opacity-10" />
                     <span className="text-amber-400 font-bold uppercase tracking-[0.2em] text-[10px] mb-4 block">Responsable des locations</span>
                     <h3 className="text-3xl font-serif font-bold mb-8">Philippe Decoster</h3>
@@ -79,18 +79,18 @@ export default function LocationSallePage() {
                     <div className="space-y-6">
                       <a href="mailto:sallestpiex@gmail.com" className="flex items-center gap-4 group p-4 bg-white/5 rounded-2xl hover:bg-white/10 transition-all border border-white/10">
                         <div className="bg-white/10 p-3 rounded-xl group-hover:scale-110 transition-transform"><Mail className="h-5 w-5" /></div>
-                        <div className="overflow-hidden">
+                        <div className="min-w-0">
                           <p className="text-[10px] uppercase font-bold opacity-50">Par Email</p>
-                          <p className="font-bold truncate text-sm">sallestpiex@gmail.com</p>
+                          <p className="font-bold break-all text-sm">sallestpiex@gmail.com</p>
                         </div>
                       </a>
 
                       <div className="p-4 bg-white/5 rounded-2xl border border-white/10">
-                        <div className="flex items-center gap-4 mb-4 group/link cursor-pointer">
+                        <div className="flex items-center gap-3 mb-4">
                           <div className="bg-white/10 p-3 rounded-xl"><Phone className="h-5 w-5" /></div>
                           <div>
                             <p className="text-[10px] uppercase font-bold opacity-50">Par Téléphone</p>
-                            <a href="tel:0494279262" className="font-bold text-lg hover:text-amber-400 transition-colors">0494 / 279 262</a>
+                            <a href="tel:0494279262" className="font-bold text-base sm:text-lg hover:text-amber-400 transition-colors">0494 / 279 262</a>
                           </div>
                         </div>
                         <div className="flex items-start gap-2 text-xs text-church-200 italic mt-2 bg-black/20 p-3 rounded-lg">
@@ -110,7 +110,11 @@ export default function LocationSallePage() {
                         <p className="text-slate-500 text-sm">Rue Roosendael, 123<br />1190 Forest</p>
                       </div>
                     </div>
-                    <Button variant="outline" className="w-full mt-6 rounded-xl border-slate-200">Voir sur Google Maps</Button>
+                    <Button asChild variant="outline" className="w-full mt-6 rounded-xl border-slate-200">
+                      <a href="https://www.google.com/maps/dir/?api=1&destination=Rue+Roosendael+123%2C+1190+Forest%2C+Belgique" target="_blank" rel="noopener noreferrer">
+                        Itinéraire vers la salle
+                      </a>
+                    </Button>
                   </div>
 
                 </div>

@@ -1,3 +1,4 @@
+import { secretariat, phoneHref, pastoralTeam, catecheseEmail } from "@/data/contacts.mjs"
 import Navbar from "@/components/Navbar"
 import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
@@ -125,16 +126,16 @@ export default function CatecheseEnfantsPage() {
                     <div className="bg-purple-50 p-4 rounded-2xl"><Mail className="text-purple-600" /></div>
                     <div className="text-left">
                       <p className="text-xs font-bold text-slate-500 uppercase">Équipe catéchèse</p>
-                      <a href="mailto:kt.upsf@gmail.com" className="block font-bold text-church-800 underline underline-offset-4">kt.upsf@gmail.com</a>
-                      <p className="mt-4 text-xs font-bold text-slate-500 uppercase">Virginie Dusenge</p>
-                      <a href="mailto:dusvirg@gmail.com" className="block font-bold text-church-800 underline underline-offset-4">dusvirg@gmail.com</a>
+                      <a href={"mailto:" + catecheseEmail} className="block font-bold text-church-800 underline underline-offset-4">{catecheseEmail}</a>
+                      <p className="mt-4 text-xs font-bold text-slate-500 uppercase">{pastoralTeam.virginie.name}</p>
+                      <a href={"mailto:" + pastoralTeam.virginie.email} className="block font-bold text-church-800 underline underline-offset-4">{pastoralTeam.virginie.email}</a>
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
                     <div className="bg-purple-50 p-4 rounded-2xl"><Phone className="text-purple-600" /></div>
                     <div className="text-left">
                       <p className="text-xs font-bold text-slate-400 uppercase">Téléphone</p>
-                      <a href="tel:023444117" className="font-bold text-church-800">02 / 344 41 17</a>
+                      <a href={phoneHref(secretariat.phone)} className="font-bold text-church-800">{secretariat.phone}</a>
                     </div>
                   </div>
                </div>

@@ -1,3 +1,4 @@
+import { secretariat, phoneHref, pastoralTeam } from "@/data/contacts.mjs"
 import Navbar from "@/components/Navbar"
 import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
@@ -82,21 +83,21 @@ export default function MariagePage() {
               <div className="bg-white p-8 md:p-12 rounded-[3rem] shadow-xl border border-slate-100 flex flex-col md:flex-row items-center gap-12">
                 <div className="flex-grow space-y-4 text-center md:text-left">
                     <div>
-                        <h3 className="text-2xl font-serif font-bold text-church-900">Père Charles Claver</h3>
+                        <h3 className="text-2xl font-serif font-bold text-church-900">{pastoralTeam.charles.name}</h3>
                         <p className="text-slate-400 font-bold uppercase text-xs tracking-widest">Prêtre de l'Unité</p>
                     </div>
                     <p className="text-slate-600 font-medium italic">
                         Responsable pour les paroisses Saint-Augustin, Saint-Denis, Ste Marie, Mère de Dieu et St-Pie X.
                     </p>
                     <div className="pt-4 flex flex-wrap justify-center md:justify-start gap-3">
-                        <a href="tel:0492208143" className="inline-flex items-center gap-2 bg-church-50 text-church-800 px-6 py-3 rounded-xl font-bold hover:bg-church-800 hover:text-white transition-all border border-church-100">
-                            <Phone className="h-5 w-5" /> 0492 / 20.81.43
+                        <a href={phoneHref(pastoralTeam.charles.phone)} className="inline-flex items-center gap-2 bg-church-50 text-church-800 px-6 py-3 rounded-xl font-bold hover:bg-church-800 hover:text-white transition-all border border-church-100">
+                            <Phone className="h-5 w-5" /> {pastoralTeam.charles.phone}
                         </a>
                         <a href="mailto:rupsf2026@outlook.com" className="inline-flex items-center gap-2 bg-church-50 text-church-800 px-6 py-3 rounded-xl font-bold hover:bg-church-800 hover:text-white transition-all border border-church-100">
                             <Mail className="h-5 w-5" /> rupsf2026@outlook.com
                         </a>
-                        <a href="mailto:secr.upsf@gmail.com" className="inline-flex items-center gap-2 bg-church-50 text-church-800 px-6 py-3 rounded-xl font-bold hover:bg-church-800 hover:text-white transition-all border border-church-100">
-                            <Mail className="h-5 w-5" /> Secrétariat : secr.upsf@gmail.com
+                        <a href={"mailto:" + secretariat.email} className="inline-flex items-center gap-2 bg-church-50 text-church-800 px-6 py-3 rounded-xl font-bold hover:bg-church-800 hover:text-white transition-all border border-church-100">
+                            <Mail className="h-5 w-5" /> Secrétariat : {secretariat.email}
                         </a>
                     </div>
                 </div>

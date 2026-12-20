@@ -1,3 +1,4 @@
+import { pastoralTeam } from "@/data/contacts.mjs"
 import Link from "next/link"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
@@ -70,7 +71,7 @@ const actions = [
 ]
 
 const team = [
-  "Père Anicet Placide",
+  pastoralTeam.anicet.name,
   "Nathalie Le Grelle",
   "Flora Zoda",
   "William Mulhern",

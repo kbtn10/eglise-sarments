@@ -1,9 +1,16 @@
-"use client"
+import { PAROISSES_DATA } from "@/data/paroisses-data"
+import { pastoralTeam } from "@/data/contacts.mjs"
 import Navbar from "@/components/Navbar"
 import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
 import { Sparkles, Clock, MapPin, Quote, Phone, Heart, ChevronRight, PlayCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
+
+const days = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"]
+const times = Object.values(PAROISSES_DATA).flatMap(parish =>
+  parish.celebrations.filter(item => item.prayer === "reconciliation")
+    .map(item => ({ ...item, church: parish.name }))
+).sort((a, b) => days.indexOf(a.day) - days.indexOf(b.day))
 
 export default function ReconciliationPage() {
   return (
@@ -90,26 +97,9 @@ export default function ReconciliationPage() {
               <div className="grid md:grid-cols-2 gap-8">
                 {/* Lieux fixes */}
                 <div className="space-y-4">
-                    <LocationCard
-                        church="Saint-Pie X"
-                        time="Tous les mardis"
-                        hours="17h00 — 18h00"
-                    />
-                    <LocationCard
-                        church="Saint-Augustin"
-                        time="Tous les mercredis"
-                        hours="17h00 — 19h00"
-                    />
-                    <LocationCard
-                        church="Saint-Denis"
-                        time="Tous les vendredis"
-                        hours="17h00 — 18h00"
-                    />
-                    <LocationCard
-                        church="Saint-Denis"
-                        time="Tous les samedis"
-                        hours="10h00 — 11h30"
-                    />
+                    {times.map(({ church, day, time }) => (
+                      <LocationCard key={church + day + time} church={church} time={day} hours={time} />
+                    ))}
                 </div>
 
                 {/* Contacts direct (Prêtres) */}
@@ -118,8 +108,8 @@ export default function ReconciliationPage() {
                         <Phone className="h-4 w-4" /> Prendre rendez-vous
                     </h4>
                     <div className="space-y-6">
-                        <PriestContact name="P. Anicet Placide" phone="0488 366 693" />
-                        <PriestContact name="P. Charles Claver" phone="0492 208 143" />
+                        <PriestContact name={pastoralTeam.anicet.name} phone={pastoralTeam.anicet.phone} />
+                        <PriestContact name={pastoralTeam.charles.name} phone={pastoralTeam.charles.phone} />
                     </div>
                     <p className="mt-8 text-xs text-slate-400 italic">
                         Des journées spéciales du Pardon sont organisées pendant le Carême et l'Avent.
@@ -151,7 +141,7 @@ function LocationCard({ church, time, hours }) {
 
 function PriestContact({ name, phone }) {
   return (
-    <div className="flex justify-between items-center group">
+    <div className="flex flex-wrap gap-2 justify-between items-center group">
       <span className="font-medium text-slate-700">{name}</span>
       <a href={`tel:${phone.replace(/\s/g, '')}`} className="bg-slate-50 px-4 py-2 rounded-xl text-church-800 font-bold text-sm hover:bg-church-800 hover:text-white transition-all">
         {phone}

@@ -43,7 +43,7 @@ export default function Navbar() {
 
 function DesktopMenu() {
   return (
-    <div className="hidden items-center space-x-2 lg:flex xl:space-x-5">
+    <div className="hidden items-center space-x-2 xl:flex 2xl:space-x-5">
       <Link href={home.href} className="text-sm font-bold text-slate-600 transition-colors hover:text-church-800">
         {home.label}
       </Link>
@@ -84,10 +84,10 @@ function MobileMenu() {
   const [open, setOpen] = useState(false)
   const closeMenu = () => setOpen(false)
 
-  // Le panneau est rendu hors de la barre : lg:hidden seul ne le ferme pas.
+  // Le panneau est rendu hors de la barre : xl:hidden seul ne le ferme pas.
   useEffect(() => {
     if (!open) return
-    const desktop = window.matchMedia("(min-width: 64rem)")
+    const desktop = window.matchMedia("(min-width: 80rem)")
     const closeOnDesktop = () => {
       if (desktop.matches) setOpen(false)
     }
@@ -99,7 +99,7 @@ function MobileMenu() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="Ouvrir le menu principal" className="size-12 rounded-2xl bg-slate-50 text-church-800 lg:hidden">
+        <Button variant="ghost" size="icon" aria-label="Ouvrir le menu principal" className="size-12 rounded-2xl bg-slate-50 text-church-800 xl:hidden">
           <Menu aria-hidden="true" className="size-7" />
         </Button>
       </SheetTrigger>

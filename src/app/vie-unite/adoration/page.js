@@ -1,3 +1,5 @@
+import { PAROISSES_DATA } from "@/data/paroisses-data"
+import Link from "next/link"
 import Navbar from "@/components/Navbar"
 import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
@@ -53,56 +55,23 @@ export default function AdorationPage() {
               </div>
 
               <div className="grid md:grid-cols-2 gap-8">
-                {/* Saint-Augustin */}
-                <div className="bg-amber-50/50 p-8 rounded-[2.5rem] border border-amber-100 shadow-sm">
-                  <div className="flex items-center gap-3 mb-6">
-                    <MapPin className="text-amber-600 h-6 w-6" />
-                    <h4 className="text-2xl font-serif font-bold text-church-900">Saint-Augustin</h4>
-                  </div>
-                  <ul className="space-y-6">
-                    <AdorationTime 
-                      day="Tous les Mercredis" 
-                      time="Après la messe de 18h" 
-                    />
-                    <AdorationTime
-                      day="Chaque 1er Vendredi du mois"
-                      time="De 16h à 18h"
-                    />
-                  </ul>
-                </div>
-
-                {/* Saint-Denis */}
-                <div className="bg-slate-50 p-8 rounded-[2.5rem] border border-slate-100 shadow-sm">
-                  <div className="flex items-center gap-3 mb-6">
-                    <MapPin className="text-church-600 h-6 w-6" />
-                    <h4 className="text-2xl font-serif font-bold text-church-900">Saint-Denis</h4>
-                  </div>
-                  <ul className="space-y-6">
-                    <AdorationTime 
-                      day="Tous les Vendredis" 
-                      time="Après la messe de 18h" 
-                    />
-                    <AdorationTime 
-                      day="Tous les Samedis" 
-                      time="À l’issue de la prière mariale"
-                      note="(Sauf juillet et août)"
-                    />
-                  </ul>
-                </div>
-
-                {/* Saint-Pie X */}
-                <div className="md:col-span-2 bg-slate-50 p-8 rounded-[2.5rem] border border-slate-100 shadow-sm">
-                  <div className="flex items-center gap-3 mb-6">
-                    <MapPin className="text-church-600 h-6 w-6" />
-                    <h4 className="text-2xl font-serif font-bold text-church-900">Saint-Pie X</h4>
-                  </div>
-                  <ul className="space-y-6">
-                    <AdorationTime 
-                      day="Tous les Mardis" 
-                      time="Après la messe de 18h" 
-                    />
-                  </ul>
-                </div>
+                {Object.entries(PAROISSES_DATA).map(([slug, parish]) => {
+                  const times = parish.celebrations.filter(item => item.prayer === "adoration")
+                  if (!times.length) return null
+                  return (
+                    <div key={slug} className="rounded-[2.5rem] border border-church-100 bg-church-50 p-5 sm:p-8 md:last:odd:col-span-2">
+                      <h4 className="mb-6 flex items-center gap-3 font-serif text-2xl font-bold text-church-900">
+                        <MapPin aria-hidden="true" className="size-6 shrink-0 text-church-600" />
+                        <Link className="hover:underline" href={`/paroisses/${slug}`}>{parish.name}</Link>
+                      </h4>
+                      <ul className="space-y-6">
+                        {times.map(({ day, time, info }) => (
+                          <AdorationTime key={day} day={day} time={time} note={info} />
+                        ))}
+                      </ul>
+                    </div>
+                  )
+                })}
               </div>
             </section>
 
@@ -143,10 +112,10 @@ export default function AdorationPage() {
 function AdorationTime({ day, time, note }) {
   return (
     <li className="group">
-      <div className="flex justify-between items-start gap-4">
+      <div className="flex flex-wrap justify-between items-start gap-4">
         <div>
           <p className="font-bold text-church-800 group-hover:text-amber-600 transition-colors">{day}</p>
-          {note && <p className="text-sm text-slate-400 italic mt-1">{note}</p>}
+          {note && <p className="text-sm text-slate-600 italic mt-1">{note}</p>}
         </div>
         <div className="bg-white px-3 py-1 rounded-lg shadow-sm border border-slate-100 flex items-center gap-2">
           <Clock className="h-3 w-3 text-amber-500" />
