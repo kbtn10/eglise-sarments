@@ -1,0 +1,21 @@
+.leaflet-container .parish-marker {
+  display: grid;
+  place-items: center;
+  background: var(--color-church-800);
+  color: white;
+  border: 3px solid white;
+  border-radius: 50%;
+  font: bold 16px var(--font-sans), sans-serif;
+  box-shadow: 0 2px 8px #06162655;
+}
+
+.leaflet-container .parish-marker[aria-pressed="true"] {
+  background: #ffda44;
+  color: var(--color-church-900);
+  border-color: var(--color-church-800);
+}
+
+.leaflet-container .parish-marker:focus-visible {
+  outline: 3px solid var(--color-church-900);
+  outline-offset: 3px;
+}

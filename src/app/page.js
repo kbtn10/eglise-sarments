@@ -6,6 +6,7 @@ export const dynamic = 'force-dynamic';
 import Hero from "@/components/Hero";
 import ChristmasScheduleLink from "@/components/ChristmasScheduleLink";
 import Paroisses from "@/components/Paroisses";
+import QuickLinks from "@/components/QuickLinks";
 import News from "@/components/News";
 import Events from "@/components/Events";
 import Contact from "@/components/Contact";
@@ -31,6 +32,7 @@ export default async function Home() {
       <main>
         <Hero />
         <ChristmasScheduleLink className="container mx-auto px-4 pt-8" />
+        <QuickLinks />
         <Paroisses />
         {/* On passe les données aux composants via des props */}
         <News data={withStaticNews(newsData)} />
