@@ -1,6 +1,7 @@
 export const PAROISSES_DATA = {
   "saint-augustin": {
   name: "Saint-Augustin",
+  coordinates: [50.816656, 4.336758],
   image: "/paroisses/saint-augustin.jpg",
   photo: {
     credit: "yellow book", focus: "50% 10%",
@@ -56,6 +57,7 @@ export const PAROISSES_DATA = {
 },
 "saint-denis": {
     name: "Saint-Denis",
+    coordinates: [50.811142, 4.317733],
     image: "/paroisses/saint-denis.jpg",
     photo: {
       credit: "Karmakolle", focus: "60% 48%",
@@ -109,6 +111,7 @@ export const PAROISSES_DATA = {
   },
   "saint-pie-x": {
     name: "Saint-Pie X",
+    coordinates: [50.808283, 4.332714],
     image: "/paroisses/saint-pie-x.jpg",
     photo: {
       credit: "Karmakolle", focus: "55% 52%",
@@ -162,6 +165,7 @@ export const PAROISSES_DATA = {
   },
   "sainte-marie-mere-de-dieu": {
     name: "Sainte-Marie Mère de Dieu",
+    coordinates: [50.820183, 4.329069],
     image: "/paroisses/sainte-marie-mere-de-dieu.jpg",
     photo: {
       credit: "Karmakolle", focus: "50% 18%",
@@ -200,6 +204,7 @@ export const PAROISSES_DATA = {
   },
   "saint-cure-d-ars": {
     name: "Saint-Curé d'Ars",
+    coordinates: [50.805936, 4.320669],
     image: "/paroisses/saint-cure-d-ars.jpg",
     photo: {
       credit: "Paroisse Saint-Curé d’Ars · vers 1960", focus: "50% 62%",

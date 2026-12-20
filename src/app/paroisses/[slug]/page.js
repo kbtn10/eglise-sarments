@@ -49,7 +49,7 @@ export default async function ParoissePage({ params }) {
               
               {/* HORAIRES & OUVERTURES */}
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                <section className="bg-church-50 p-5 sm:p-8 rounded-[2.5rem] border border-church-100 shadow-sm">
+                <section id="celebrations" className="scroll-mt-24 bg-church-50 p-5 sm:p-8 rounded-[2.5rem] border border-church-100 shadow-sm">
                   <h2 className="text-2xl font-serif font-bold text-church-800 mb-6 flex items-center gap-2">
                     <Clock className="text-church-600 h-5 w-5" /> Célébrations
                   </h2>
