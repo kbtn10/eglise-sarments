@@ -14,13 +14,14 @@ test("les cinq rubriques du menu conservent leurs liens et leur ordre", () => {
     Object.keys(PAROISSES_DATA).map(slug => "/paroisses/" + slug).sort())
   assert.deepEqual(labels(life), [
     "Actualités", "Feuilles de semaine", "Agenda", "Adoration", "Intentions de prière", "Carnet de Deuil", "Chorales",
+    "Notre équipe pastorale",
   ])
   assert.deepEqual(labels(formation), ["Approfondir la foi", "Catéchèse enfants", "Catéchuménat adultes"])
   assert.deepEqual(labels(sacraments), [
     "Baptême", "Confirmation", "Mariage", "Réconciliation", "Vivre la maladie", "Funérailles",
   ])
   assert.deepEqual(labels(divers), [
-    "Demande de certificat", "Équipe Pastorale", "Équipes relais locales", "Pôle Solidarité",
+    "Demande de certificat", "Équipes relais locales", "Pôle Solidarité",
     "Légion de Marie", "Combien ça coûte ?", "Location de salle",
   ])
 })
@@ -31,6 +32,7 @@ test("les destinations sont distinctes et correspondent à des pages du site", (
   assert.equal(byName["Carnet de Deuil"], "/vie-unite/funerailles")
   assert.equal(byName["Funérailles"], "/sacrements/funerailles")
   assert.equal(byName["Confirmation"], "/sacrements/confirmation-communion")
+  assert.equal(byName["Notre équipe pastorale"], "/vie-unite/equipe-pastorale")
   assert.deepEqual([home.href, donation.href, contact.href], ["/", "/don", "/#contact"])
   const destinations = [home, ...links, donation, contact].map(link => link.href)
   assert.equal(new Set(destinations).size, 31)

@@ -26,7 +26,7 @@ const STATIC_ROUTES = [
   { path: "/catechese/catechese-enfants", priority: 0.7, changeFrequency: "monthly" },
   { path: "/catechese/catechumenat-adultes", priority: 0.7, changeFrequency: "monthly" },
   { path: "/catechese/approfondir-la-foi", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/divers/equipe-pastorale", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/vie-unite/equipe-pastorale", priority: 0.7, changeFrequency: "monthly" },
   { path: "/divers/equipe-relais-locale", priority: 0.7, changeFrequency: "monthly" },
   { path: "/divers/pole-solidarite", priority: 0.7, changeFrequency: "monthly" },
   { path: "/divers/legion-de-marie", priority: 0.6, changeFrequency: "monthly" },
