@@ -31,6 +31,7 @@ export const navigation = [
       { label: "Intentions de prière", href: "/vie-unite/intentions", icon: Heart, color: "text-red-400" },
       { label: "Carnet de Deuil", href: "/vie-unite/funerailles", icon: Cross, color: "text-slate-400" },
       { label: "Chorales", href: "/vie-unite/chorales", icon: Mic2, color: "text-blue-500" },
+      { label: "Notre équipe pastorale", href: "/vie-unite/equipe-pastorale", icon: Users, color: "text-church-600" },
     ],
   },
   {
@@ -59,7 +60,6 @@ export const navigation = [
     icon: LayoutGrid,
     links: [
       { label: "Demande de certificat", href: "/divers/demande-certificat", icon: FileText, color: "text-church-600" },
-      { label: "Équipe Pastorale", href: "/divers/equipe-pastorale", icon: Users, color: "text-church-600" },
       { label: "Équipes relais locales", href: "/divers/equipe-relais-locale", icon: Handshake, color: "text-[#84931a]" },
       { label: "Pôle Solidarité", href: "/divers/pole-solidarite", icon: HeartHandshake, color: "text-rose-500" },
       { label: "Légion de Marie", href: "/divers/legion-de-marie", icon: Flower2, color: "text-blue-500" },
