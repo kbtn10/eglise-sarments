@@ -1,4 +1,5 @@
 "use client"
+import { displayDate } from "@/lib/display-date.mjs"
 import { useState, useEffect, useRef } from "react"
 import { supabase } from "@/lib/supabase"
 import { submitIntention } from "@/lib/intention-request.mjs"
@@ -92,7 +93,7 @@ export default function IntentionsPage() {
                     "{int.texte}"
                   </p>
                   <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">
-                    Par {int.prenom} • {new Date(int.created_at).toLocaleDateString()}
+                    Par {int.prenom} • {displayDate(int.created_at)}
                   </p>
                 </div>
               ))}

@@ -2,7 +2,18 @@ import Navbar from "@/components/Navbar"
 import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
 import ChristmasScheduleLink from "@/components/ChristmasScheduleLink"
-import { Clock, Info, Calendar, Cross } from "lucide-react"
+import { Clock, Calendar, Cross, DoorOpen } from "lucide-react"
+import Link from "next/link"
+import CelebrationTime from "@/components/CelebrationTime"
+import { PAROISSES_DATA } from "@/data/paroisses-data"
+
+const parishes = Object.entries(PAROISSES_DATA)
+const days = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"]
+const masses = parishes.flatMap(([slug, parish]) =>
+  parish.celebrations.filter(c => c.type).map(c => ({ ...c, slug, name: parish.name }))
+).sort((a, b) => days.indexOf(a.day) - days.indexOf(b.day) || a.time.localeCompare(b.time, "fr"))
+
+const card = "min-w-0 rounded-[2rem] border border-slate-100 bg-white p-5 shadow-sm sm:p-8"
 
 // Refresh the seasonal shortcut without changing the regular schedule.
 export const revalidate = 3600
@@ -27,81 +38,42 @@ export default function MessesPage() {
 
         <div className="container relative mx-auto -mt-10 px-4">
           <ChristmasScheduleLink className="relative mb-8" />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            
-            {/* COLONNE GAUCHE : Messes Dominicales (Le plus important) */}
-            <div className="lg:col-span-5">
-              <div className="bg-white p-8 rounded-[2.5rem] shadow-xl border border-slate-100 sticky top-28">
-                <div className="flex items-center gap-3 mb-8">
-                  <div className="bg-church-800 p-3 rounded-2xl text-white">
-                    <Calendar className="h-6 w-6" />
+          <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-2">
+            <MassList title="Messes dominicales" type="sunday" icon={Calendar} />
+            <MassList title="Messes en semaine" type="weekday" icon={Clock} />
+            <section className={card}>
+              <Heading icon={Cross}>Prière, adoration et pardon</Heading>
+              {parishes.map(([slug, parish]) => {
+                const times = parish.celebrations.filter(c => !c.type)
+                if (!times.length) return null
+                return (
+                  <div key={slug} className="mt-6">
+                    <h3 className="mb-2 font-bold text-church-800"><ChurchLink slug={slug} name={parish.name} /></h3>
+                    <ul className="divide-y divide-slate-100">
+                      {times.map(c => (
+                        <li key={c.day + c.time} className="py-2">
+                          <p className="font-semibold text-church-700">{c.day} · {c.time}</p>
+                          <p className="text-sm text-slate-600">{c.info}</p>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <h2 className="text-2xl font-serif font-bold text-church-800">Messes Dominicales</h2>
+                )
+              })}
+            </section>
+            <section className={card}>
+              <Heading icon={DoorOpen}>Ouverture des églises</Heading>
+              {parishes.map(([slug, parish]) => (
+                <div key={slug} className="mt-6">
+                  <h3 className="mb-2 font-bold text-church-800"><ChurchLink slug={slug} name={parish.name} /></h3>
+                  {parish.ouvertures.map(o => (
+                    <p key={o.day} className="py-1 text-slate-600">
+                      {o.day !== "Célébrations" && o.day + " · "}{o.time}
+                    </p>
+                  ))}
                 </div>
-
-                <div className="space-y-6">
-                  <MesseRow day="Samedi" time="18h00" church="Saint-Pie X" />
-                  <MesseRow day="Dimanche" time="10h00" church="Saint-Augustin" />
-                  <MesseRow day="Dimanche" time="11h00" church="Saint-Pie X" note="Sauf juillet et août" />
-                  <MesseRow day="Dimanche" time="11h30" church="Saint-Denis" />
-                </div>
-
-                <div className="mt-10 p-4 bg-amber-50 rounded-2xl border border-amber-100 flex gap-3 italic text-sm text-amber-900">
-                  <Info className="h-5 w-5 flex-shrink-0" />
-                  <p>La messe du dimanche à 11h à Saint-Pie X n’a pas lieu en juillet et août.</p>
-                </div>
-              </div>
-            </div>
-
-            {/* COLONNE DROITE : Semaine et Infos spéciales */}
-            <div className="lg:col-span-7 space-y-8">
-              
-              {/* Messes de semaine */}
-              <section className="bg-white p-8 md:p-12 rounded-[2.5rem] shadow-sm border border-slate-100">
-                <h2 className="text-3xl font-serif font-bold text-church-800 mb-8 flex items-center gap-3">
-                  <Clock className="text-church-600" /> Messes en semaine
-                </h2>
-                
-                <div className="grid gap-6">
-                  <SemaineCard day="Mardi" church="Saint-Pie X" time="18h00" />
-                  <SemaineCard day="Mercredi" church="Saint-Augustin" time="18h00" />
-                  <SemaineCard day="Vendredi" church="Saint-Denis" time="18h00" />
-                </div>
-
-                {/* Le bloc 17h - 19h (Flow spirituel) */}
-                <div className="mt-10 p-8 bg-church-50 rounded-[2rem] border border-church-100">
-                  <h3 className="text-xl font-bold text-church-800 mb-4">Temps de prière prolongé</h3>
-                  <p className="text-slate-600 leading-relaxed">
-                    Ces trois messes du soir (Mardi, Mercredi, Vendredi) sont précédées et suivies de :
-                  </p>
-                  <div className="mt-6 space-y-4">
-                    <div className="flex items-center gap-4">
-                      <span className="bg-white px-3 py-1 rounded-lg font-bold text-church-800 shadow-sm text-sm">17h00</span>
-                      <p className="text-slate-700 font-medium">Écoute et sacrement du Pardon</p>
-                    </div>
-                    <div className="flex items-center gap-4">
-                      <span className="bg-white px-3 py-1 rounded-lg font-bold text-church-800 shadow-sm text-sm">18h30</span>
-                      <p className="text-slate-700 font-medium">Adoration eucharistique jusqu'à 19h</p>
-                    </div>
-                  </div>
-                </div>
-              </section>
-
-              {/* Dévotions et ouvertures spéciales */}
-              <section className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white p-8 rounded-[2rem] border border-slate-100">
-                  <h4 className="font-bold text-church-800 mb-2">Chaque Samedi</h4>
-                  <p className="text-sm text-slate-500">9h — 10h à Saint-Denis</p>
-                  <p className="mt-2 font-medium">Prière mariale et Adoration</p>
-                </div>
-                <div className="bg-white p-8 rounded-[2rem] border border-slate-100">
-                  <h4 className="font-bold text-church-800 mb-2">Chaque 1er Vendredi</h4>
-                  <p className="text-sm text-slate-500">16h — 18h à Saint-Augustin</p>
-                  <p className="mt-2 font-medium">Adoration eucharistique</p>
-                </div>
-              </section>
-
-            </div>
+              ))}
+            </section>
           </div>
         </div>
       </main>
@@ -110,31 +82,36 @@ export default function MessesPage() {
   )
 }
 
-// Petits composants internes
-function MesseRow({ day, time, church, note }) {
+function Heading({ icon: Icon, children }) {
   return (
-    <div className="flex justify-between items-center py-4 border-b border-slate-50 last:border-0 group">
-      <div>
-        <p className="font-bold text-church-800">{day}</p>
-        <p className="text-sm text-slate-400 group-hover:text-church-600 transition-colors">{church}</p>
-        {note && <p className="text-xs font-bold text-amber-700 mt-1">{note}</p>}
-      </div>
-      <span className="text-xl font-serif font-black text-church-800">{time}</span>
-    </div>
+    <h2 className="flex items-center gap-3 font-serif text-2xl font-bold text-church-800">
+      <Icon aria-hidden="true" className="size-6 shrink-0" /> {children}
+    </h2>
   )
 }
 
-function SemaineCard({ day, church, time, note }) {
+function ChurchLink({ slug, name }) {
+  return <Link href={"/paroisses/" + slug} className="underline decoration-church-100 underline-offset-4 hover:decoration-current">{name}</Link>
+}
+
+function MassList({ title, type, icon }) {
   return (
-    <div className="flex items-center justify-between p-6 bg-slate-50 rounded-2xl border border-transparent hover:border-church-200 transition-all">
-      <div className="flex items-center gap-4">
-        <div className="w-1.5 h-10 bg-church-600 rounded-full"></div>
-        <div>
-          <p className="text-lg font-bold text-church-800">{day}</p>
-          <p className="text-sm text-slate-500">{church} {note && <span className="text-church-600 italic"> — {note}</span>}</p>
-        </div>
-      </div>
-      <span className="text-2xl font-serif font-bold text-church-800">{time}</span>
-    </div>
+    <section className={card}>
+      <Heading icon={icon}>{title}</Heading>
+      <ul className="mt-4 divide-y divide-slate-100">
+        {masses.filter(m => m.type === type).map(m => (
+          <li key={m.day + m.slug} className="flex flex-wrap items-center justify-between gap-2 py-4">
+            <div className="min-w-0 flex-1 basis-40">
+              <p className="text-sm font-semibold text-church-600">{m.day}</p>
+              <p className="font-bold text-church-800"><ChurchLink slug={m.slug} name={m.name} /></p>
+              {m.info !== "Messe dominicale" && <p className="mt-1 text-sm text-amber-900">{m.info}</p>}
+            </div>
+            <div className="font-serif text-xl font-bold text-church-800">
+              <CelebrationTime celebration={m} />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }

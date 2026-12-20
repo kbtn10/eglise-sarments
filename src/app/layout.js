@@ -1,7 +1,6 @@
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner"
-import AccessibilityToggle from "@/components/AccessibilityToggle"
 
 // 1. On définit les polices ICI (en dehors du composant)
 const inter = Inter({
@@ -42,8 +41,6 @@ export default function RootLayout({ children }) {
         {/* Le Toaster pour les notifications Sonner */}
         <Toaster position="top-center" richColors />
 
-        {/* Bouton Flottant Accessibilité */}
-        <AccessibilityToggle />
       </body>
     </html>
   );

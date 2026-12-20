@@ -1,39 +1,37 @@
 "use client"
 import { useState, useEffect } from "react"
 
-// Isolé du layout racine pour que celui-ci reste un Server Component
-// (condition nécessaire à l'export des metadata).
 export default function AccessibilityToggle() {
-  const [isLargeText, setIsLargeText] = useState(false)
+  const [large, setLarge] = useState(false)
 
-  // On vérifie si l'utilisateur avait déjà activé le mode au chargement
   useEffect(() => {
-    const saved = localStorage.getItem("large-text") === "true"
-    setIsLargeText(saved)
+    let enabled = document.documentElement.classList.contains("large-text")
+    try {
+      enabled = localStorage.getItem("large-text") === "true"
+    } catch { /* La préférence reste utilisable sans stockage local. */ }
+    document.documentElement.classList.toggle("large-text", enabled)
+    setLarge(enabled)
   }, [])
 
-  // La taille vit sur <body>, que le layout ne peut plus piloter par state
-  useEffect(() => {
-    document.body.classList.toggle("text-xl", isLargeText)
-    document.body.classList.toggle("text-base", !isLargeText)
-  }, [isLargeText])
-
-  const toggleLargeText = () => {
-    const newValue = !isLargeText
-    setIsLargeText(newValue)
-    localStorage.setItem("large-text", newValue)
+  function toggle() {
+    const enabled = document.documentElement.classList.toggle("large-text")
+    setLarge(enabled)
+    try {
+      localStorage.setItem("large-text", String(enabled))
+    } catch { /* Le réglage reste actif sur la page courante. */ }
   }
 
   return (
     <button
-      onClick={toggleLargeText}
-      className="fixed bottom-4 left-4 z-40 bg-white border-2 border-church-800 text-church-800 w-12 h-12 sm:bottom-8 sm:left-8 sm:size-14 rounded-full shadow-2xl hover:scale-110 transition-transform font-bold flex items-center justify-center gap-1 group print:hidden"
-      title={isLargeText ? "Rétablir la taille du texte" : "Agrandir le texte"}
+      type="button"
+      onClick={toggle}
+      className="inline-flex min-h-11 min-w-11 shrink-0 items-baseline justify-center gap-0.5 self-center rounded-full border border-church-100 bg-white px-2 py-2 font-bold text-church-800 hover:border-church-600 aria-pressed:bg-church-800 aria-pressed:text-white print:hidden"
+      title={large ? "Rétablir la taille du texte" : "Agrandir le texte"}
       aria-label="Agrandir le texte"
-      aria-pressed={isLargeText}
+      aria-pressed={large}
     >
-      <span className="text-sm group-hover:scale-90 transition-transform">A</span>
-      <span className="text-xl font-black">A</span>
+      <span className="text-sm">A</span>
+      <span className="text-xl">A</span>
     </button>
   )
 }

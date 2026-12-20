@@ -1,7 +1,12 @@
 export const PAROISSES_DATA = {
   "saint-augustin": {
   name: "Saint-Augustin",
-  image: "https://www.sarmentsforestois.be/wp-content/uploads/2013/12/sa3-e1407097405864-1024x500.jpg", // Utilise ton image ici
+  image: "/paroisses/saint-augustin.jpg",
+  photo: {
+    credit: "yellow book", focus: "50% 10%",
+    source: "https://commons.wikimedia.org/wiki/File:Saintt_Augustine%27s_Church.jpg",
+    licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/",
+  },
   address: "Place de l'Altitude Cent – 1190 Forest",
   transports: [
     { type: "T", line: "18", stop: "Altitude Cent" },
@@ -10,9 +15,11 @@ export const PAROISSES_DATA = {
     { type: "B", line: "54", stop: "Tournoi" }
   ],
   celebrations: [
-    { day: "Dimanche", time: "10h00", info: "Messe dominicale" },
-    { day: "Mercredi", time: "18h00", info: "Écoute et pardon, messe et adoration" },
-    { day: "1er Vendredi", time: "16h-18h", info: "Adoration eucharistique" }
+    { type: "sunday", day: "Dimanche", time: "10h00", info: "Messe dominicale" },
+    { day: "Mercredi", time: "17h — 19h", info: "Écoute et pardon" },
+    { type: "weekday", day: "Mercredi", time: "18h00", info: "Messe suivie de l’adoration" },
+    { day: "Mercredi", time: "18h30 — 19h", info: "Adoration eucharistique" },
+    { day: "1er vendredi du mois", time: "16h — 18h", info: "Adoration eucharistique" }
   ],
   ouvertures: [
     { day: "Mercredi", time: "12h — 19h" },
@@ -49,7 +56,12 @@ export const PAROISSES_DATA = {
 },
 "saint-denis": {
     name: "Saint-Denis",
-    image: "https://www.sarmentsforestois.be/wp-content/uploads/2013/12/sd1.jpg", // Placeholder église classique
+    image: "/paroisses/saint-denis.jpg",
+    photo: {
+      credit: "Karmakolle", focus: "60% 48%",
+      source: "https://commons.wikimedia.org/wiki/File:Bruzzel40.jpg",
+      licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
     address: "Chaussée de Bruxelles, 26 – 1190 Forest",
     transports: [
       { type: "T", line: "82", stop: "Saint-Denis" },
@@ -58,11 +70,12 @@ export const PAROISSES_DATA = {
       { type: "B", line: "74", stop: "Saint-Denis" }
     ],
     celebrations: [
-      { day: "Dimanche", time: "11h30", info: "Messe dominicale" },
+      { type: "sunday", day: "Dimanche", time: "11h30", info: "Messe dominicale" },
       { day: "Vendredi", time: "16h00", info: "Chapelet avec la Légion de Marie, suivi de la prière de Montligeon (âmes du purgatoire)" },
       { day: "Vendredi", time: "17h — 18h", info: "Écoute et pardon" },
-      { day: "Vendredi", time: "18h00", info: "Messe suivie de l'adoration" },
-      { day: "Samedi", time: "09h-10h", info: "Prière mariale et Adoration" },
+      { type: "weekday", day: "Vendredi", time: "18h00", info: "Messe suivie de l'adoration" },
+      { day: "Vendredi", time: "18h30 — 19h", info: "Adoration eucharistique" },
+      { day: "Samedi", time: "09h — 10h", info: "Prière mariale · Adoration sauf en juillet et août" },
       { day: "Samedi", time: "10h — 11h30", info: "Écoute et pardon" }
     ],
     ouvertures: [
@@ -96,7 +109,12 @@ export const PAROISSES_DATA = {
   },
   "saint-pie-x": {
     name: "Saint-Pie X",
-    image: "https://www.sarmentsforestois.be/wp-content/uploads/2013/12/spx1.jpg", 
+    image: "/paroisses/saint-pie-x.jpg",
+    photo: {
+      credit: "Karmakolle", focus: "55% 52%",
+      source: "https://commons.wikimedia.org/wiki/File:Brumonu_42.jpg",
+      licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
     address: "Rue Roosendael, 121 – 1190 Forest",
     transports: [
       { type: "T", line: "18", stop: "Roosendael" },
@@ -105,9 +123,10 @@ export const PAROISSES_DATA = {
     ],
     celebrations: [
       { day: "Mardi", time: "17h — 18h", info: "Écoute et pardon" },
-      { day: "Mardi", time: "18h00", info: "Messe suivie de l'adoration" },
-      { day: "Samedi", time: "18h00", info: "Messe dominicale anticipée" },
-      { day: "Dimanche", time: "11h00", info: "Messe dominicale — sauf juillet et août" }
+      { type: "weekday", day: "Mardi", time: "18h00", info: "Messe suivie de l'adoration" },
+      { day: "Mardi", time: "18h30 — 19h", info: "Adoration eucharistique" },
+      { type: "sunday", day: "Samedi", time: "17h00", outsideWinter: "18h00", info: "Messe dominicale anticipée" },
+      { type: "sunday", day: "Dimanche", time: "11h00", info: "Messe dominicale — sauf juillet et août" }
     ],
     ouvertures: [
       { day: "Célébrations", time: "Ouverte uniquement durant les offices" }
@@ -143,15 +162,20 @@ export const PAROISSES_DATA = {
   },
   "sainte-marie-mere-de-dieu": {
     name: "Sainte-Marie Mère de Dieu",
-    image: "https://www.sarmentsforestois.be/wp-content/uploads/2014/08/smmdd1-e1407406789303.jpg", 
+    image: "/paroisses/sainte-marie-mere-de-dieu.jpg",
+    photo: {
+      credit: "Karmakolle", focus: "50% 18%",
+      source: "https://commons.wikimedia.org/wiki/File:Kerk_Sinte_Maria_Moeder_Gods%2C_Meloenstraat.jpg",
+      licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
     address: "Rue du Melon, 37 – 1190 Forest",
     transports: [
       { type: "T", line: "82", stop: "Union" },
       { type: "B", line: "48", stop: "Lainé" }
     ],
     celebrations: [
-      { day: "Dimanche", time: "11h15", info: "Messe en anglais (English Mass)" },
-      { day: "Mercredi", time: "19h30", info: "Messe en anglais (English Mass)" }
+      { type: "sunday", day: "Dimanche", time: "11h15", info: "Messe en anglais (English Mass)" },
+      { type: "weekday", day: "Mercredi", time: "19h30", info: "Messe en anglais (English Mass)" }
     ],
     ouvertures: [
       { day: "Célébrations", time: "Ouverte uniquement durant les offices" }
@@ -176,14 +200,18 @@ export const PAROISSES_DATA = {
   },
   "saint-cure-d-ars": {
     name: "Saint-Curé d'Ars",
-    image: "https://www.sarmentsforestois.be/wp-content/uploads/2013/12/sca-e1407514331936.jpg", 
+    image: "/paroisses/saint-cure-d-ars.jpg",
+    photo: {
+      credit: "Paroisse Saint-Curé d’Ars · vers 1960", focus: "50% 62%",
+      source: "https://sites.google.com/site/paroissesaintcuredarsforest/acces",
+    },
     address: "Avenue de Haveskercke, 25 – 1190 Forest",
     transports: [
       { type: "T", line: "82", stop: "Max Waller" },
       { type: "B", line: "50", stop: "Max Waller" }
     ],
     celebrations: [
-      { day: "Dimanche", time: "10h30", info: "Messe dominicale" }
+      { type: "sunday", day: "Dimanche", time: "10h30", info: "Messe dominicale" }
     ],
     ouvertures: [
       { day: "Célébrations", time: "Ouverte uniquement durant les offices" }

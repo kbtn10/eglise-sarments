@@ -91,7 +91,7 @@ const Footer = () => {
           <p className="text-xs text-slate-500 font-medium">
             © {currentYear} Unité Pastorale des Sarments Forestois. Tous droits réservés.
           </p>
-          <div className="flex gap-8 text-xs font-bold text-slate-400 uppercase tracking-tighter">
+          <div className="flex flex-wrap justify-center gap-x-5 gap-y-3 text-xs font-bold text-slate-400 uppercase tracking-tighter sm:gap-8">
             <Link href="#" className="hover:text-white transition-colors">Mentions Légales</Link>
             <Link href="#" className="hover:text-white transition-colors">Confidentialité</Link>
             <Link href="/admin/login" className="text-slate-600 hover:text-church-600 italic">Espace Secrétariat</Link>

@@ -1,3 +1,5 @@
+import Image from "next/image"
+import CelebrationTime from "@/components/CelebrationTime"
 import { PAROISSES_DATA } from "@/data/paroisses-data"
 import { notFound } from "next/navigation"
 import Navbar from "@/components/Navbar"
@@ -26,15 +28,18 @@ export default async function ParoissePage({ params }) {
     <>
       <Navbar />
       <main className="min-h-screen bg-white">
-        {/* HERO */}
-        <div className="relative h-[40vh] bg-church-900">
-          <img src={data.image} alt={data.name} className="w-full h-full object-cover opacity-60" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <h1 className="text-5xl md:text-7xl font-serif font-bold text-white text-center drop-shadow-lg">
-              {data.name}
-            </h1>
-          </div>
-        </div>
+        <header className="relative isolate flex min-h-72 items-center justify-center bg-church-900 px-4 py-20 md:min-h-96">
+          <Image src={data.image} alt="" fill priority sizes="100vw"
+            className="-z-20 object-cover" style={{ objectPosition: data.photo.focus }} />
+          <div className="absolute inset-0 -z-10 bg-linear-to-t from-church-900/80 via-church-900/50 to-church-900/15" />
+          <h1 className="text-center font-serif text-4xl font-bold text-balance text-white drop-shadow-lg md:text-6xl">
+            {data.name}
+          </h1>
+          <p className="absolute right-4 bottom-3 left-4 text-right text-xs text-white">
+            Photo : <a className="underline underline-offset-2" href={data.photo.source}>{data.photo.credit}</a>
+            {data.photo.licence && <> · <a className="underline underline-offset-2" href={data.photo.licenceUrl}>{data.photo.licence}</a></>}
+          </p>
+        </header>
 
         <div className="container mx-auto px-4 py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -43,31 +48,31 @@ export default async function ParoissePage({ params }) {
             <div className="lg:col-span-8 space-y-12">
               
               {/* HORAIRES & OUVERTURES */}
-              <div className="grid md:grid-cols-2 gap-8">
-                <section className="bg-church-50 p-8 rounded-[2.5rem] border border-church-100 shadow-sm">
+              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                <section className="bg-church-50 p-5 sm:p-8 rounded-[2.5rem] border border-church-100 shadow-sm">
                   <h2 className="text-2xl font-serif font-bold text-church-800 mb-6 flex items-center gap-2">
                     <Clock className="text-church-600 h-5 w-5" /> Célébrations
                   </h2>
                   <div className="space-y-4">
                     {data.celebrations.map((c, i) => (
-                      <div key={i} className="flex justify-between items-start border-b border-church-200/30 pb-3 last:border-0">
+                      <div key={i} className="flex flex-wrap justify-between gap-2 items-start border-b border-church-200/30 pb-3 last:border-0">
                         <div>
                           <p className="font-bold text-church-900">{c.day}</p>
-                          <p className="text-xs text-slate-500 uppercase font-bold tracking-wider">{c.info}</p>
+                          <p className="text-sm text-slate-600">{c.info}</p>
                         </div>
-                        <span className="font-serif font-bold text-church-700">{c.time}</span>
+                        <span className="font-serif font-bold text-church-700"><CelebrationTime celebration={c} /></span>
                       </div>
                     ))}
                   </div>
                 </section>
 
-                <section className="bg-slate-50 p-8 rounded-[2.5rem] border border-slate-100">
+                <section className="bg-slate-50 p-5 sm:p-8 rounded-[2.5rem] border border-slate-100">
                   <h2 className="text-2xl font-serif font-bold text-slate-800 mb-6 flex items-center gap-2">
                     <Info className="text-slate-400 h-5 w-5" /> Ouvertures
                   </h2>
                   <div className="space-y-4">
                     {data.ouvertures.map((o, i) => (
-                      <div key={i} className="flex justify-between items-center border-b border-slate-200 pb-3 last:border-0">
+                      <div key={i} className="flex flex-wrap justify-between gap-2 items-center border-b border-slate-200 pb-3 last:border-0">
                         <p className="font-medium text-slate-700">{o.day}</p>
                         <span className="font-bold text-slate-600">{o.time}</span>
                       </div>
@@ -190,7 +195,7 @@ export default async function ParoissePage({ params }) {
               <div className="sticky top-28 space-y-6">
                 
                 {/* ACCÈS */}
-                <div className="bg-slate-50 p-8 rounded-[2.5rem] border border-slate-100">
+                <div className="bg-slate-50 p-5 sm:p-8 rounded-[2.5rem] border border-slate-100">
                   <h3 className="text-xl font-bold text-church-800 mb-6">Localisation</h3>
                   <p className="text-slate-600 mb-6 font-medium">{data.address}</p>
                   

@@ -4,6 +4,7 @@ import { supabaseBrowser as supabase } from "@/lib/supabase-browser"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
 import { Lock } from "lucide-react"
+import AccessibilityToggle from "@/components/AccessibilityToggle"
 
 export default function LoginPage() {
   const [email, setEmail] = useState("")
@@ -32,6 +33,7 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC] p-4">
       <div className="w-full max-w-md bg-white p-8 rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.05)] border border-[#E2E8F0] animate-in fade-in duration-300">
+        <div className="flex justify-end"><AccessibilityToggle /></div>
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#3B82F6] text-white mb-4">
             <Lock className="h-5 w-5" />
