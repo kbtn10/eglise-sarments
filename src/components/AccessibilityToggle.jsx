@@ -27,8 +27,10 @@ export default function AccessibilityToggle() {
   return (
     <button
       onClick={toggleLargeText}
-      className="fixed bottom-8 left-8 z-[100] bg-white border-2 border-church-800 text-church-800 w-14 h-14 rounded-full shadow-2xl hover:scale-110 transition-transform font-bold flex items-center justify-center gap-1 group"
-      title="Agrandir le texte"
+      className="fixed bottom-4 left-4 z-40 bg-white border-2 border-church-800 text-church-800 w-12 h-12 sm:bottom-8 sm:left-8 sm:size-14 rounded-full shadow-2xl hover:scale-110 transition-transform font-bold flex items-center justify-center gap-1 group"
+      title={isLargeText ? "Rétablir la taille du texte" : "Agrandir le texte"}
+      aria-label="Agrandir le texte"
+      aria-pressed={isLargeText}
     >
       <span className="text-sm group-hover:scale-90 transition-transform">A</span>
       <span className="text-xl font-black">A</span>

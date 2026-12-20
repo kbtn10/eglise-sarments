@@ -22,16 +22,14 @@ const News = ({ data }) => {
     <section id="news" className="py-24 bg-white">
       <div className="container mx-auto px-4">
         
-        <div className="flex justify-between items-end mb-12">
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="text-4xl font-serif font-bold text-church-800">Actualités</h2>
             <div className="h-1 w-20 bg-church-600 mt-4 rounded-full"></div>
           </div>
-          <Link href="/vie-unite/news">
-            <Button variant="outline" className="rounded-full border-church-200 text-church-800 hover:bg-church-50">
-              Toutes les actus
-            </Button>
-          </Link>
+          <Button asChild variant="outline" className="rounded-full border-church-200 text-church-800 hover:bg-church-50">
+            <Link href="/vie-unite/news">Toutes les actus</Link>
+          </Button>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -70,15 +68,15 @@ const News = ({ data }) => {
           {/* ARTICLES SECONDAIRES */}
           <div className="lg:col-span-5 flex flex-col gap-10">
             {secondaryPosts.map((post) => (
-              <Link href={`/vie-unite/news/${post.id}`} key={post.id} className="flex gap-6 group">
-                <div className="w-32 h-32 md:w-40 md:h-40 flex-shrink-0 overflow-hidden rounded-[2rem] shadow-md bg-slate-100">
+              <Link href={`/vie-unite/news/${post.id}`} key={post.id} className="flex gap-4 sm:gap-6 group">
+                <div className="size-24 sm:size-32 md:size-40 flex-shrink-0 overflow-hidden rounded-[2rem] shadow-md bg-slate-100">
                   <img 
                     src={(post.image_url && post.image_url !== "") ? post.image_url : placeholder} 
                     alt={post.title}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
                 </div>
-                <div className="flex flex-col justify-center">
+                <div className="flex min-w-0 flex-col justify-center wrap-anywhere">
                   <div className="text-xs font-black text-church-600 mb-2 uppercase tracking-widest">
                     {post.category}
                   </div>

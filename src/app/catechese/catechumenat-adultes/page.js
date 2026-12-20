@@ -120,13 +120,13 @@ function QuestionCard({ text }) {
 
 function ProfileCard({ img, name, role, phone, email, bgColor = "bg-white" }) {
   return (
-    <div className={`${bgColor} p-8 rounded-[3rem] shadow-xl border border-slate-100 flex flex-col md:flex-row items-center gap-8 group transition-all hover:shadow-2xl`}>
+    <div className={`${bgColor} min-w-0 px-4 py-8 sm:px-8 rounded-[3rem] shadow-xl border border-slate-100 flex flex-col md:flex-row items-center gap-8 group transition-all hover:shadow-2xl`}>
       {img && (
         <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-white shadow-lg shrink-0">
           <img src={img} alt={name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
         </div>
       )}
-      <div className="text-center md:text-left space-y-4 min-w-0">
+      <div className="w-full text-center md:text-left space-y-4 min-w-0">
         <div>
           <h3 className="text-2xl font-serif font-bold text-church-800">{name}</h3>
           {role && <p className="text-slate-400 font-bold uppercase text-xs tracking-widest">{role}</p>}
@@ -138,8 +138,9 @@ function ProfileCard({ img, name, role, phone, email, bgColor = "bg-white" }) {
             </a>
           )}
           {email && (
-            <a href={`mailto:${email}`} className="flex items-center justify-center md:justify-start gap-2 text-slate-500 hover:text-church-900 transition-colors text-sm truncate">
-              <Mail className="h-4 w-4" /> {email}
+            <a href={`mailto:${email}`} className="flex items-center justify-center md:justify-start gap-2 text-slate-500 hover:text-church-900 transition-colors text-sm">
+              <Mail aria-hidden="true" className="size-4 shrink-0" />
+              <span className="min-w-0 wrap-anywhere">{email}</span>
             </a>
           )}
         </div>
