@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import { Newspaper, ArrowRight, Calendar, Tag } from "lucide-react";
 import Link from "next/link";
 import { withStaticNews } from "@/data/static-news";
+import { newsCover } from "@/lib/news-cover.mjs";
 
 export const metadata = {
   title: "Actualités",
@@ -38,11 +39,11 @@ export default async function NewsPage() {
               <Link href={`/vie-unite/news/${post.id}`} key={post.id} className="group">
                 <div className="bg-white rounded-[2rem] overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300">
                   <div className="h-64 overflow-hidden">
-                    <img 
-  src={(post.image_url && post.image_url !== "") ? post.image_url : "https://images.unsplash.com/photo-1544591918-af9c1e4c752c?q=80&w=800"} 
-  alt={post.title} 
-  className="..."
-/>
+                    <img
+                      src={newsCover(post.image_url)}
+                      alt=""
+                      className="h-full w-full object-cover"
+                    />
                   </div>
                   <div className="p-8">
                     <div className="flex items-center gap-2 text-xs font-bold text-church-600 uppercase tracking-widest mb-4">

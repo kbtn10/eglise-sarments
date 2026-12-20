@@ -138,7 +138,7 @@ function HomeItem({ name, address, time }) {
             <div className="h-2 w-2 rounded-full bg-teal-400 group-hover:scale-150 transition-transform"></div>
             <div>
                 <p className="font-bold tracking-wider">{name}</p>
-                <p className="text-xs text-church-200">{address} — 1190 Bruxelles</p>
+                <p className="text-xs text-church-200">{address} — 1190 Forest</p>
                 {time && (
                     <p className="text-xs font-bold text-teal-400 mt-1">{time}</p>
                 )}

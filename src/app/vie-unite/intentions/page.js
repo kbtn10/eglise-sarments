@@ -58,7 +58,7 @@ export default function IntentionsPage() {
       <main className="min-h-screen bg-slate-50">
         <EditorialBanner
           image="/bannieres/intentions.webp"
-          title="Mur des Intentions"
+          title="Intentions de prière"
           description="Confiez vos intentions de prière à la communauté."
           icon={Heart}
           focus="62% 54%"

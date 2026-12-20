@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowUpRight, Clock, Navigation } from "lucide-react"
 import { useRef, useState } from "react"
 import ParishMap from "./ParishMap"
+import { parishDirections } from "@/lib/parish-directions.mjs"
 
 export default function ParishExplorer({ churches }) {
   const [selected, setSelected] = useState(0)
@@ -27,7 +28,7 @@ export default function ParishExplorer({ churches }) {
               className="inline-flex min-h-11 items-center gap-2 rounded-full bg-church-800 px-4 text-white hover:bg-church-600">
               <Clock aria-hidden="true" size={16} /> Horaires
             </Link>
-            <a href={`https://www.google.com/maps/dir/?api=1&destination=${church.coordinates.join(",")}`}
+            <a href={parishDirections(church.coordinates)}
               target="_blank" rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center gap-2 rounded-full border border-church-100 px-4 hover:bg-church-50">
               <Navigation aria-hidden="true" size={16} /> Itinéraire
