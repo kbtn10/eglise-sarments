@@ -75,7 +75,7 @@ export default function EquipePastorale() {
               <Contacts phone="02 344 41 17" email="secr.upsf@gmail.com" />
             </div>
           </section>
-          <div className="mt-10 mb-5 flex flex-wrap items-center justify-between gap-2 print:my-2">
+          <div id="coordonnees" className="mt-10 mb-5 scroll-mt-24 flex flex-wrap items-center justify-between gap-2 print:my-2">
             <h2 className="font-serif text-2xl font-bold md:text-3xl">L’équipe pastorale</h2>
             <PrintButton />
           </div>
