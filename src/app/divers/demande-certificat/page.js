@@ -176,7 +176,7 @@ export default function DemandeCertificatPage() {
               </div>
             )}
 
-            <Button type="submit" disabled={loading} className="w-full bg-church-800 text-white! h-16 rounded-[2rem] font-bold text-xl shadow-2xl hover:scale-[1.02] transition-all">
+            <Button type="submit" disabled={loading} className="w-full bg-church-800 text-white! h-auto min-h-16 whitespace-normal py-3 rounded-[2rem] font-bold text-base sm:text-xl shadow-2xl hover:scale-[1.02] transition-all">
                 {loading ? "Envoi en cours..." : "Envoyer ma demande de certificat"}
                 <Send className="ml-2 h-6 w-6" />
             </Button>

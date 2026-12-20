@@ -91,6 +91,11 @@ export default function ReconciliationPage() {
                 {/* Lieux fixes */}
                 <div className="space-y-4">
                     <LocationCard
+                        church="Saint-Pie X"
+                        time="Tous les mardis"
+                        hours="17h00 — 18h00"
+                    />
+                    <LocationCard
                         church="Saint-Augustin"
                         time="Tous les mercredis"
                         hours="17h00 — 19h00"

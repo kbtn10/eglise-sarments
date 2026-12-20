@@ -35,7 +35,7 @@ export default async function FuneraillesPage() {
                 <Cross className="h-6 w-6 text-slate-300 mx-auto mb-6" />
                 <h2 className="text-3xl font-serif font-bold text-church-900 mb-2">{f.nom_defunt}</h2>
                 <div className="text-lg text-slate-500 space-y-1">
-                  <p>Les funérailles seront célébrées le {new Date(f.date_funerailles).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+                  <p>Les funérailles seront célébrées le {new Date(f.date_funerailles).toLocaleDateString('fr-BE', { timeZone: 'Europe/Brussels', weekday: 'long', day: 'numeric', month: 'long' })}</p>
                   <p className="font-bold text-church-800">à {f.heure} — Église {f.lieu}</p>
                 </div>
               </div>

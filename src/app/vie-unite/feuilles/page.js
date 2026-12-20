@@ -21,6 +21,7 @@ function estPdf(url) {
 function formatSemaine(date) {
   if (!date) return ""
   return new Intl.DateTimeFormat("fr-BE", {
+    timeZone: "Europe/Brussels",
     day: "numeric",
     month: "long",
     year: "numeric",

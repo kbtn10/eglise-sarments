@@ -1,4 +1,6 @@
 "use client"
+import { displayDate } from "@/lib/display-date.mjs"
+import AccessibilityToggle from "@/components/AccessibilityToggle"
 import { useEffect, useRef, useState } from "react"
 import { supabaseBrowser as supabase } from "@/lib/supabase-browser"
 import { useRouter } from "next/navigation"
@@ -336,7 +338,7 @@ export default function AdminDashboard() {
 
       {/* === MAIN === */}
       <div className="md:ml-[260px] flex flex-col min-h-screen">
-        <header className="sticky top-0 h-16 bg-white border-b border-[#E2E8F0] flex items-center justify-between px-4 md:px-8 z-30">
+        <header className="sticky top-0 min-h-16 py-2 bg-white border-b border-[#E2E8F0] flex items-center justify-between px-4 md:px-8 z-30">
           <div className="flex items-center gap-3">
             <button
               className="md:hidden p-2 -ml-2 text-[#64748B] hover:text-[#1E293B] transition-colors"
@@ -345,9 +347,10 @@ export default function AdminDashboard() {
             >
               <Menu className="h-5 w-5" />
             </button>
-            <h1 className="text-2xl font-semibold text-[#1E293B]">{activeLabel}</h1>
+            <h1 className="text-lg leading-tight sm:text-2xl font-semibold text-[#1E293B]">{activeLabel}</h1>
           </div>
           <div className="flex items-center gap-3">
+            <AccessibilityToggle />
             <div className="hidden sm:block text-right">
               <p className="text-sm font-medium text-[#1E293B] leading-tight">{userName}</p>
               <p className="text-xs text-[#64748B] leading-tight">Admin</p>
@@ -439,7 +442,7 @@ export default function AdminDashboard() {
               </div>
             </DialogHeader>
             <div className="text-xs text-[#94A3B8] flex items-center gap-1.5 border-y border-[#E2E8F0] py-2.5 mb-6">
-              <Clock className="h-3 w-3" /> Reçu le {selectedMessage?.created_at && new Date(selectedMessage.created_at).toLocaleString()}
+              <Clock className="h-3 w-3" /> Reçu le {selectedMessage?.created_at && displayDate(selectedMessage.created_at, true)}
             </div>
             <div className="bg-[#F8FAFC] p-6 rounded-xl text-[#1E293B] leading-relaxed border border-[#E2E8F0] whitespace-pre-wrap">
               {selectedMessage?.message}
@@ -683,7 +686,7 @@ export default function AdminDashboard() {
                 <SubsectionTitle label="Identité & Contact" />
                 <InfoLabel
                   label="Date de naissance"
-                  value={selectedCert?.date_naissance ? new Date(selectedCert.date_naissance).toLocaleDateString('fr-FR') : "Non précisée"}
+                  value={selectedCert?.date_naissance ? displayDate(selectedCert.date_naissance) : "Non précisée"}
                 />
                 <InfoLabel label="Email" value={selectedCert?.email} isLink href={`mailto:${selectedCert?.email}`} />
                 <InfoLabel label="Téléphone" value={selectedCert?.telephone} isLink href={`tel:${selectedCert?.telephone}`} />
@@ -699,7 +702,7 @@ export default function AdminDashboard() {
                   <InfoLabel label="Église" value={selectedCert?.eglise_bapteme} />
                   <InfoLabel
                     label="Date (approximative)"
-                    value={selectedCert?.date_bapteme ? new Date(selectedCert.date_bapteme).toLocaleDateString('fr-FR') : "Inconnue"}
+                    value={selectedCert?.date_bapteme ? displayDate(selectedCert.date_bapteme) : "Inconnue"}
                   />
                   <div className="md:col-span-2">
                     <InfoLabel label="Adresse au moment du baptême" value={selectedCert?.adresse_moment_bapteme} />
@@ -829,7 +832,7 @@ function MessagesSection({ messages, onView }) {
               <div className="flex justify-between items-baseline gap-3 mb-0.5">
                 <p className="font-semibold text-[#1E293B] truncate text-sm">{msg.nom}</p>
                 <span className="text-[13px] text-[#94A3B8] whitespace-nowrap">
-                  {new Date(msg.created_at).toLocaleDateString()}
+                  {displayDate(msg.created_at)}
                 </span>
               </div>
               <p className="text-sm text-[#64748B] truncate">{msg.email}</p>
@@ -874,7 +877,7 @@ function NewsSection({ news, onCreate, onEdit, onDelete }) {
                   )}
                   {item.created_at && (
                     <span className="text-[13px] text-[#94A3B8]">
-                      {new Date(item.created_at).toLocaleDateString()}
+                      {displayDate(item.created_at)}
                     </span>
                   )}
                 </div>
@@ -988,7 +991,7 @@ function IntentionsSection({ intentions, onApprove, onDelete }) {
               <p className="text-[#1E293B] leading-relaxed italic mb-4">"{int.texte}"</p>
               <div className="flex justify-between items-center pt-4 border-t border-[#E2E8F0] gap-3 flex-wrap">
                 <span className="text-xs text-[#94A3B8] uppercase tracking-wide">
-                  Par <span className="font-medium text-[#475569]">{int.prenom}</span> · {new Date(int.created_at).toLocaleDateString('fr-FR')}
+                  Par <span className="font-medium text-[#475569]">{int.prenom}</span> · {displayDate(int.created_at)}
                 </span>
                 <IconButton onClick={() => onDelete(int)} variant="delete"><Trash2 className="h-4 w-4" /></IconButton>
               </div>
@@ -1026,7 +1029,7 @@ function FuneraillesSection({ funerailles, onCreate, onEdit, onDelete }) {
               <div className="flex-1 min-w-0">
                 <p className="font-semibold text-[#1E293B] truncate mb-1">{f.nom_defunt}</p>
                 <p className="text-[13px] text-[#64748B]">
-                  {new Date(f.date_funerailles).toLocaleDateString('fr-FR')} à <span className="font-medium text-[#475569]">{f.heure}</span> · Église {f.lieu}
+                  {displayDate(f.date_funerailles)} à <span className="font-medium text-[#475569]">{f.heure}</span> · Église {f.lieu}
                 </p>
               </div>
               <div className="flex gap-1 shrink-0">
@@ -1067,7 +1070,7 @@ function FeuillesSection({ feuilles, onCreate, onEdit, onDelete }) {
               <div className="flex-1 min-w-0">
                 <p className="font-semibold text-[#1E293B] truncate mb-1">{f.titre}</p>
                 <p className="text-[13px] text-[#64748B]">
-                  Semaine du <span className="font-medium text-[#475569]">{new Date(f.date_semaine).toLocaleDateString('fr-FR')}</span>
+                  Semaine du <span className="font-medium text-[#475569]">{displayDate(f.date_semaine)}</span>
                   {" · "}
                   <a href={f.file_url} target="_blank" rel="noopener noreferrer" className="text-[#3B82F6] hover:underline">
                     Voir le fichier
@@ -1113,7 +1116,7 @@ function CertsSection({ certificats, onView, onMarkDone, onDelete }) {
                   Motif : <span className="font-medium text-[#475569]">{c.motif}</span>
                 </p>
                 <p className="text-[12px] text-[#94A3B8] mt-0.5">
-                  Reçue le {new Date(c.created_at).toLocaleDateString()}
+                  Reçue le {displayDate(c.created_at)}
                 </p>
               </div>
               <div className="flex items-center gap-2 shrink-0 flex-wrap justify-end">

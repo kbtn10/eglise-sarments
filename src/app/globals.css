@@ -36,6 +36,10 @@
 }
 
 @layer base {
+  html.large-text {
+    font-size: 112.5%;
+  }
+
   body {
     @apply bg-background text-foreground font-sans;
   }

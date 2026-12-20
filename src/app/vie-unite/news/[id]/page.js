@@ -69,7 +69,7 @@ export default async function ArticleDetailPage({ params }) {
             <h1 className="text-3xl md:text-5xl font-serif font-bold text-church-900 leading-tight mb-6">{post.title}</h1>
             <div className="flex items-center justify-center gap-2 text-slate-400 text-sm">
               <Calendar className="h-4 w-4" />
-              <span>{new Date(post.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+              <span>{new Date(post.created_at).toLocaleDateString('fr-BE', { timeZone: 'Europe/Brussels', day: 'numeric', month: 'long', year: 'numeric' })}</span>
             </div>
           </header>
 

@@ -1,4 +1,5 @@
 "use client"
+import { displayDate } from "@/lib/display-date.mjs"
 import { useCallback, useEffect, useState } from 'react'
 import { supabaseBrowser } from '@/lib/supabase-browser'
 import { IDENTITY_FIELDS, OTHER_FIELDS } from '@/lib/catechese-schema.mjs'
@@ -78,7 +79,7 @@ export default function CatecheseAdmin({ onUnread }) {
     {loading && <p role="status">Chargement des inscriptions…</p>}
     {!loading && !error && !rows.length && <p>Aucune inscription pour ces critères.</p>}
     <div className="space-y-3">{rows.map(row => <article key={row.id} className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5">
-      <div><p className="font-semibold text-slate-900">{row.donnees.prenom_enfant} {row.donnees.nom_enfant}{!row.lu_at && <span className="ml-2 rounded-full bg-blue-100 px-2 py-1 text-xs text-blue-800">Non lue</span>}</p><p className="mt-1 text-sm text-slate-600">{row.reference} · {row.donnees.parcours} · {row.statut}</p><p className="mt-1 text-sm text-slate-600">{row.donnees.email} · {new Date(row.created_at).toLocaleDateString('fr-BE')}</p></div>
+      <div><p className="font-semibold text-slate-900">{row.donnees.prenom_enfant} {row.donnees.nom_enfant}{!row.lu_at && <span className="ml-2 rounded-full bg-blue-100 px-2 py-1 text-xs text-blue-800">Non lue</span>}</p><p className="mt-1 text-sm text-slate-600">{row.reference} · {row.donnees.parcours} · {row.statut}</p><p className="mt-1 text-sm text-slate-600">{row.donnees.email} · {displayDate(row.created_at)}</p></div>
       <div className="flex flex-wrap gap-2"><button disabled={actionBusy} onClick={() => open(row)} className="rounded-lg border px-4 py-2 text-sm">Ouvrir la fiche</button><button disabled={actionBusy} onClick={() => pdf(row)} className="rounded-lg bg-blue-700 px-4 py-2 text-sm text-white">Télécharger le PDF</button></div>
     </article>)}</div>
     <div className="flex items-center gap-4"><button disabled={page === 0 || loading} onClick={() => setPage(p => p - 1)} className="rounded-lg border bg-white px-3 py-2 disabled:opacity-40">Précédent</button><span className="text-sm">Page {page + 1}</span><button disabled={(page + 1) * 50 >= total || loading} onClick={() => setPage(p => p + 1)} className="rounded-lg border bg-white px-3 py-2 disabled:opacity-40">Suivant</button></div>

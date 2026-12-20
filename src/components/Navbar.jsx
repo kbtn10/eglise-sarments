@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
+import AccessibilityToggle from "@/components/AccessibilityToggle"
 import { ChevronDown, ChevronRight, HandHeart, Home, Menu, MessageCircle, X } from "lucide-react"
 import { contact, donation, home, navigation } from "@/data/navigation.mjs"
 import { Button } from "@/components/ui/button"
@@ -31,7 +32,10 @@ export default function Navbar() {
           />
         </Link>
         <DesktopMenu />
-        <MobileMenu />
+        <div className="flex items-center gap-2">
+          <AccessibilityToggle />
+          <MobileMenu />
+        </div>
       </div>
     </nav>
   )
@@ -39,7 +43,7 @@ export default function Navbar() {
 
 function DesktopMenu() {
   return (
-    <div className="hidden items-center space-x-5 lg:flex">
+    <div className="hidden items-center space-x-2 lg:flex xl:space-x-5">
       <Link href={home.href} className="text-sm font-bold text-slate-600 transition-colors hover:text-church-800">
         {home.label}
       </Link>
@@ -124,13 +128,13 @@ function MobileMenu() {
                     {label}
                   </span>
                 </AccordionTrigger>
-                <AccordionContent className="space-y-0.5 py-1 pl-4 [body.text-xl_&]:text-lg">
+                <AccordionContent className="space-y-0.5 py-1 pl-4">
                   {links.map(({ href, label, icon: Icon, color }) => (
                     <Link
                       key={href}
                       href={href}
                       onClick={closeMenu}
-                      className="flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 text-base font-medium text-slate-700 hover:bg-church-50 focus-visible:outline-offset-[-2px] [body.text-xl_&]:text-lg"
+                      className="flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 text-base font-medium text-slate-700 hover:bg-church-50 focus-visible:outline-offset-[-2px]"
                     >
                       {Icon ? <Icon aria-hidden="true" className={`size-5 shrink-0 ${color}`} /> : <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-church-600" />}
                       {label}

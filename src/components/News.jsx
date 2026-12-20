@@ -1,5 +1,6 @@
 "use client"
 import React from 'react'
+import { displayDate } from "@/lib/display-date.mjs"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Tag } from "lucide-react"
 import Link from 'next/link'
@@ -51,7 +52,7 @@ const News = ({ data }) => {
             <div>
               <div className="flex items-center gap-3 text-slate-400 text-sm font-bold mb-3 uppercase tracking-wider">
                 <Tag className="h-4 w-4 text-church-600" />
-                {featuredPost.category} • {new Date(featuredPost.created_at).toLocaleDateString()}
+                {featuredPost.category} • {displayDate(featuredPost.created_at)}
               </div>
               <h3 className="text-3xl md:text-4xl font-serif font-bold text-church-800 mb-4 group-hover:text-church-600 transition-colors">
                 {featuredPost.title}
