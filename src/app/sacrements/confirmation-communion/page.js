@@ -1,3 +1,4 @@
+import { pastoralTeam, phoneHref } from "@/data/contacts.mjs"
 import Navbar from "@/components/Navbar"
 import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
@@ -111,28 +112,28 @@ export default function ConfirmationCommunionPage() {
               <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
                 <div className="bg-white p-8 md:p-10 rounded-[3rem] shadow-xl border border-slate-100 text-center md:text-left space-y-4">
                     <div>
-                        <h3 className="text-2xl font-serif font-bold text-church-900">Virginie Dusenge</h3>
+                        <h3 className="text-2xl font-serif font-bold text-church-900">{pastoralTeam.virginie.name}</h3>
                         <p className="text-slate-400 font-bold uppercase text-xs tracking-widest">Catéchèse</p>
                     </div>
-                    <a href="mailto:dusvirg@gmail.com" className="flex items-center justify-center md:justify-start gap-3 text-church-800 font-bold hover:text-church-600 transition-colors">
+                    <a href={"mailto:" + pastoralTeam.virginie.email} className="flex items-center justify-center md:justify-start gap-3 text-church-800 font-bold hover:text-church-600 transition-colors">
                         <span className="bg-church-50 p-2 rounded-lg"><Mail className="h-4 w-4" /></span>
-                        dusvirg@gmail.com
+                        {pastoralTeam.virginie.email}
                     </a>
                 </div>
 
                 <div className="bg-white p-8 md:p-10 rounded-[3rem] shadow-xl border border-slate-100 text-center md:text-left space-y-4">
                     <div>
-                        <h3 className="text-2xl font-serif font-bold text-church-900">Père Charles Claver</h3>
+                        <h3 className="text-2xl font-serif font-bold text-church-900">{pastoralTeam.charles.name}</h3>
                         <p className="text-slate-400 font-bold uppercase text-xs tracking-widest">Catéchuménat</p>
                     </div>
                     <div className="flex flex-col gap-3">
-                        <a href="tel:0492208143" className="flex items-center justify-center md:justify-start gap-3 text-church-800 font-bold hover:text-church-600 transition-colors">
+                        <a href={phoneHref(pastoralTeam.charles.phone)} className="flex items-center justify-center md:justify-start gap-3 text-church-800 font-bold hover:text-church-600 transition-colors">
                             <div className="bg-church-50 p-2 rounded-lg"><Phone className="h-4 w-4" /></div>
-                            0492 / 20.81.43
+                            {pastoralTeam.charles.phone}
                         </a>
-                        <a href="mailto:claverndandu@yahoo.fr" className="flex items-center justify-center md:justify-start gap-3 text-church-800 font-bold hover:text-church-600 transition-colors">
+                        <a href={"mailto:" + pastoralTeam.charles.email} className="flex items-center justify-center md:justify-start gap-3 text-church-800 font-bold hover:text-church-600 transition-colors">
                             <div className="bg-church-50 p-2 rounded-lg"><Mail className="h-4 w-4" /></div>
-                            claverndandu@yahoo.fr
+                            {pastoralTeam.charles.email}
                         </a>
                     </div>
                 </div>

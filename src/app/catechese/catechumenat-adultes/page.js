@@ -1,3 +1,4 @@
+import { pastoralTeam } from "@/data/contacts.mjs"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import EditorialBanner from "@/components/EditorialBanner"
@@ -74,15 +75,15 @@ export default function CatechumenatAdultesPage() {
                   email="andrermjvandewalle@gmail.com"
                 />
                 <ProfileCard
-                  name="Anicet Placide Ngboyo"
-                  phone="0488 / 36.66.93"
-                  email="placidanicetngboyo@gmail.com"
+                  name={pastoralTeam.anicet.name}
+                  phone={pastoralTeam.anicet.phone}
+                  email={pastoralTeam.anicet.email}
                   bgColor="bg-church-50"
                 />
                 <ProfileCard
-                  name="Charles-Claver Ndandu"
-                  phone="0492 / 20.81.43"
-                  email="claverndandu@yahoo.fr"
+                  name={pastoralTeam.charles.name}
+                  phone={pastoralTeam.charles.phone}
+                  email={pastoralTeam.charles.email}
                 />
                 <ProfileCard
                   name="Odile François"
@@ -90,8 +91,8 @@ export default function CatechumenatAdultesPage() {
                   bgColor="bg-church-50"
                 />
                 <ProfileCard
-                  name="Virginie Dusenge"
-                  email="dusvirg@gmail.com"
+                  name={pastoralTeam.virginie.name}
+                  email={pastoralTeam.virginie.email}
                 />
               </div>
             </section>

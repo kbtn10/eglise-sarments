@@ -1,3 +1,4 @@
+import { pastoralTeam } from "@/data/contacts.mjs"
 import Navbar from "@/components/Navbar"
 import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
@@ -96,10 +97,10 @@ export default function VivreLaMaladiePage() {
               </div>
               <div className="grid md:grid-cols-3 gap-8">
                 <ContactPerson
-                    name="Abbé Anicet Placide Ngboyo"
+                    name={pastoralTeam.anicet.name}
                     role="Abbé-aumônier"
-                    phone="0488 / 36.66.93"
-                    email="placidanicetngboyo@gmail.com"
+                    phone={pastoralTeam.anicet.phone}
+                    email={pastoralTeam.anicet.email}
                 />
                 <ContactPerson
                     name="Mireille Linglin"

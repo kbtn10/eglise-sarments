@@ -1,3 +1,4 @@
+import { secretariat, phoneHref } from "@/data/contacts.mjs"
 import React from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -62,15 +63,15 @@ const Footer = () => {
             <div className="space-y-6 text-slate-400">
               <div className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-church-600 shrink-0 mt-1" />
-                <p className="text-sm">Avenue Victor Rousseau 157,<br />1190 Forest</p>
+                <p className="text-sm">{secretariat.street},<br />{secretariat.city}</p>
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="h-5 w-5 text-church-600 shrink-0" />
-                <a href="tel:023444117" className="text-sm hover:text-white transition-colors">02 344 41 17</a>
+                <a href={phoneHref(secretariat.phone)} className="text-sm hover:text-white transition-colors">{secretariat.phone}</a>
               </div>
-              <a href="mailto:secr.upsf@gmail.com" className="flex items-center gap-3 text-sm hover:text-white">
+              <a href={"mailto:" + secretariat.email} className="flex items-center gap-3 text-sm hover:text-white">
                 <Mail aria-hidden="true" className="h-5 w-5 shrink-0 text-church-100" />
-                <span className="break-all">secr.upsf@gmail.com</span>
+                <span className="break-all">{secretariat.email}</span>
               </a>
               <Link href="/#contact" className="inline-block">
                 <span className="text-xs font-bold uppercase tracking-widest text-white border-b-2 border-church-600 pb-1 hover:border-white transition-all">

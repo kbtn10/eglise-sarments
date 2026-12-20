@@ -1,4 +1,5 @@
 "use client"
+import { catecheseEmail } from "@/data/contacts.mjs"
 import { useRef, useState } from 'react'
 import { IDENTITY_FIELDS, FAMILY_CHOICES, RECEIVED_CHOICES, REQUESTED_CHOICES, HELP_CHOICES, SEASON, formValues, validateRegistration } from '@/lib/catechese-schema.mjs'
 
@@ -82,7 +83,7 @@ export default function CatecheseRegistration() {
         <div><label htmlFor="kt-remarques" className="font-semibold text-slate-700">Remarques éventuelles</label><textarea id="kt-remarques" name="remarques" rows={5} maxLength={3000} aria-invalid={!!errors.remarques} className={inputClass} />{errors.remarques && <p className="text-sm text-red-700">{errors.remarques}</p>}</div>
         <div hidden aria-hidden="true"><label>Website<input name="website" autoComplete="off" tabIndex={-1} /></label></div>
       </fieldset>
-      {feedback && <div ref={feedbackRef} tabIndex={-1} role={feedback.success ? 'status' : 'alert'} className={`rounded-xl border p-4 ${feedback.success ? 'border-green-200 bg-green-50 text-green-900' : 'border-red-200 bg-red-50 text-red-900'}`}><p>{feedback.message}</p>{!feedback.success && <a href="mailto:kt.upsf@gmail.com" className="mt-2 inline-block underline">Contacter l’équipe : kt.upsf@gmail.com</a>}</div>}
+      {feedback && <div ref={feedbackRef} tabIndex={-1} role={feedback.success ? 'status' : 'alert'} className={`rounded-xl border p-4 ${feedback.success ? 'border-green-200 bg-green-50 text-green-900' : 'border-red-200 bg-red-50 text-red-900'}`}><p>{feedback.message}</p>{!feedback.success && <a href={"mailto:" + catecheseEmail} className="mt-2 inline-block underline">Contacter l’équipe : {catecheseEmail}</a>}</div>}
       <button disabled={busy} type="submit" className="w-full rounded-xl bg-purple-800 px-6 py-4 font-bold text-white hover:bg-purple-900 disabled:opacity-60">{busy ? 'Enregistrement en cours…' : 'Envoyer l’inscription'}</button>
     </form>
   </section>

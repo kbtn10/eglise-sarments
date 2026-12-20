@@ -1,3 +1,5 @@
+import { secretariat, phoneHref, pastoralTeam, catecheseEmail } from "@/data/contacts.mjs"
+import SectionNav from "@/components/SectionNav"
 import Link from "next/link"
 import { ArrowRight, BookOpen, Mail, MapPin, Phone, Users } from "lucide-react"
 import Navbar from "@/components/Navbar"
@@ -10,35 +12,14 @@ export const metadata = {
   description: "Coordonnées du secrétariat, des prêtres et de l’animatrice pastorale des Sarments Forestois à Forest.",
 }
 
-const members = [
-  {
-    name: "Père Charles Claver Ndandu Kwangi", initials: "CN",
-    role: "Curé et responsable de l’Unité pastorale",
-    phone: "0492 20 81 43", email: "claverndandu@yahoo.fr",
-  },
-  {
-    name: "Père Anicet Placide Ngboyo Mopale", initials: "AN",
-    role: "Coresponsable de l’Unité pastorale",
-    phone: "0488 36 66 93", email: "placidanicet.ngboyo@gmail.com",
-  },
-  {
-    name: "Virginie Dusenge", initials: "VD",
-    role: "Animatrice pastorale",
-    phone: "0495 54 02 43", email: "dusvirg@gmail.com",
-  },
-  {
-    name: "Père Carmelo Horlador, MSP", initials: "CH",
-    role: "Aumônier de la communauté philippine à Sainte-Marie Mère de Dieu",
-    phone: "0472 54 33 93", email: "carmelo_horlador@yahoo.com",
-  },
-]
+const members = Object.values(pastoralTeam)
 
 function Contacts({ phone, email }) {
   const linkStyle = "flex min-h-11 items-center gap-3 font-medium text-church-700 underline-offset-4 hover:underline print:min-h-6"
   return (
     <div className="min-w-0">
       {phone && (
-        <a className={linkStyle} href={"tel:+32" + phone.replaceAll(" ", "").slice(1)}>
+        <a className={linkStyle} href={phoneHref(phone)}>
           <Phone aria-hidden="true" size={17} className="shrink-0" /> {phone}
         </a>
       )}
@@ -55,6 +36,7 @@ export default function EquipePastorale() {
     <>
       <div className="contents print:hidden"><Navbar /></div>
       <main className="bg-slate-50 text-church-800 print:bg-white">
+        <SectionNav section="teams" current="pastoral" />
         <div className="print:hidden">
           <EditorialBanner image="/bannieres/equipe-pastorale.webp" focus="62% 55%"
             title="Notre équipe pastorale" icon={Users}
@@ -68,11 +50,11 @@ export default function EquipePastorale() {
               <h2 className="my-2 font-serif text-3xl font-bold">Nadine Van Robaeys</h2>
               <p className="flex items-start gap-2 text-church-600">
                 <MapPin aria-hidden="true" size={18} className="mt-1 shrink-0" />
-                Maison paroissiale Saint-Denis<br />Avenue Victor Rousseau 157, 1190 Forest
+                Maison paroissiale Saint-Denis<br />{secretariat.street}, {secretariat.city}
               </p>
             </div>
             <div className="border-t border-church-100 pt-3 md:border-t-0 md:border-l md:pt-0 md:pl-10">
-              <Contacts phone="02 344 41 17" email="secr.upsf@gmail.com" />
+              <Contacts phone={secretariat.phone} email={secretariat.email} />
             </div>
           </section>
           <div id="coordonnees" className="mt-10 mb-5 scroll-mt-24 flex flex-wrap items-center justify-between gap-2 print:my-2">
@@ -99,7 +81,7 @@ export default function EquipePastorale() {
             <Link href="/catechese/catechese-enfants" className="flex min-h-11 items-center gap-3 font-bold hover:underline">
               <BookOpen aria-hidden="true" size={20} /> Catéchèse des enfants <ArrowRight aria-hidden="true" size={17} />
             </Link>
-            <Contacts email="kt.upsf@gmail.com" />
+            <Contacts email={catecheseEmail} />
           </section>
         </div>
       </main>

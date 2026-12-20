@@ -1,3 +1,4 @@
+import SectionNav from "@/components/SectionNav"
 import { supabase } from "@/lib/supabase";
 import Navbar from "@/components/Navbar";
 import EditorialBanner from "@/components/EditorialBanner";
@@ -23,6 +24,7 @@ export default async function EventsPage() {
     <>
       <Navbar />
       <main className="min-h-screen bg-white">
+        <SectionNav section="community" current="events" />
         <EditorialBanner
           image="/bannieres/agenda.webp"
           title="Agenda de la Communauté"
@@ -33,6 +35,11 @@ export default async function EventsPage() {
 
         <div className="container mx-auto px-4 py-16 max-w-4xl">
           <div className="space-y-8">
+            {!events?.length && (
+              <p className="text-center text-church-600">
+                {events ? "Aucun événement annoncé pour le moment." : "L’agenda est temporairement indisponible."}
+              </p>
+            )}
             {events?.map((event) => (
               <div key={event.id} className="flex flex-col md:flex-row gap-8 p-8 rounded-[2rem] border border-slate-100 hover:bg-slate-50 transition-colors">
                 {/* Bloc Date */}

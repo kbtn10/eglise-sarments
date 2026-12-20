@@ -32,3 +32,11 @@ test("Saint-Pie X : seule la messe anticipée change en hiver", () => {
   ])
   assert.match(masses.find(c => c.day === "Dimanche").info, /sauf juillet et août/)
 })
+
+test("les créneaux d’adoration et de réconciliation sont séparés des messes", () => {
+  const prayers = Object.values(PAROISSES_DATA).flatMap(p => p.celebrations).filter(c => c.prayer)
+  assert.equal(prayers.filter(c => c.prayer === "adoration").length, 5)
+  assert.equal(prayers.filter(c => c.prayer === "reconciliation").length, 4)
+  assert.ok(prayers.every(c => !c.type && c.day && c.time))
+  assert.match(prayers.find(c => c.day === "Samedi" && c.prayer === "adoration").info, /juillet et août/)
+})

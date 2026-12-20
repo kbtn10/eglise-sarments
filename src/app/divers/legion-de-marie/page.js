@@ -1,3 +1,4 @@
+import { phoneHref, pastoralTeam } from "@/data/contacts.mjs"
 import Navbar from "@/components/Navbar"
 import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
@@ -15,9 +16,9 @@ const missions = [
 ]
 
 const contacts = [
-  { name: "M. l'Abbé Anicet", phone: "0488 36 66 93", tel: "0488366693" },
-  { name: "Mme Marie-Thérèse MISI", phone: "0465 71 07 65", tel: "0465710765" },
-  { name: "M. Henri KAITE", phone: "0499 25 77 34", tel: "0499257734" },
+  pastoralTeam.anicet,
+  { name: "Mme Marie-Thérèse MISI", phone: "0465 71 07 65" },
+  { name: "M. Henri KAITE", phone: "0499 25 77 34" },
 ]
 
 export default function LegionDeMariePage() {
@@ -95,8 +96,8 @@ export default function LegionDeMariePage() {
               <div className="grid gap-4 md:grid-cols-3">
                 {contacts.map((c) => (
                   <a
-                    key={c.tel}
-                    href={`tel:${c.tel}`}
+                    key={c.phone}
+                    href={phoneHref(c.phone)}
                     className="flex flex-col gap-3 p-6 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 transition-all"
                   >
                     <p className="font-bold text-lg">{c.name}</p>

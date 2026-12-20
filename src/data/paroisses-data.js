@@ -17,10 +17,10 @@ export const PAROISSES_DATA = {
   ],
   celebrations: [
     { type: "sunday", day: "Dimanche", time: "10h00", info: "Messe dominicale" },
-    { day: "Mercredi", time: "17h — 19h", info: "Écoute et pardon" },
+    { prayer: "reconciliation", day: "Mercredi", time: "17h — 19h", info: "Écoute et pardon" },
     { type: "weekday", day: "Mercredi", time: "18h00", info: "Messe suivie de l’adoration" },
-    { day: "Mercredi", time: "18h30 — 19h", info: "Adoration eucharistique" },
-    { day: "1er vendredi du mois", time: "16h — 18h", info: "Adoration eucharistique" }
+    { prayer: "adoration", day: "Mercredi", time: "18h30 — 19h", info: "Adoration eucharistique" },
+    { prayer: "adoration", day: "1er vendredi du mois", time: "16h — 18h", info: "Adoration eucharistique" }
   ],
   ouvertures: [
     { day: "Mercredi", time: "12h — 19h" },
@@ -74,11 +74,11 @@ export const PAROISSES_DATA = {
     celebrations: [
       { type: "sunday", day: "Dimanche", time: "11h30", info: "Messe dominicale" },
       { day: "Vendredi", time: "16h00", info: "Chapelet avec la Légion de Marie, suivi de la prière de Montligeon (âmes du purgatoire)" },
-      { day: "Vendredi", time: "17h — 18h", info: "Écoute et pardon" },
+      { prayer: "reconciliation", day: "Vendredi", time: "17h — 18h", info: "Écoute et pardon" },
       { type: "weekday", day: "Vendredi", time: "18h00", info: "Messe suivie de l'adoration" },
-      { day: "Vendredi", time: "18h30 — 19h", info: "Adoration eucharistique" },
-      { day: "Samedi", time: "09h — 10h", info: "Prière mariale · Adoration sauf en juillet et août" },
-      { day: "Samedi", time: "10h — 11h30", info: "Écoute et pardon" }
+      { prayer: "adoration", day: "Vendredi", time: "18h30 — 19h", info: "Adoration eucharistique" },
+      { prayer: "adoration", day: "Samedi", time: "09h — 10h", info: "Prière mariale suivie de l’adoration (pas d’adoration en juillet et août)" },
+      { prayer: "reconciliation", day: "Samedi", time: "10h — 11h30", info: "Écoute et pardon" }
     ],
     ouvertures: [
       { day: "Célébrations", time: "Ouverte uniquement durant les offices" }
@@ -125,9 +125,9 @@ export const PAROISSES_DATA = {
       { type: "P", line: "Parking", stop: "Gratuit pendant le culte" }
     ],
     celebrations: [
-      { day: "Mardi", time: "17h — 18h", info: "Écoute et pardon" },
+      { prayer: "reconciliation", day: "Mardi", time: "17h — 18h", info: "Écoute et pardon" },
       { type: "weekday", day: "Mardi", time: "18h00", info: "Messe suivie de l'adoration" },
-      { day: "Mardi", time: "18h30 — 19h", info: "Adoration eucharistique" },
+      { prayer: "adoration", day: "Mardi", time: "18h30 — 19h", info: "Adoration eucharistique" },
       { type: "sunday", day: "Samedi", time: "17h00", outsideWinter: "18h00", info: "Messe dominicale anticipée" },
       { type: "sunday", day: "Dimanche", time: "11h00", info: "Messe dominicale — sauf juillet et août" }
     ],
@@ -136,17 +136,10 @@ export const PAROISSES_DATA = {
     ],
     feature_card: {
       title: "Salle Paroissiale",
-      description: "L'unité pastorale dispose d'une salle pour vos événements et rencontres communautaires.",
+      description: "La salle de Saint-Pie X accueille des réunions, formations et répétitions. Les activités festives ne sont pas autorisées.",
       linkText: "Détails et réservations",
-      linkUrl: "/divers/location-salle", // On pourra lier la page des salles plus tard
+      linkUrl: "/divers/location-salle",
       icon: "home"
-    },
-    visites: {
-      title: "Réservation de la salle paroissiale",
-      contact_name: "Philippe de Coster",
-      phone: "0494 / 279 262",
-      email: "philippedecoster@gmail.com",
-      description: "Philippe de Coster est le responsable des locations. Disponible par téléphone de 14h à 17h, du lundi au jeudi."
     },
     presentation_links: [
       { label: "Reportage BX1 (Patrimoine 2009)", url: "https://bx1.be" }

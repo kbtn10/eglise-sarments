@@ -1,3 +1,4 @@
+import SectionNav from "@/components/SectionNav"
 import Image from "next/image"
 import Link from "next/link"
 import Navbar from "@/components/Navbar"
@@ -82,6 +83,7 @@ export default function EquipeRelaisLocalePage() {
     <>
       <Navbar />
       <main className="min-h-screen bg-[#fbfaf4] text-slate-900 overflow-hidden">
+        <SectionNav section="teams" current="local" />
         <section className="relative isolate overflow-hidden bg-church-900 py-20 text-white md:py-28">
           <EditorialBannerBackdrop image="/bannieres/equipe-relais-locale.webp" focus="69% 50%" align="left" />
           <div className="container mx-auto px-4 relative z-10">
