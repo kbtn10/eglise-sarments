@@ -10,12 +10,36 @@ Prérequis : règles de sécurité par ligne (RLS) actives sur `news` et `events
 
 Les anciennes données ne sont pas supprimées. Les annonces existantes n'ont pas de fin imposée, sauf le bandeau de Noël (1er janvier 2027 inclus). Relire les anciennes annonces ponctuelles et les archiver au besoin. Les quatre pages spéciales gardent leurs liens et leurs documents. Leur titre, résumé, vignette, introduction et visibilité sont gérés ici ; leurs blocs PDF et vidéo restent dans le code.
 
+## Actualités liées à l’agenda
+
+Installation : une fois la phase 3 en place, exécuter `supabase/actualites-agenda.sql` **avant** de déployer le code de synchronisation. Résultat attendu : `colonnes_agenda = 5`. Ne pas relancer le script de phase 3. Aucun changement de droits, aucune reprise automatique des anciennes annonces.
+
+Dans **Actualités**, choisir la catégorie « Événement » : « Afficher dans l’agenda » est coché par défaut pour une nouvelle annonce. Indiquer la date et le lieu. Le dernier jour et les heures sont facultatifs. Pour une ancienne annonce classée Événement, cocher la case manuellement. Si elle figure déjà dans l’agenda comme événement indépendant, vérifier les doublons avant de la lier.
+
+Le titre et le résumé alimentent l’agenda et le lien « En savoir plus » mène à la fiche. Dans **Agenda**, « Modifier l’actualité » ouvre cette même fiche. Décocher la case ou changer de catégorie retire le rendez-vous et efface les champs d’agenda à l’enregistrement. Les événements autonomes restent gérés séparément.
+
+La publication, la programmation et les brouillons s’appliquent aux deux listes. Un archivage manuel retire aussi le rendez-vous des dates à venir. Après le dernier jour, il passe dans « Événements passés » et l’annonce est archivée sauf si sa fin de publication est plus tardive. Pour reporter un rendez-vous, modifier sa date et vérifier toute fin de publication explicite.
+
+Exemple Codex pour une nouvelle fiche (heures de Bruxelles) :
+
+```json
+{
+  "kind": "news", "title": "Veillée de quartier", "category": "Événement",
+  "excerpt": "Retrouvons-nous à Forest.", "content": "Bienvenue à toutes et à tous.",
+  "agenda_date": "2030-04-04", "agenda_location": "Église Saint-Denis",
+  "agenda_start_time": "18:30", "agenda_end_time": "20:00",
+  "show_in_agenda": true, "is_draft": true
+}
+```
+
+Pour plusieurs jours, ajouter `agenda_end` (date incluse). Pour modifier, fournir l’identifiant de l’actualité, jamais une seconde fiche `event`. Pour retirer le lien : `{"kind":"news","id":"IDENTIFIANT","show_in_agenda":false}`.
+
 ## Depuis le dashboard
 
 Dans Actualités ou Agenda, ouvrir la fiche, remplir les champs et cliquer sur **Prévisualiser** pour vérifier le texte sans l'enregistrer. L'aperçu ne reproduit pas les intégrations spéciales. Pour garder la fiche hors ligne, cocher **Garder en brouillon** puis enregistrer. Décocher et enregistrer pour la publier ou la programmer.
 
 - Dates à l'heure de Bruxelles, fin incluse. Le site recalcule à chaque chargement. Sans date de début, la fiche est visible immédiatement, sauf brouillon.
-- Actualités : pas d'expiration par défaut. « À la une » donne la priorité à la carte principale. Le bandeau exceptionnel nécessite une fin. En cas de chevauchement, le plus récemment publié passe en premier. Le bandeau affiché n'est pas répété dans les trois cartes.
+- Actualités : pas d'expiration par défaut sauf pour les fiches liées à l'agenda. « À la une » donne la priorité à la carte principale. Le bandeau exceptionnel nécessite une fin. En cas de chevauchement, le plus récemment publié passe en premier. Le bandeau affiché n'est pas répété dans les trois cartes.
 - Agenda : la première date est obligatoire. Sans autre date, l'événement dure une journée. Le lendemain du dernier jour, il passe dans les événements passés.
 - **Archiver** retire de la sélection courante sans effacer. Les archives restent publiques, liens compris. Pour rendre une fiche non publique, utiliser le brouillon. **Republier** une actualité la remet en ligne aujourd'hui, sans échéance, en visibilité normale. Pour un événement passé, changer ses dates, puis lever l'archivage manuel si nécessaire.
 - Les images du stockage public ne sont pas confidentielles, même en brouillon. Les règles de lecture des visiteurs anonymes masquent les fiches non publiées ; les accès des comptes connectés dépendent des politiques d'administration existantes.

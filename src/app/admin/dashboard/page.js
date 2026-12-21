@@ -9,8 +9,8 @@ import { Textarea } from "@/components/ui/textarea"
 import { toast } from "sonner"
 import CatecheseAdmin, { registrationApi } from "@/components/CatecheseAdmin"
 import { markMessageRead } from "@/lib/message-read.mjs"
-import { archiveChange, publicationPayload, savePublication } from "@/lib/publications.mjs"
-import { PublicationList, PublicationOptions } from "@/components/PublicationTools"
+import { archiveChange, publicationPayload, savePublication, agendaRows } from "@/lib/publications.mjs"
+import { PublicationList, PublicationOptions, NewsCategory } from "@/components/PublicationTools"
 import {
   LogOut, Plus, Trash2, Edit2, Upload, Mail, MessageSquareOff,
   Cross, Calendar, Newspaper, Heart, Clock, Inbox, FileText,
@@ -376,9 +376,11 @@ export default function AdminDashboard() {
                 action={<PrimaryButton onClick={() => openModal(activeSection === "news" ? "news" : "event")}>
                   <Plus className="size-4" /> {activeSection === "news" ? "Créer une actualité" : "Ajouter un événement"}
                 </PrimaryButton>} />
-              <PublicationList key={activeSection} rows={activeSection === "news" ? news : events}
+              <PublicationList key={activeSection} rows={activeSection === "news" ? news : agendaRows(events, news)}
                 event={activeSection === "events"} busy={uploading}
-                onEdit={item => openModal(activeSection === "news" ? "news" : "event", item)}
+                onEdit={item => item.sourceId
+                  ? openModal("news", news.find(post => post.id === item.sourceId))
+                  : openModal(activeSection === "news" ? "news" : "event", item)}
                 onArchive={item => toggleArchive(activeSection, item)}
                 onDelete={item => triggerDelete(activeSection, item.id, item.title)} />
             </>
@@ -488,9 +490,7 @@ export default function AdminDashboard() {
                   <FormField label={editingItem?.template_slug ? "Introduction facultative · mise en page spéciale conservée" : "Contenu complet"}>
                     <Textarea name="content" defaultValue={editingItem?.content} required={!editingItem?.template_slug} className={`min-h-[160px] ${textareaClass}`} />
                   </FormField>
-                  <FormField label="Catégorie">
-                    <Input name="category" defaultValue={editingItem?.category} required className={inputClass} />
-                  </FormField>
+                  <NewsCategory item={editingItem} />
                   <FormField label="Image de l'article">
                     <label
                       htmlFor="news-image-upload"

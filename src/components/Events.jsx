@@ -33,7 +33,7 @@ const Events = ({ data }) => {
         <div className="space-y-6 max-w-4xl mx-auto">
           {displayEvents.map((event) => (
             <Link 
-              href={`/vie-unite/events`} 
+              href={event.href || "/vie-unite/events"}
               key={event.id}
               className="block group"
             >
@@ -46,7 +46,7 @@ const Events = ({ data }) => {
                 </div>
 
                 {/* CONTENU */}
-                <div className="flex-grow text-center md:text-left">
+                <div className="min-w-0 w-full flex-1 wrap-anywhere text-center md:text-left">
                   <span className="text-[10px] font-black tracking-[0.2em] text-church-600 bg-church-50 px-3 py-1 rounded-full uppercase">
                     {event.category}
                   </span>
