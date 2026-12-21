@@ -1,5 +1,5 @@
 import SectionNav from "@/components/SectionNav"
-import { supabase } from "@/lib/supabase";
+import ArchiveNav from "@/components/ArchiveNav"
 import Navbar from "@/components/Navbar";
 import EditorialBanner from "@/components/EditorialBanner";
 
@@ -8,7 +8,8 @@ export const dynamic = 'force-dynamic';
 import Footer from "@/components/Footer";
 import { Newspaper, ArrowRight, Calendar, Tag } from "lucide-react";
 import Link from "next/link";
-import { withStaticNews } from "@/data/static-news";
+import { publicNews } from "@/lib/public-news"
+import { articlePath } from "@/lib/publications.mjs"
 import { newsCover } from "@/lib/news-cover.mjs";
 
 export const metadata = {
@@ -16,11 +17,10 @@ export const metadata = {
   description: "Les actualités de l'unité pastorale des Sarments Forestois à Forest.",
 }
 
-export default async function NewsPage() {
-  const { data: news } = await supabase
-    .from('news')
-    .select('*')
-    .order('created_at', { ascending: false });
+export default async function NewsPage({ searchParams }) {
+  const archive = (await searchParams).archives === "1"
+  const { current, archives, unavailable } = await publicNews().catch(() => ({ current: [], archives: [], unavailable: true }))
+  const news = archive ? archives : current
 
   return (
     <>
@@ -36,9 +36,11 @@ export default async function NewsPage() {
         />
 
         <div className="container mx-auto px-4 py-16">
+          <ArchiveNav archive={archive} path="/vie-unite/news" labels={["À lire", "Archives"]} />
+          {!news.length && <p className="text-center">{unavailable ? "Actualités temporairement indisponibles." : archive ? "Aucune actualité archivée." : "Aucune actualité pour le moment."}</p>}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {withStaticNews(news).map((post) => (
-              <Link href={`/vie-unite/news/${post.id}`} key={post.id} className="group">
+            {news.map((post) => (
+              <Link href={articlePath(post)} key={post.id} className="group">
                 <div className="bg-white rounded-[2rem] overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300">
                   <div className="h-64 overflow-hidden">
                     <img

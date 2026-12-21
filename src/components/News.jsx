@@ -1,4 +1,4 @@
-"use client"
+import { articlePath } from "@/lib/publications.mjs"
 import React from 'react'
 import { displayDate } from "@/lib/display-date.mjs"
 import { newsCover } from "@/lib/news-cover.mjs"
@@ -11,13 +11,12 @@ const News = ({ data }) => {
   if (!data || data.length === 0) {
     return (
       <section id="news" className="py-24 bg-white text-center">
-        <p className="text-slate-400 italic font-serif">Les actualités arrivent bientôt...</p>
+        <p className="text-slate-400 italic font-serif"><Link href="/vie-unite/news" className="font-bold text-church-800 underline">Toutes les actualités et archives</Link></p>
       </section>
     )
   }
 
-  const featuredPost = data.find(n => n.is_featured) || data[0];
-  const secondaryPosts = data.filter(n => n.id !== featuredPost.id).slice(0, 2);
+  const [featuredPost, ...secondaryPosts] = data
 
   return (
     <section id="news" className="py-24 bg-white">
@@ -36,7 +35,7 @@ const News = ({ data }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           
           {/* ARTICLE À LA UNE */}
-          <Link href={`/vie-unite/news/${featuredPost.id}`} className="lg:col-span-7 group">
+          <Link href={articlePath(featuredPost)} className="lg:col-span-7 group">
             <div className="relative h-[450px] overflow-hidden rounded-[2.5rem] mb-6 shadow-lg bg-slate-100">
               <img 
                 src={newsCover(featuredPost.image_url)}
@@ -52,7 +51,7 @@ const News = ({ data }) => {
             <div>
               <div className="flex items-center gap-3 text-slate-400 text-sm font-bold mb-3 uppercase tracking-wider">
                 <Tag className="h-4 w-4 text-church-600" />
-                {featuredPost.category} • {displayDate(featuredPost.created_at)}
+                {featuredPost.category} • {displayDate(featuredPost.publish_on || featuredPost.created_at)}
               </div>
               <h3 className="text-3xl md:text-4xl font-serif font-bold text-church-800 mb-4 group-hover:text-church-600 transition-colors">
                 {featuredPost.title}
@@ -69,7 +68,7 @@ const News = ({ data }) => {
           {/* ARTICLES SECONDAIRES */}
           <div className="lg:col-span-5 flex flex-col gap-10">
             {secondaryPosts.map((post) => (
-              <Link href={`/vie-unite/news/${post.id}`} key={post.id} className="flex gap-4 sm:gap-6 group">
+              <Link href={articlePath(post)} key={post.id} className="flex gap-4 sm:gap-6 group">
                 <div className="size-24 sm:size-32 md:size-40 flex-shrink-0 overflow-hidden rounded-[2rem] shadow-md bg-slate-100">
                   <img 
                     src={newsCover(post.image_url)}

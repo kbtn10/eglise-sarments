@@ -1,4 +1,4 @@
-"use client"
+import { dateRange } from "@/lib/publications.mjs"
 import React from 'react'
 import { Bell, MapPin, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -53,6 +53,7 @@ const Events = ({ data }) => {
                   <h3 className="text-2xl md:text-3xl font-serif font-bold text-church-800 mt-3 group-hover:text-church-600 transition-colors">
                     {event.title}
                   </h3>
+                  {event.event_end && <p className="font-semibold">{dateRange(event)}</p>}
                   <p className="text-slate-500 mt-2 line-clamp-1 text-lg">
                     {event.description}
                   </p>

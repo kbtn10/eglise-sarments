@@ -9,7 +9,8 @@ import { Textarea } from "@/components/ui/textarea"
 import { toast } from "sonner"
 import CatecheseAdmin, { registrationApi } from "@/components/CatecheseAdmin"
 import { markMessageRead } from "@/lib/message-read.mjs"
-import { eventDateParts, eventPayload, saveEvent } from "@/lib/event-date.mjs"
+import { archiveChange, publicationPayload, savePublication } from "@/lib/publications.mjs"
+import { PublicationList, PublicationOptions } from "@/components/PublicationTools"
 import {
   LogOut, Plus, Trash2, Edit2, Upload, Mail, MessageSquareOff,
   Cross, Calendar, Newspaper, Heart, Clock, Inbox, FileText,
@@ -98,14 +99,15 @@ export default function AdminDashboard() {
 
   const fetchData = async () => {
     const { data: msg } = await supabase.from('messages').select('*').order('created_at', { ascending: false })
-    const { data: nw } = await supabase.from('news').select('*').order('created_at', { ascending: false })
-    const { data: ev } = await supabase.from('events').select('*').order('event_date', { ascending: true })
+    const { data: nw, error: newsError } = await supabase.from('news').select('*').order('created_at', { ascending: false })
+    const { data: ev, error: eventsError } = await supabase.from('events').select('*').order('event_date', { ascending: true })
     const { data: intent } = await supabase.from('intentions').select('*').order('created_at', { ascending: false })
     const { data: funs } = await supabase.from('funerailles').select('*').order('date_funerailles', { ascending: true })
     const { data: certs } = await supabase.from('demandes_certificat').select('*').order('created_at', { ascending: false })
     const { data: feuil } = await supabase.from('feuilles').select('*').order('date_semaine', { ascending: false })
 
     setMessages(msg || [])
+    if (newsError || eventsError) toast.error("Chargement des publications incomplet.")
     setNews(nw || [])
     setEvents(ev || [])
     setIntentions(intent || [])
@@ -145,6 +147,21 @@ export default function AdminDashboard() {
     if (isCertOpen) setIsCertOpen(false)
   }
 
+  async function toggleArchive(table, item) {
+    if (uploading) return
+    setUploading(true)
+    try {
+      const change = archiveChange(item)
+      await savePublication(supabase, table, change, item.id)
+      toast.success(change.is_archived ? "Archivé" : "Publié")
+      await fetchData()
+    } catch (error) {
+      toast.error(error.message)
+    } finally {
+      setUploading(false)
+    }
+  }
+
   // --- SAVE FLOW ---
   const handleSave = async (e) => {
     e.preventDefault()
@@ -154,24 +171,11 @@ export default function AdminDashboard() {
       let payload = {}
       let table = ""
 
-      if (modalType === "news") {
-        table = "news"
-        let imageUrl = formData.get('image_url')
-        const imageFile = formData.get('image_file')
-        if (imageFile && imageFile.size > 0) {
-          imageUrl = await uploadImage(imageFile)
-        }
-        payload = {
-          title: formData.get('title'),
-          excerpt: formData.get('excerpt'),
-          content: formData.get('content'),
-          category: formData.get('category'),
-          image_url: imageUrl || null,
-          is_featured: formData.get('is_featured') === 'on'
-        }
-      } else if (modalType === "event") {
-        table = "events"
-        payload = eventPayload(formData)
+      if (modalType === "news" || modalType === "event") {
+        table = modalType === "news" ? "news" : "events"
+        payload = publicationPayload(modalType, formData, editingItem)
+        const imageFile = formData.get("image_file")
+        if (imageFile?.size) payload.image_url = await uploadImage(imageFile)
       } else if (modalType === "funerailles") {
         table = "funerailles"
         payload = {
@@ -201,8 +205,8 @@ export default function AdminDashboard() {
         }
       }
 
-      if (modalType === "event") {
-        await saveEvent(supabase, payload, editingItem?.id)
+      if (modalType === "event" || modalType === "news") {
+        await savePublication(supabase, table, payload, editingItem?.id)
         toast.success(editingItem ? "Modifié avec succès" : "Ajouté avec succès")
       } else if (editingItem) {
         await supabase.from(table).update(payload).eq('id', editingItem.id)
@@ -214,7 +218,7 @@ export default function AdminDashboard() {
       setIsModalOpen(false)
       fetchData()
     } catch (err) {
-      toast.error("Erreur de sauvegarde")
+      toast.error(["news", "event"].includes(modalType) ? err.message : "Erreur de sauvegarde")
     } finally {
       setUploading(false)
     }
@@ -366,21 +370,18 @@ export default function AdminDashboard() {
           {activeSection === "messages" && (
             <MessagesSection messages={messages} onView={viewMessage} />
           )}
-          {activeSection === "news" && (
-            <NewsSection
-              news={news}
-              onCreate={() => openModal("news")}
-              onEdit={(item) => openModal("news", item)}
-              onDelete={(item) => triggerDelete('news', item.id, item.title)}
-            />
-          )}
-          {activeSection === "events" && (
-            <EventsSection
-              events={events}
-              onCreate={() => openModal("event")}
-              onEdit={(item) => openModal("event", item)}
-              onDelete={(item) => triggerDelete('events', item.id, item.title)}
-            />
+          {["news", "events"].includes(activeSection) && (
+            <>
+              <SectionHeader title={activeSection === "news" ? "Actualités" : "Agenda"}
+                action={<PrimaryButton onClick={() => openModal(activeSection === "news" ? "news" : "event")}>
+                  <Plus className="size-4" /> {activeSection === "news" ? "Créer une actualité" : "Ajouter un événement"}
+                </PrimaryButton>} />
+              <PublicationList key={activeSection} rows={activeSection === "news" ? news : events}
+                event={activeSection === "events"} busy={uploading}
+                onEdit={item => openModal(activeSection === "news" ? "news" : "event", item)}
+                onArchive={item => toggleArchive(activeSection, item)}
+                onDelete={item => triggerDelete(activeSection, item.id, item.title)} />
+            </>
           )}
           {activeSection === "feuilles" && (
             <FeuillesSection
@@ -475,7 +476,7 @@ export default function AdminDashboard() {
               </DialogTitle>
             </DialogHeader>
 
-            <form onSubmit={handleSave} className="space-y-5">
+            <form id="content-form" onSubmit={handleSave} className="space-y-5">
               {modalType === "news" && (
                 <>
                   <FormField label="Titre">
@@ -484,24 +485,12 @@ export default function AdminDashboard() {
                   <FormField label="Résumé">
                     <Textarea name="excerpt" defaultValue={editingItem?.excerpt} required className={`min-h-[80px] ${textareaClass}`} />
                   </FormField>
-                  <FormField label="Contenu complet">
-                    <Textarea name="content" defaultValue={editingItem?.content} required className={`min-h-[160px] ${textareaClass}`} />
+                  <FormField label={editingItem?.template_slug ? "Introduction facultative · mise en page spéciale conservée" : "Contenu complet"}>
+                    <Textarea name="content" defaultValue={editingItem?.content} required={!editingItem?.template_slug} className={`min-h-[160px] ${textareaClass}`} />
                   </FormField>
-                  <div className="grid grid-cols-2 gap-4 items-end">
-                    <FormField label="Catégorie">
-                      <Input name="category" defaultValue={editingItem?.category} required className={inputClass} />
-                    </FormField>
-                    <div className="flex items-center gap-2 h-11">
-                      <input
-                        type="checkbox"
-                        name="is_featured"
-                        defaultChecked={editingItem?.is_featured}
-                        id="feat"
-                        className="h-4 w-4 rounded accent-[#3B82F6]"
-                      />
-                      <label htmlFor="feat" className="text-sm font-medium text-[#475569]">À la une</label>
-                    </div>
-                  </div>
+                  <FormField label="Catégorie">
+                    <Input name="category" defaultValue={editingItem?.category} required className={inputClass} />
+                  </FormField>
                   <FormField label="Image de l'article">
                     <label
                       htmlFor="news-image-upload"
@@ -608,7 +597,8 @@ export default function AdminDashboard() {
                 </>
               )}
 
-              <div className="flex justify-end gap-3 pt-4">
+              {["news", "event"].includes(modalType) && <PublicationOptions kind={modalType} item={editingItem} />}
+              <div className="flex flex-wrap justify-end gap-3 pt-4">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
@@ -790,26 +780,6 @@ function EmptyState({ icon: Icon, label }) {
   )
 }
 
-function CardThumbnail({ src, fallback }) {
-  if (src) {
-    return <img src={src} className="w-[60px] h-[60px] rounded-lg object-cover shrink-0" alt="" />
-  }
-  return (
-    <div className="w-[60px] h-[60px] rounded-lg bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center text-xl font-semibold shrink-0">
-      {fallback?.[0]?.toUpperCase() || "?"}
-    </div>
-  )
-}
-
-function CategoryBadge({ children }) {
-  if (!children) return null
-  return (
-    <span className="inline-flex items-center px-3 py-0.5 rounded-full bg-[#EFF6FF] text-[#3B82F6] text-[11px] font-medium uppercase tracking-wide">
-      {children}
-    </span>
-  )
-}
-
 function MessagesSection({ messages, onView }) {
   if (messages.length === 0) {
     return <EmptyState icon={MessageSquareOff} label="Votre boîte est vide." />
@@ -841,102 +811,6 @@ function MessagesSection({ messages, onView }) {
           </button>
         ))}
       </div>
-    </>
-  )
-}
-
-function NewsSection({ news, onCreate, onEdit, onDelete }) {
-  return (
-    <>
-      <SectionHeader
-        title="Toutes les actualités"
-        action={
-          <PrimaryButton onClick={onCreate}>
-            <Plus className="h-4 w-4" /> Créer une news
-          </PrimaryButton>
-        }
-      />
-      {news.length === 0 ? (
-        <EmptyState icon={Newspaper} label="Aucune actualité publiée." />
-      ) : (
-        <div className="space-y-3">
-          {news.map(item => (
-            <div
-              key={item.id}
-              className="bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.05)] hover:shadow-md hover:border-[#CBD5E1] transition-all duration-200 flex items-center gap-4 animate-in fade-in duration-300"
-            >
-              <CardThumbnail src={item.image_url} fallback={item.title} />
-              <div className="flex-1 min-w-0">
-                <p className="font-semibold text-[#1E293B] truncate mb-1.5">{item.title}</p>
-                <div className="flex items-center gap-3 flex-wrap">
-                  <CategoryBadge>{item.category}</CategoryBadge>
-                  {item.is_featured && (
-                    <span className="inline-flex items-center px-3 py-0.5 rounded-full bg-[#FFFBEB] text-[#F59E0B] text-[11px] font-medium uppercase tracking-wide">
-                      À la une
-                    </span>
-                  )}
-                  {item.created_at && (
-                    <span className="text-[13px] text-[#94A3B8]">
-                      {displayDate(item.created_at)}
-                    </span>
-                  )}
-                </div>
-              </div>
-              <div className="flex gap-1 shrink-0">
-                <IconButton onClick={() => onEdit(item)}><Edit2 className="h-4 w-4" /></IconButton>
-                <IconButton onClick={() => onDelete(item)} variant="delete"><Trash2 className="h-4 w-4" /></IconButton>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-    </>
-  )
-}
-
-function EventsSection({ events, onCreate, onEdit, onDelete }) {
-  return (
-    <>
-      <SectionHeader
-        title="Agenda de l'unité"
-        action={
-          <PrimaryButton onClick={onCreate}>
-            <Plus className="h-4 w-4" /> Ajouter un événement
-          </PrimaryButton>
-        }
-      />
-      {events.length === 0 ? (
-        <EmptyState icon={Calendar} label="Aucun événement programmé." />
-      ) : (
-        <div className="space-y-3">
-          {events.map(ev => (
-            <div
-              key={ev.id}
-              className="bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.05)] hover:shadow-md hover:border-[#CBD5E1] transition-all duration-200 flex items-center gap-4 animate-in fade-in duration-300"
-            >
-              <div className="bg-[#EFF6FF] text-[#3B82F6] h-[60px] w-[60px] rounded-lg flex flex-col items-center justify-center font-bold leading-none shrink-0">
-                <span className="text-lg">{eventDateParts(ev).day}</span>
-                <span className="text-[10px] uppercase mt-0.5">{eventDateParts(ev).month}</span>
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="font-semibold text-[#1E293B] truncate mb-1">{ev.title}</p>
-                <div className="flex items-center gap-3 flex-wrap">
-                  {ev.category && <CategoryBadge>{ev.category}</CategoryBadge>}
-                  {ev.location && (
-                    <span className="text-[13px] text-[#64748B] flex items-center gap-1">
-                      <Clock className="h-3 w-3" /> {ev.location}
-                    </span>
-                  )}
-                </div>
-              </div>
-              <div className="flex gap-1 shrink-0">
-                <IconButton onClick={() => onEdit(ev)}><Edit2 className="h-4 w-4" /></IconButton>
-                <IconButton onClick={() => onDelete(ev)} variant="delete"><Trash2 className="h-4 w-4" /></IconButton>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
     </>
   )
 }

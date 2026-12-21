@@ -1,14 +1,12 @@
+import { templateMetadata, templatePost } from "@/lib/public-news"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import Link from "next/link"
 import { ChevronLeft, Tag, FileText, ExternalLink, Calendar, Clock, MapPin, Ticket, PlayCircle } from "lucide-react"
 
-export const metadata = {
-  title: "« Du bitume à la plume » — poésie de rue",
-  description:
-    "Spectacle de poésie de rue de Jonathan Carrier et ses amis musiciens, dimanche 20 décembre 2026 à 14h30, paroisse Saint-Curé d'Ars (Forest). Entrée libre.",
-  openGraph: { images: ["/actualites/du-bitume-a-la-plume-affiche.jpg"] },
-}
+export const dynamic = "force-dynamic"
+const slug = "du-bitume-a-la-plume"
+export const generateMetadata = () => templateMetadata(slug)
 
 const AFFICHE_PDF = "/actualites/du-bitume-a-la-plume-affiche.pdf"
 const PRESENTATION_PDF = "/actualites/du-bitume-a-la-plume-presentation.pdf"
@@ -21,7 +19,8 @@ const infos = [
   { icon: Ticket, label: "Entrée", value: "Libre · panier de soutien au profit des artistes" },
 ]
 
-export default function DuBitumeALaPlumePage() {
+export default async function DuBitumeALaPlumePage() {
+  const post = await templatePost(slug)
   return (
     <>
       <Navbar />
@@ -35,7 +34,8 @@ export default function DuBitumeALaPlumePage() {
             <div className="flex items-center gap-2 text-xs font-bold text-church-100 uppercase tracking-widest mb-4">
               <Tag className="h-3 w-3" /> Événement • Poésie de rue
             </div>
-            <h1 className="text-4xl md:text-6xl font-serif font-bold mb-6">Du bitume à la plume</h1>
+            <h1 className="text-4xl md:text-6xl font-serif font-bold mb-6">{post.title}</h1>
+            {post.content && <p className="mb-4 whitespace-pre-line">{post.content}</p>}
             <p className="text-church-100 text-lg md:text-xl leading-relaxed">
               Le spectacle de Jonathan Carrier, poète de rue, et de ses amis musiciens, à la paroisse Saint-Curé d'Ars.
             </p>

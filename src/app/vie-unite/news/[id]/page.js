@@ -1,3 +1,5 @@
+import { readable, articlePath, publicationState } from "@/lib/publications.mjs"
+import { redirect } from "next/navigation"
 import { supabase } from "@/lib/supabase"
 import { notFound } from "next/navigation"
 import { newsCover } from "@/lib/news-cover.mjs"
@@ -20,11 +22,11 @@ export async function generateMetadata({ params }) {
   const { id } = await params
   const { data: post } = await supabase
     .from('news')
-    .select('title, excerpt, image_url')
+    .select('*')
     .eq('id', id)
     .single()
 
-  if (!post) return {}
+  if (!readable(post)) return {}
 
   return {
     title: post.title,
@@ -41,7 +43,9 @@ export default async function ArticleDetailPage({ params }) {
   const { id } = await params
   const { data: post, error } = await supabase.from('news').select('*').eq('id', id).single()
 
-  if (error || !post) return notFound()
+  if (error || !readable(post)) return notFound()
+  if (post.template_slug) redirect(articlePath(post))
+  const archived = publicationState(post) === "archived"
 
   // On sépare le texte par les doubles retours à la ligne pour créer des paragraphes
   const paragraphs = (post.content || post.excerpt || "")
@@ -58,7 +62,7 @@ export default async function ArticleDetailPage({ params }) {
       <Navbar />
       <main className="min-h-screen bg-white pb-24">
         <div className="container mx-auto px-4 pt-10">
-          <Link href="/vie-unite/news" className="group flex items-center text-slate-400 hover:text-church-800 transition-colors w-fit">
+          <Link href={archived ? "/vie-unite/news?archives=1" : "/vie-unite/news"} className="group flex items-center text-slate-400 hover:text-church-800 transition-colors w-fit">
             <ChevronLeft className="mr-1 h-4 w-4" />
             <span className="text-xs font-bold uppercase tracking-widest text-slate-500">Retour</span>
           </Link>
@@ -66,11 +70,11 @@ export default async function ArticleDetailPage({ params }) {
 
         <article className="mt-12">
           <header className="container mx-auto px-4 max-w-2xl text-center mb-12">
-            <span className="text-church-600 font-bold text-[10px] uppercase tracking-[0.2em] mb-4 block">{post.category}</span>
+            <span className="text-church-600 font-bold text-[10px] uppercase tracking-[0.2em] mb-4 block">{archived && "Archive · "}{post.category}</span>
             <h1 className="text-3xl md:text-5xl font-serif font-bold text-church-900 leading-tight mb-6">{post.title}</h1>
             <div className="flex items-center justify-center gap-2 text-slate-400 text-sm">
               <Calendar className="h-4 w-4" />
-              <span>{new Date(post.created_at).toLocaleDateString('fr-BE', { timeZone: 'Europe/Brussels', day: 'numeric', month: 'long', year: 'numeric' })}</span>
+              <span>{new Date(post.publish_on || post.created_at).toLocaleDateString('fr-BE', { timeZone: 'Europe/Brussels', day: 'numeric', month: 'long', year: 'numeric' })}</span>
             </div>
           </header>
 

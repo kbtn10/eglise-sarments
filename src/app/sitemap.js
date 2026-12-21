@@ -1,5 +1,7 @@
 import { PAROISSES_DATA } from "@/data/paroisses-data"
-import { supabase } from "@/lib/supabase"
+import { publicNews } from "@/lib/public-news"
+import { articlePath } from "@/lib/publications.mjs"
+export const dynamic = "force-dynamic"
 
 export const baseUrl = "https://www.sarmentsforestois.be"
 
@@ -8,10 +10,6 @@ const STATIC_ROUTES = [
   { path: "/", priority: 1.0, changeFrequency: "weekly" },
   { path: "/vie-unite/messes", priority: 0.9, changeFrequency: "monthly" },
   { path: "/vie-unite/news", priority: 0.8, changeFrequency: "weekly" },
-  { path: "/vie-unite/news/action-vivre-ensemble", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/vie-unite/news/du-bitume-a-la-plume", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/vie-unite/news/lettre-avent-archeveque", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/vie-unite/news/lettre-pastorale-vous-serez-mes-temoins", priority: 0.6, changeFrequency: "monthly" },
   { path: "/vie-unite/feuilles", priority: 0.8, changeFrequency: "weekly" },
   { path: "/vie-unite/events", priority: 0.8, changeFrequency: "weekly" },
   { path: "/vie-unite/funerailles", priority: 0.6, changeFrequency: "weekly" },
@@ -58,14 +56,9 @@ export default async function sitemap() {
   // sitemap incomplet à un build cassé.
   let newsEntries = []
   try {
-    const { data } = await supabase
-      .from("news")
-      .select("id, created_at")
-      .order("created_at", { ascending: false })
-      .limit(500)
-
-    newsEntries = (data || []).map((post) => ({
-      url: `${baseUrl}/vie-unite/news/${post.id}`,
+    const { current, archives } = await publicNews()
+    newsEntries = [...current, ...archives].map((post) => ({
+      url: baseUrl + articlePath(post),
       lastModified: post.created_at ? new Date(post.created_at) : now,
       changeFrequency: "yearly",
       priority: 0.5,

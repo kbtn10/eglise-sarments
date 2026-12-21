@@ -1,7 +1,9 @@
 import Navbar from "@/components/Navbar"
 import EditorialBanner from "@/components/EditorialBanner"
 import Footer from "@/components/Footer"
-import ChristmasScheduleLink from "@/components/ChristmasScheduleLink"
+import Announcement from "@/components/Announcement"
+import { CHRISTMAS_SCHEDULE_ID } from "@/lib/christmas-schedule.mjs"
+import { publicNews } from "@/lib/public-news"
 import { Clock, Calendar, Cross, DoorOpen } from "lucide-react"
 import Link from "next/link"
 import CelebrationTime from "@/components/CelebrationTime"
@@ -15,15 +17,16 @@ const masses = parishes.flatMap(([slug, parish]) =>
 
 const card = "min-w-0 rounded-[2rem] border border-slate-100 bg-white p-5 shadow-sm sm:p-8"
 
-// Refresh the seasonal shortcut without changing the regular schedule.
-export const revalidate = 3600
+export const dynamic = "force-dynamic"
 
 export const metadata = {
   title: "Horaires des messes",
   description: "Tous les horaires des messes des cinq paroisses de l'unité pastorale des Sarments Forestois à Forest.",
 }
 
-export default function MessesPage() {
+export default async function MessesPage() {
+  const { current } = await publicNews().catch(() => ({ current: [] }))
+  const christmas = current.find(p => p.id === CHRISTMAS_SCHEDULE_ID && p.is_banner)
   return (
     <>
       <Navbar />
@@ -37,7 +40,7 @@ export default function MessesPage() {
         />
 
         <div className="container relative mx-auto -mt-10 px-4">
-          <ChristmasScheduleLink className="relative mb-8" />
+          <Announcement post={christmas} className="relative mb-8" />
           <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-2">
             <MassList title="Messes dominicales" type="sunday" icon={Calendar} />
             <MassList title="Messes en semaine" type="weekday" icon={Clock} />

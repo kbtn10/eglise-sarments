@@ -1,3 +1,5 @@
+import ArchiveNav from "@/components/ArchiveNav"
+import { agendaSections, dateRange } from "@/lib/publications.mjs"
 import SectionNav from "@/components/SectionNav"
 import { supabase } from "@/lib/supabase";
 import Navbar from "@/components/Navbar";
@@ -14,11 +16,15 @@ export const metadata = {
   description: "L'agenda des événements de l'unité pastorale des Sarments Forestois à Forest.",
 }
 
-export default async function EventsPage() {
-  const { data: events } = await supabase
+export default async function EventsPage({ searchParams }) {
+  const archive = (await searchParams).archives === "1"
+  const { data } = await supabase
     .from('events')
     .select('*')
     .order('event_date', { ascending: true });
+
+  const { upcoming, past } = agendaSections(data || [])
+  const events = archive ? past : upcoming
 
   return (
     <>
@@ -34,10 +40,11 @@ export default async function EventsPage() {
         />
 
         <div className="container mx-auto px-4 py-16 max-w-4xl">
+          <ArchiveNav archive={archive} path="/vie-unite/events" labels={["À venir", "Événements passés"]} />
           <div className="space-y-8">
             {!events?.length && (
               <p className="text-center text-church-600">
-                {events ? "Aucun événement annoncé pour le moment." : "L’agenda est temporairement indisponible."}
+                {!data ? "L’agenda est temporairement indisponible." : archive ? "Aucun événement passé." : "Aucun événement annoncé pour le moment."}
               </p>
             )}
             {events?.map((event) => (
@@ -51,6 +58,7 @@ export default async function EventsPage() {
                 <div className="flex-grow">
                   <span className="text-xs font-bold text-church-600 bg-church-50 px-3 py-1 rounded-full">{event.category}</span>
                   <h2 className="text-3xl font-serif font-bold text-church-800 mt-3">{event.title}</h2>
+                  {event.event_date && <p className="mt-2 font-semibold">{dateRange(event)}</p>}
                   <p className="text-slate-500 mt-2 text-lg">{event.description}</p>
                   
                   <div className="flex flex-wrap gap-6 mt-6 pt-6 border-t border-slate-100">
