@@ -35,7 +35,7 @@ const News = ({ data }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           
           {/* ARTICLE À LA UNE */}
-          <Link href={articlePath(featuredPost)} className="lg:col-span-7 group">
+          <Link data-news-card href={articlePath(featuredPost)} className="lg:col-span-7 group">
             <div className="relative h-[450px] overflow-hidden rounded-[2.5rem] mb-6 shadow-lg bg-slate-100">
               <img 
                 src={newsCover(featuredPost.image_url)}
@@ -68,7 +68,7 @@ const News = ({ data }) => {
           {/* ARTICLES SECONDAIRES */}
           <div className="lg:col-span-5 flex flex-col gap-10">
             {secondaryPosts.map((post) => (
-              <Link href={articlePath(post)} key={post.id} className="flex gap-4 sm:gap-6 group">
+              <Link data-news-card href={articlePath(post)} key={post.id} className="flex gap-4 sm:gap-6 group">
                 <div className="size-24 sm:size-32 md:size-40 flex-shrink-0 overflow-hidden rounded-[2rem] shadow-md bg-slate-100">
                   <img 
                     src={newsCover(post.image_url)}

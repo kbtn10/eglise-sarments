@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import AccessibilityToggle from "@/components/AccessibilityToggle"
-import { ChevronDown, ChevronRight, HandHeart, Home, Menu, MessageCircle, X } from "lucide-react"
+import { ArrowUp, ChevronDown, ChevronRight, HandHeart, Home, Menu, MessageCircle, X } from "lucide-react"
 import { contact, donation, home, navigation } from "@/data/navigation.mjs"
 import { Button } from "@/components/ui/button"
 import {
@@ -17,9 +17,59 @@ import {
   Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger,
 } from "@/components/ui/sheet"
 
-export default function Navbar() {
+// N’animer que les éléments qui arrivent à l’écran, une seule fois.
+// La page reste entièrement lisible sans JS ni IntersectionObserver.
+function observeSections() {
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+  const observer = new IntersectionObserver(entries => {
+    let order = 0
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue
+      observer.unobserve(target)
+      if (target.matches(":focus-within, :target")) continue
+      if (target.hasAttribute("data-news-card")) {
+        target.style.setProperty("--entry-delay", Math.min(order++, 2) * 75 + "ms")
+      }
+      target.classList.add("entered-view")
+    }
+  })
+  document.querySelectorAll("main section:not(#news), main [data-news-card]").forEach(node => {
+    if (node.tagName === "SECTION" && (node.parentElement.closest("section") || node.querySelector("h1"))) return
+    if (node.getBoundingClientRect().top >= window.innerHeight) observer.observe(node)
+  })
+  return () => observer.disconnect()
+}
+
+function BackToTop() {
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    const update = () => setVisible(window.scrollY > window.innerHeight * 0.65)
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    return () => window.removeEventListener("scroll", update)
+  }, [])
+
+  function returnToTop(e) {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    e.currentTarget.closest("nav").querySelector("a")?.focus({ preventScroll: true })
+    window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" })
+  }
+
   return (
-    <nav aria-label="Navigation principale" className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
+    <button className="back-top grid size-11 shrink-0 place-items-center rounded-full bg-church-800 text-white hover:bg-church-700 print:hidden"
+      type="button" aria-label="Retour en haut" title="Retour en haut"
+      disabled={!visible} aria-hidden={!visible} onClick={returnToTop}>
+      <ArrowUp className="size-5" aria-hidden="true" />
+    </button>
+  )
+}
+
+export default function Navbar() {
+  useEffect(observeSections, [])
+
+  return (
+    <nav aria-label="Navigation principale" className="site-nav sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
       <div className="container mx-auto flex h-20 items-center justify-between px-4 lg:px-8">
         <Link href={home.href} className="group flex items-center" aria-label="Sarments Forestois — Accueil">
           <Image
@@ -33,6 +83,7 @@ export default function Navbar() {
         </Link>
         <DesktopMenu />
         <div className="flex items-center gap-2">
+          <BackToTop />
           <AccessibilityToggle />
           <MobileMenu />
         </div>
@@ -56,7 +107,7 @@ function DesktopMenu() {
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align={last ? "end" : "start"}
-              className={`rounded-2xl border-slate-100 bg-white p-2 shadow-2xl ${index === 0 || last ? "min-w-[220px]" : "min-w-[240px]"}`}
+              className={`site-dropdown rounded-2xl border-slate-100 bg-white p-2 shadow-2xl ${index === 0 || last ? "min-w-[220px]" : "min-w-[240px]"}`}
             >
               {links.map(({ label, href, icon: Icon, color }) => (
                 <DropdownMenuItem key={href} asChild>
@@ -73,7 +124,7 @@ function DesktopMenu() {
       <Link href={donation.href} className="flex items-center text-sm font-bold text-amber-600 hover:text-amber-700">
         <HandHeart aria-hidden="true" className="mr-1 size-4" /> {donation.label}
       </Link>
-      <Button asChild className="rounded-full bg-church-800 px-6 font-bold text-white! shadow-lg transition-transform hover:scale-105">
+      <Button asChild className="rounded-full bg-church-800 px-6 font-bold text-white! shadow-lg">
         <Link href={contact.href}>{contact.label}</Link>
       </Button>
     </div>
@@ -107,7 +158,7 @@ function MobileMenu() {
         side="right"
         showCloseButton={false}
         aria-describedby={undefined}
-        className="h-dvh w-full gap-0 border-none bg-white p-0 shadow-2xl sm:max-w-sm"
+        className="mobile-menu h-dvh w-[calc(100%-1rem)] gap-0 border-none bg-white p-0 shadow-2xl sm:max-w-sm"
       >
         <SheetHeader className="shrink-0 flex-row items-center justify-between border-b border-church-100 px-5 py-3 [@media(max-height:480px)]:py-1">
           <SheetTitle className="font-serif text-2xl font-bold text-church-800">Menu principal</SheetTitle>

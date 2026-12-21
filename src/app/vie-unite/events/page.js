@@ -37,7 +37,7 @@ export default async function EventsPage({ searchParams }) {
 
         <div className="container mx-auto px-4 py-16 max-w-4xl">
           <ArchiveNav archive={archive} path="/vie-unite/events" labels={["À venir", "Événements passés"]} />
-          <div className="space-y-8">
+          <div key={String(archive)} className="period-content space-y-8">
             {unavailable && <p className="text-center">Certaines dates sont temporairement indisponibles.</p>}
             {!unavailable && !events.length && (
               <p className="text-center text-church-600">

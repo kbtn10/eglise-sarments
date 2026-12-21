@@ -38,9 +38,9 @@ export default async function NewsPage({ searchParams }) {
         <div className="container mx-auto px-4 py-16">
           <ArchiveNav archive={archive} path="/vie-unite/news" labels={["À lire", "Archives"]} />
           {!news.length && <p className="text-center">{unavailable ? "Actualités temporairement indisponibles." : archive ? "Aucune actualité archivée." : "Aucune actualité pour le moment."}</p>}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div key={String(archive)} className="period-content grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {news.map((post) => (
-              <Link href={articlePath(post)} key={post.id} className="group">
+              <Link data-news-card href={articlePath(post)} key={post.id} className="group">
                 <div className="bg-white rounded-[2rem] overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300">
                   <div className="h-64 overflow-hidden">
                     <img

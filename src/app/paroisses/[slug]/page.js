@@ -30,9 +30,9 @@ export default async function ParoissePage({ params }) {
     <>
       <Navbar />
       <main className="min-h-screen bg-white">
-        <header className="relative isolate flex min-h-72 items-center justify-center bg-church-900 px-4 py-20 md:min-h-96">
+        <header className="parish-banner relative isolate overflow-hidden flex min-h-72 items-center justify-center bg-church-900 px-4 py-20 md:min-h-96">
           <Image src={data.image} alt="" fill priority sizes="100vw"
-            className="-z-20 object-cover" style={{ objectPosition: data.photo.focus }} />
+            className="banner-image -z-20 object-cover" style={{ objectPosition: data.photo.focus }} />
           <div className="absolute inset-0 -z-10 bg-linear-to-t from-church-900/80 via-church-900/50 to-church-900/15" />
           <h1 className="text-center font-serif text-4xl font-bold text-balance text-white drop-shadow-lg md:text-6xl">
             {data.name}

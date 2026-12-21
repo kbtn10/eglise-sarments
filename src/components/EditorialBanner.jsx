@@ -10,7 +10,7 @@ export function EditorialBannerBackdrop({ image, focus = "50% 50%", align = "cen
         sizes="100vw"
         loading="eager"
         fetchPriority="high"
-        className="object-cover"
+        className="banner-image object-cover"
         style={{ objectPosition: focus }}
       />
       <div
