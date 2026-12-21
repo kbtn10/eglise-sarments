@@ -20,7 +20,7 @@ const Hero = () => {
           Un lieu de foi, d'espoir et d'amour pour tous au sein de l'Unité Pastorale des Sarments Forestois.
         </p>
         
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5">
+        <div className="hero-actions mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5">
           <Button asChild size="lg" className="bg-white text-church-900 hover:bg-church-50 rounded-full px-7 sm:px-10 text-base sm:text-lg font-bold h-14 sm:h-16 shadow-xl transition-all">
             <Link href="/vie-unite/messes">
               <Clock aria-hidden="true" className="mr-2 size-6" />

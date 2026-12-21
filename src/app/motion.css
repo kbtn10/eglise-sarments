@@ -1,0 +1,127 @@
+/* Animations des pages publiques : le rendu sans animation est l’état final. */
+.site-nav:has(.back-top:enabled) {
+  background-color: rgb(255 255 255 / 96%);
+  box-shadow: 0 4px 20px rgb(6 22 38 / 9%);
+}
+
+.back-top:disabled {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-slot="sheet-overlay"] {
+  background-color: rgb(6 22 38 / 42%);
+  backdrop-filter: blur(5px);
+}
+
+@keyframes page-in {
+  from { opacity: .8; }
+  to { opacity: 1; }
+}
+
+@keyframes lift-in {
+  from { opacity: .22; translate: 0 15px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes banner-zoom {
+  from { transform: scale(1.045); }
+  to { transform: scale(1); }
+}
+
+@keyframes expand-menu {
+  from { height: 0; opacity: .3; }
+  to { height: var(--radix-accordion-content-height); opacity: 1; }
+}
+
+@keyframes collapse-menu {
+  from { height: var(--radix-accordion-content-height); opacity: 1; }
+  to { height: 0; opacity: .3; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .site-nav {
+    transition: background-color 240ms ease, box-shadow 240ms ease;
+  }
+
+  .back-top {
+    transition: opacity 200ms, translate 240ms, visibility 200ms;
+  }
+
+  .back-top:disabled { translate: 0 6px; }
+
+  .site-nav ~ main {
+    animation: page-in 220ms ease-out;
+  }
+
+  .banner-image {
+    animation: banner-zoom 4.8s cubic-bezier(.15,.55,.3,1);
+  }
+
+  .site-nav ~ main h1,
+  .site-nav ~ main h1 + p:not(.absolute),
+  .hero-actions,
+  .entered-view,
+  .period-content,
+  [data-slot="tabs-content"][data-state="active"] {
+    animation: lift-in 460ms cubic-bezier(.18,.75,.22,1) var(--entry-delay, 0ms) backwards;
+  }
+
+  .site-nav ~ main h1 + p:not(.absolute) { --entry-delay: 80ms; }
+  .hero-actions { --entry-delay: 155ms; }
+  .period-content { animation-duration: 280ms; }
+  .entered-view:focus-within { animation: none; }
+
+  .site-nav [data-slot="dropdown-menu-trigger"] svg {
+    transition: rotate 200ms ease;
+  }
+
+  .site-nav [data-slot="dropdown-menu-trigger"][data-state="open"] svg { rotate: 180deg; }
+
+  .site-dropdown[data-state="open"] {
+    animation-duration: 200ms;
+    animation-timing-function: cubic-bezier(.16,.8,.24,1);
+  }
+
+  .site-dropdown[data-state="closed"] { animation-duration: 130ms; }
+  .mobile-menu[data-state="open"] { animation-duration: 320ms; animation-timing-function: cubic-bezier(.2,.8,.25,1); }
+  .mobile-menu[data-state="closed"] { animation-duration: 210ms; }
+  .mobile-menu [data-slot="accordion-content"][data-state="open"] { animation: expand-menu 240ms ease-out; }
+  .mobile-menu [data-slot="accordion-content"][data-state="closed"] { animation: collapse-menu 180ms ease-in; }
+
+  .site-nav ~ main nav a,
+  .site-dropdown [data-slot="dropdown-menu-item"],
+  .mobile-menu nav a {
+    transition: color 180ms, background-color 180ms, border-color 180ms;
+  }
+
+  :is(.site-nav, .mobile-menu, .site-nav ~ main) :is([data-slot="button"], button[type="submit"], #je-souhaite a) {
+    transition: translate 180ms, scale 150ms, color 180ms, background-color 180ms, border-color 180ms, box-shadow 200ms;
+  }
+
+  :is(.site-nav, .mobile-menu, .site-nav ~ main) :is([data-slot="button"], button[type="submit"], #je-souhaite a):active {
+    scale: .975;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(.site-nav, .site-nav ~ main) :is([data-slot="button"], button[type="submit"], #je-souhaite a):hover:not(:disabled) {
+      translate: 0 -2px;
+      box-shadow: 0 8px 18px rgb(6 22 38 / 12%);
+    }
+
+    .parish-banner img { transition: scale 750ms ease; }
+    .parish-banner:hover img { scale: 1.035; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  :is(.site-nav, .site-nav ~ main, .site-dropdown, .mobile-menu, [data-slot="sheet-overlay"]),
+  :is(.site-nav, .site-nav ~ main, .site-dropdown, .mobile-menu) :not(.animate-spin) {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  :is(.site-nav, .site-nav ~ main) :is(img, [data-slot="button"]) { scale: none !important; }
+}
