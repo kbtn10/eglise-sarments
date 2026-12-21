@@ -1,4 +1,4 @@
-import { readable, articlePath, publicationState } from "@/lib/publications.mjs"
+import { readable, articlePath, publicationState, linkedEvent, dateRange } from "@/lib/publications.mjs"
 import { redirect } from "next/navigation"
 import { supabase } from "@/lib/supabase"
 import { notFound } from "next/navigation"
@@ -46,6 +46,7 @@ export default async function ArticleDetailPage({ params }) {
   if (error || !readable(post)) return notFound()
   if (post.template_slug) redirect(articlePath(post))
   const archived = publicationState(post) === "archived"
+  const event = linkedEvent(post)
 
   // On sépare le texte par les doubles retours à la ligne pour créer des paragraphes
   const paragraphs = (post.content || post.excerpt || "")
@@ -72,6 +73,9 @@ export default async function ArticleDetailPage({ params }) {
           <header className="container mx-auto px-4 max-w-2xl text-center mb-12">
             <span className="text-church-600 font-bold text-[10px] uppercase tracking-[0.2em] mb-4 block">{archived && "Archive · "}{post.category}</span>
             <h1 className="text-3xl md:text-5xl font-serif font-bold text-church-900 leading-tight mb-6">{post.title}</h1>
+            {event && <p className="mb-5 rounded-2xl bg-church-50 p-4 font-semibold text-church-800 wrap-anywhere">
+              {dateRange(event)} · {event.location}
+            </p>}
             <div className="flex items-center justify-center gap-2 text-slate-400 text-sm">
               <Calendar className="h-4 w-4" />
               <span>{new Date(post.publish_on || post.created_at).toLocaleDateString('fr-BE', { timeZone: 'Europe/Brussels', day: 'numeric', month: 'long', year: 'numeric' })}</span>

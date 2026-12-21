@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises"
 import { createClient } from "@supabase/supabase-js"
-import { archiveChange, publicationPayload, publicationState, savePublication } from "../src/lib/publications.mjs"
+import { archiveChange, defaultAgenda, eventCategory, publicationPayload, publicationState, savePublication } from "../src/lib/publications.mjs"
 
 async function run() {
   const [file, flag, ...rest] = process.argv.slice(2)
@@ -14,7 +14,8 @@ async function run() {
   if ((action !== "save" || "id" in input) && !String(id ?? "").trim()) throw Error("Identifiant requis.")
   const fields = ["kind", "id", "action"]
   if (action === "save") fields.push("title", "category", "publish_on", "is_draft",
-    ...(kind === "news" ? ["excerpt", "content", "prominence", "image_url", "expires_on"]
+    ...(kind === "news" ? ["excerpt", "content", "prominence", "image_url", "expires_on",
+      "show_in_agenda", "agenda_date", "agenda_end", "agenda_start_time", "agenda_end_time", "agenda_location"]
       : ["event_date", "event_end", "location", "description"]))
   if (Object.keys(input).some(k => !fields.includes(k))) throw Error("Champ inconnu dans le fichier.")
   if ("is_draft" in input && typeof input.is_draft !== "boolean") throw Error("is_draft doit être true ou false.")
@@ -41,6 +42,15 @@ async function run() {
     const form = new URLSearchParams()
     for (const field of fields) form.set(field, values[field] ?? "")
     form.set("is_draft", values.is_draft ? "on" : "")
+    if (kind === "news") {
+      if ("show_in_agenda" in input && typeof input.show_in_agenda !== "boolean")
+        throw Error("show_in_agenda doit être true ou false.")
+      const details = Object.keys(input).some(k => k.startsWith("agenda_") && input[k])
+      const linked = input.show_in_agenda ?? (details || defaultAgenda(values.category, existing))
+      if ((linked && !eventCategory(values.category)) || (!linked && details))
+        throw Error("Pour remplir l’agenda, choisissez la catégorie Événement et activez show_in_agenda.")
+      form.set("show_in_agenda", linked ? "on" : "")
+    }
     payload = publicationPayload(kind, form, existing)
   } else {
     if (publicationState(existing) !== (action === "archive" ? "live" : "archived"))

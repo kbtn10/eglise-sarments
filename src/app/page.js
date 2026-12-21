@@ -1,4 +1,3 @@
-import { supabase } from "@/lib/supabase";
 import Navbar from "@/components/Navbar";
 
 export const dynamic = 'force-dynamic';
@@ -11,15 +10,13 @@ import News from "@/components/News";
 import Events from "@/components/Events";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import { publicNews } from "@/lib/public-news";
-import { agendaSections } from "@/lib/publications.mjs";
+import { publicNews, publicAgenda } from "@/lib/public-news";
 
 export default async function Home() {
-  const [{ banner, home }, { data: events }] = await Promise.all([
+  const [{ banner, home }, { upcoming }] = await Promise.all([
     publicNews().catch(() => ({ home: [] })),
-    supabase.from("events").select("*").order("event_date"),
+    publicAgenda(),
   ])
-  const { upcoming } = agendaSections(events || [])
 
   return (
     <>
