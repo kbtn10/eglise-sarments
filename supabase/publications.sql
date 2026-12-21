@@ -1,6 +1,7 @@
 -- Phase 3 : déployer le code avant de lancer ce script complet.
 -- Les dates sont des jours civils belges. Aucune suppression, aucun cron.
 begin;
+set local lock_timeout = '5s';
 
 -- Ne jamais réinitialiser une décision éditoriale en cas de deuxième exécution.
 select set_config('upsf.initial_setup', (not exists (
@@ -35,17 +36,19 @@ alter table public.events add constraint events_lifecycle check (
   and (publish_on is null or publish_on <= coalesce(event_end, event_date::date))
 );
 
--- Conserver les règles d'écriture du dashboard. Une politique restrictive
--- empêche qu'une ancienne politique SELECT permissive expose les brouillons.
+-- Ne pas activer la RLS à l'aveugle ni ajouter de droits de lecture.
+-- Conserver les droits et politiques existants, y compris ceux du dashboard.
 do $$
 declare t text;
 begin
   foreach t in array array['news','events'] loop
-    execute format('alter table public.%I enable row level security', t);
-    execute format('revoke insert, update, delete, truncate on public.%I from anon, public', t);
-    execute format('drop policy if exists publication_public on public.%I', t);
+    if not exists (
+      select 1 from pg_catalog.pg_tables
+      where schemaname = 'public' and tablename = t and rowsecurity
+    ) then
+      raise exception 'RLS désactivée sur public.% : migration annulée.', t;
+    end if;
     execute format('drop policy if exists publication_calendar on public.%I', t);
-    execute format('create policy publication_public on public.%I for select to anon using (true)', t);
     execute format($policy$
       create policy publication_calendar on public.%I as restrictive for select to anon
         using (not is_draft and (publish_on is null or publish_on <= (now() at time zone 'Europe/Brussels')::date))
