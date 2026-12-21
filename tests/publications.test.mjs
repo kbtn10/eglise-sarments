@@ -62,17 +62,36 @@ test("migration rejouable : deux anciennes tables, RLS permissive préexistante 
       create table news(id uuid primary key default gen_random_uuid(), title text, content text,
         excerpt text, category text, image_url text, created_at timestamptz default now(), is_featured boolean default false);
       create table events(id uuid primary key default gen_random_uuid(), event_date date);
-      grant all on events,news to anon,authenticated;
-      create policy prior_read on news for select using(true);
-      create policy prior_events on events for select using(true);
-      create policy editor on news for all to authenticated using(true);
+      grant select,insert,update,delete on events,news to public;
+      create schema auth;
+      grant usage on schema auth to public;
+      create function auth.role() returns text language sql stable as $$ select current_user::text $$;
+      alter table news enable row level security;
+      create policy "Admin delete news" on news for delete to authenticated using(true);
+      create policy "Admin delete events" on events for delete to authenticated using(true);
+      create policy "Admin full access" on news for all to public using(auth.role() = 'authenticated');
+      create policy "Admin full access" on events for all to public using(auth.role() = 'authenticated');
+      create policy "Allow public read" on news for select to public using(true);
+      create policy "Allow public read" on events for select to public using(true);
       insert into news (title) values ('initial');
       insert into news(id, title) values ('29c467ab-fbd5-4db4-bf05-4d043e2b51e8','Noël');
     `)
     const sql = await readFile(new URL("../supabase/publications.sql", import.meta.url),"utf8")
+    await assert.rejects(db.exec(sql), /RLS désactivée sur public.events/)
+    await db.exec("rollback")
+    assert.equal((await db.query("select * from news")).rows.length,2)
+    await db.exec("alter table events enable row level security")
+    const policies = async () => (await db.query(`
+      select * from pg_policies where schemaname='public' and policyname <> 'publication_calendar'
+      order by tablename, policyname
+    `)).rows
+    const before = await policies()
+    assert.equal(before.length, 6)
     await db.exec(sql)
+    assert.equal((await db.query("select title from news where is_banner")).rows[0].title, "Noël")
     await db.exec("update news set is_banner=false,expires_on=null where title='Noël'")
     await db.exec(sql)
+    assert.deepEqual(await policies(), before)
     assert.equal((await db.query("select * from news")).rows.length,6)
     assert.equal((await db.query("select * from news where is_banner")).rows.length,0)
     await db.exec(`
@@ -86,7 +105,20 @@ test("migration rejouable : deux anciennes tables, RLS permissive préexistante 
     assert.equal((await db.query("select * from news")).rows.length,7)
     assert.equal((await db.query("select * from events")).rows.length,0)
     await assert.rejects(db.exec("insert into news(title) values ('interdit')"))
+    await assert.rejects(db.exec("insert into events(event_date) values (current_date)"))
     await db.exec("reset role; set role authenticated")
     assert.equal((await db.query("select * from news")).rows.length,9)
+    assert.equal((await db.query("select * from events")).rows.length,2)
+    for (const table of ["news", "events"]) {
+      const { rows: [row] } = await db.query("insert into " + table + " (is_draft) values (true) returning id")
+      assert.equal((await db.query("update " + table + " set is_draft=false where id=$1 returning id", [row.id])).rows.length, 1)
+      assert.equal((await db.query("delete from " + table + " where id=$1 returning id", [row.id])).rows.length, 1)
+    }
+    await db.exec(`
+      reset role;
+      alter policy "Allow public read" on news using (title <> 'initial');
+      set role anon;
+    `)
+    assert.equal((await db.query("select * from news where title='initial'")).rows.length,0)
   } finally { await db.close() }
 })

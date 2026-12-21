@@ -2,6 +2,8 @@
 
 ## Mise en route (une seule fois)
 
+Prérequis : règles de sécurité par ligne (RLS) actives sur `news` et `events`. Le script s'arrête si ce n'est pas le cas. Il ajoute un filtre pour les visiteurs non connectés sans accorder de droits. La règle existante « Admin full access » vise tous les comptes authentifiés : vérifier que les comptes et les inscriptions sont réservés aux personnes habilitées avant d'utiliser les brouillons.
+
 1. Déployer la branche fusionnée sur le site public. Attendre la fin du déploiement.
 2. Exécuter tout `supabase/publications.sql` dans le SQL Editor du projet Supabase. Résultat attendu : `pages_speciales = 4`. Pas de tâche planifiée à créer.
 3. Recharger le dashboard et vérifier un brouillon non confidentiel dans Actualités. En navigation privée, ni sa fiche ni son titre ne doivent apparaître. Vérifier également l'Agenda.
