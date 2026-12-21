@@ -1,18 +1,17 @@
+import { templateMetadata, templatePost } from "@/lib/public-news"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import Link from "next/link"
 import { ChevronLeft, Tag, FileText, ExternalLink } from "lucide-react"
 
-export const metadata = {
-  title: "Lettre de l'Avent de l'archevêque Luc Terlinden",
-  description:
-    "« La paix, une mission enracinée dans la grâce » : la lettre de l'Avent 2026 de Mgr Luc Terlinden, archevêque de Malines-Bruxelles.",
-  openGraph: { images: ["/actualites/lettre-avent-2026-archeveque.jpg"] },
-}
+export const dynamic = "force-dynamic"
+const slug = "lettre-avent-archeveque"
+export const generateMetadata = () => templateMetadata(slug)
 
 const PDF = "/actualites/lettre-avent-2026-archeveque.pdf"
 
-export default function LettreAventArchevequePage() {
+export default async function LettreAventArchevequePage() {
+  const post = await templatePost(slug)
   return (
     <>
       <Navbar />
@@ -26,9 +25,8 @@ export default function LettreAventArchevequePage() {
             <div className="flex items-center gap-2 text-xs font-bold text-church-100 uppercase tracking-widest mb-4">
               <Tag className="h-3 w-3" /> Diocèse • Avent 2026
             </div>
-            <h1 className="text-3xl md:text-5xl font-serif font-bold mb-6 leading-tight">
-              La lettre de l'Avent de l'archevêque Luc Terlinden : « La paix, une mission enracinée dans la grâce »
-            </h1>
+            <h1 className="text-3xl md:text-5xl font-serif font-bold mb-6 leading-tight">{post.title}</h1>
+            {post.content && <p className="mb-4 whitespace-pre-line">{post.content}</p>}
           </div>
         </section>
 

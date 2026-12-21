@@ -39,10 +39,3 @@ export const STATIC_NEWS = [
     created_at: "2026-11-24T12:00:00Z",
   },
 ]
-
-// Fusionne avec les actualités Supabase, la plus récente en premier.
-export function withStaticNews(news) {
-  return [...STATIC_NEWS, ...(news || [])].sort(
-    (a, b) => new Date(b.created_at) - new Date(a.created_at)
-  )
-}

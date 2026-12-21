@@ -4,37 +4,32 @@ import Navbar from "@/components/Navbar";
 export const dynamic = 'force-dynamic';
 
 import Hero from "@/components/Hero";
-import ChristmasScheduleLink from "@/components/ChristmasScheduleLink";
+import Announcement from "@/components/Announcement";
 import Paroisses from "@/components/Paroisses";
 import QuickLinks from "@/components/QuickLinks";
 import News from "@/components/News";
 import Events from "@/components/Events";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import { withStaticNews } from "@/data/static-news";
+import { publicNews } from "@/lib/public-news";
+import { agendaSections } from "@/lib/publications.mjs";
 
 export default async function Home() {
-  // Récupération des news (la plus récente en premier)
-  const { data: newsData } = await supabase
-    .from('news')
-    .select('*')
-    .order('created_at', { ascending: false });
-
-  // Récupération des événements (triés par date)
-  const { data: eventsData } = await supabase
-    .from('events')
-    .select('*')
-    .order('event_date', { ascending: true });
+  const [{ banner, home }, { data: events }] = await Promise.all([
+    publicNews().catch(() => ({ home: [] })),
+    supabase.from("events").select("*").order("event_date"),
+  ])
+  const { upcoming } = agendaSections(events || [])
 
   return (
     <>
       <Navbar />
       <main>
         <Hero />
-        <ChristmasScheduleLink className="container mx-auto px-4 pt-8" />
+        <Announcement post={banner} className="container mx-auto px-4 pt-8" />
         <QuickLinks />
-        <News data={withStaticNews(newsData)} />
-        <Events data={eventsData || []} />
+        <News data={home} />
+        <Events data={upcoming.slice(0, 3)} />
         <Paroisses />
         <Contact />
       </main>

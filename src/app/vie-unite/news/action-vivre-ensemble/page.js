@@ -1,14 +1,12 @@
+import { templateMetadata, templatePost } from "@/lib/public-news"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import Link from "next/link"
 import { ChevronLeft, Tag, FileText, PlayCircle, ExternalLink, HandHeart } from "lucide-react"
 
-export const metadata = {
-  title: "Action Vivre Ensemble — Noël sans toit",
-  description:
-    "Campagne de l'Avent 2026 d'Action Vivre Ensemble : faire une place aux familles en errance. Collecte du 3e dimanche de l'Avent (12 et 13 décembre).",
-  openGraph: { images: ["/actualites/ave-noel-sans-toit-2026.jpg"] },
-}
+export const dynamic = "force-dynamic"
+const slug = "action-vivre-ensemble"
+export const generateMetadata = () => templateMetadata(slug)
 
 const documents = [
   {
@@ -27,7 +25,8 @@ const videos = [
   { title: "Des politiques qui manquent d'ambition", id: "WcSlmo5DVdU" },
 ]
 
-export default function ActionVivreEnsemblePage() {
+export default async function ActionVivreEnsemblePage() {
+  const post = await templatePost(slug)
   return (
     <>
       <Navbar />
@@ -41,7 +40,8 @@ export default function ActionVivreEnsemblePage() {
             <div className="flex items-center gap-2 text-xs font-bold text-church-100 uppercase tracking-widest mb-4">
               <Tag className="h-3 w-3" /> Solidarité • Avent 2026
             </div>
-            <h1 className="text-4xl md:text-6xl font-serif font-bold mb-6">Action Vivre Ensemble</h1>
+            <h1 className="text-4xl md:text-6xl font-serif font-bold mb-6">{post.title}</h1>
+            {post.content && <p className="mb-4 whitespace-pre-line">{post.content}</p>}
             <p className="text-church-100 text-lg md:text-xl leading-relaxed">
               Noël sans toit : faire une place aux familles en errance. Près de 29 000 personnes
               sont recensées sans abri en Wallonie et à Bruxelles, dont 6 709 enfants.

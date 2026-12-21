@@ -1,14 +1,12 @@
+import { templateMetadata, templatePost } from "@/lib/public-news"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import Link from "next/link"
 import { ChevronLeft, Tag, FileText, ExternalLink } from "lucide-react"
 
-export const metadata = {
-  title: "Lettre pastorale de Mgr Terlinden : « Vous serez mes témoins »",
-  description:
-    "« Vous serez mes témoins. Balises pour une Église diocésaine missionnaire » : la lettre pastorale de Mgr Luc Terlinden, archevêque de Malines-Bruxelles (décembre 2026).",
-  openGraph: { images: ["/actualites/lettre-pastorale-2026-vous-serez-mes-temoins.jpg"] },
-}
+export const dynamic = "force-dynamic"
+const slug = "lettre-pastorale-vous-serez-mes-temoins"
+export const generateMetadata = () => templateMetadata(slug)
 
 const PDF = "/actualites/lettre-pastorale-2026-vous-serez-mes-temoins.pdf"
 
@@ -20,7 +18,8 @@ const AXES = [
   "La fraternité nourrie : la formation et le soutien des acteurs de l'évangélisation",
 ]
 
-export default function LettrePastoraleTemoinsPage() {
+export default async function LettrePastoraleTemoinsPage() {
+  const post = await templatePost(slug)
   return (
     <>
       <Navbar />
@@ -34,9 +33,8 @@ export default function LettrePastoraleTemoinsPage() {
             <div className="flex items-center gap-2 text-xs font-bold text-church-100 uppercase tracking-widest mb-4">
               <Tag className="h-3 w-3" /> Diocèse • Lettre pastorale
             </div>
-            <h1 className="text-3xl md:text-5xl font-serif font-bold mb-6 leading-tight">
-              « Vous serez mes témoins » : la lettre pastorale de Mgr Luc Terlinden
-            </h1>
+            <h1 className="text-3xl md:text-5xl font-serif font-bold mb-6 leading-tight">{post.title}</h1>
+            {post.content && <p className="mb-4 whitespace-pre-line">{post.content}</p>}
             <p className="text-church-100 text-lg">Balises pour une Église diocésaine missionnaire</p>
           </div>
         </section>
